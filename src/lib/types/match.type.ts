@@ -2,9 +2,17 @@ import { z } from 'zod';
 
 import { JudokaSchema } from './judoka.type';
 
-const JudokaTypeSchema = z.enum(['white', 'blue']);
+export const JudokaTypeSchema = z.enum(['white', 'blue']);
 
 export type JudokaType = z.infer<typeof JudokaTypeSchema>;
+
+const MatchWinnerSchema = z.enum(['white', 'blue', 'none']);
+
+export type MatchWinner = z.infer<typeof MatchWinnerSchema>;
+
+const WinReasonSchema = z.enum(['hansoku_make', 'forfeit']);
+
+export type WinReason = z.infer<typeof WinReasonSchema>;
 
 const PointsSchema = z.object({
   ippon: z.number(),
@@ -28,12 +36,14 @@ export type MatchJudoka = z.infer<typeof MatchJudokaSchema>;
 
 export const MatchSchema = z.object({
   blue: MatchJudokaSchema.optional(),
+  excludeLoser: z.boolean().optional(),
   finalTime: z.number().or(z.null()),
   goldenScore: z.boolean().or(z.null()),
   id: z.string(),
   isRepechage: z.boolean().optional(),
   white: MatchJudokaSchema.optional(),
-  winner: JudokaTypeSchema.optional(),
+  winner: MatchWinnerSchema.optional(),
+  winReason: WinReasonSchema.optional(),
 });
 
 export type Match = z.infer<typeof MatchSchema>;

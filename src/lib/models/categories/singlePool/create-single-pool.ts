@@ -55,17 +55,31 @@ export function createSinglePool(
   athletes: Judoka[],
   duration: number,
   tournament = '',
+  doubleBronze = false,
 ): Omit<PoolCategory, 'id'> {
   const matches = createMatchesPool(athletes);
-  return {
+
+  const pool: Omit<PoolCategory, 'id'> = {
     athletes,
     currentMatch: matches.length > 0
       ? matches[0].id
       : null,
+    ...(doubleBronze
+      ? { doubleBronze: true }
+      : {}),
     duration,
     matches,
     name,
     tournament,
     type: 'pool',
   };
+
+  if (doubleBronze) {
+    return {
+      ...pool,
+      doubleBronze: true,
+    };
+  }
+
+  return pool;
 }

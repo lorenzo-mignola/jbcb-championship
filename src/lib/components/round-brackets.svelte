@@ -1,6 +1,8 @@
 <script lang='ts'>
   import type { Match } from '../types/match.type';
 
+  import { isJudokaWinner } from '../utils/judoka-utils';
+
   type BracketMatch = Match & { offset?: boolean };
 
   interface Props {
@@ -31,7 +33,7 @@
         class='mt-1 px-3 text-end'
         class:font-extrabold={match.winner === 'white'}
       >
-        {#if goldMatch && match.winner}
+        {#if goldMatch && isJudokaWinner(match.winner)}
           {match.winner === 'white'
             ? '🥇'
             : '🥈'}
@@ -45,7 +47,7 @@
         class='mb-1 px-3 text-end'
         class:font-extrabold={match.winner === 'blue'}
       >
-        {#if goldMatch && match.winner}
+        {#if goldMatch && isJudokaWinner(match.winner)}
           {match.winner === 'blue'
             ? '🥇'
             : '🥈'}

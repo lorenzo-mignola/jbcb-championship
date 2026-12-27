@@ -25,7 +25,7 @@
   const isOsaekomi = $derived(osaekomiState.type === type);
   const disableButton = $derived(end || getOpponentType(type) === osaekomiState.type);
   const disableOsaekomi = $derived(
-    (disableButton || !timerState.isPlaying) && !osaekomiState.isExtraTime,
+    disableButton || (!timerState.isPlaying && !osaekomiState.isExtraTime),
   );
 
   const ippon = () => matchState.ippon(type);
@@ -62,10 +62,10 @@
   {/snippet}
 </PointButton>
 
-<PointButton action={shido} disabled={disableButton}>
+<PointButton action={shido} disabled={end}>
   <IndexPointing /> Shido
   {#snippet shortcut()}
-    <ShidoShortcut callback={shido} disabled={disableButton} {type} />
+    <ShidoShortcut callback={shido} disabled={end} {type} />
   {/snippet}
 </PointButton>
 

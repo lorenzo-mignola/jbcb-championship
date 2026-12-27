@@ -15,18 +15,53 @@ export const isByeMatch = ({ blue, white }: Match) => !white || !blue;
 
 export const isNotByeMatch = complement(isByeMatch);
 
-export function getRankingIcon(rankValue: number) {
-  switch (rankValue) {
-    case 1:
-      return '🥇';
-    case 2:
-      return '🥈';
-    case 3:
-    case 4:
-      return '🥉';
+export type MedalType = 'gold' | 'silver' | 'bronze';
 
+export interface MedalOptions {
+  athletesCount?: number;
+  doubleBronze?: boolean;
+  rank: number;
+}
+
+export function getMedalType({
+  athletesCount,
+  doubleBronze = false,
+  rank,
+}: MedalOptions): MedalType | null {
+  if (rank === 1) {
+    return 'gold';
+  }
+  if (rank === 2) {
+    return 'silver';
+  }
+  if (rank === 3 && (athletesCount === undefined || athletesCount >= 3)) {
+    return 'bronze';
+  }
+  if (
+    rank === 4
+    && athletesCount !== undefined
+    && (athletesCount >= 6 || (doubleBronze && athletesCount >= 4))
+  ) {
+    return 'bronze';
+  }
+  return null;
+}
+
+export function getRankingIcon({
+  athletesCount,
+  doubleBronze = false,
+  rank,
+}: MedalOptions) {
+  const medal = getMedalType({ athletesCount, doubleBronze, rank });
+  switch (medal) {
+    case 'gold':
+      return '🥇';
+    case 'silver':
+      return '🥈';
+    case 'bronze':
+      return '🥉';
     default:
-      return `#${rankValue.toString()}`;
+      return `#${rank.toString()}`;
   }
 }
 

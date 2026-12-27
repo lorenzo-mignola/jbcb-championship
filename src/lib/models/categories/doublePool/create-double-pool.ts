@@ -10,8 +10,30 @@ function createPools(athletes: Judoka[]) {
   const aAthletes: Judoka[] = [];
   const bAthletes: Judoka[] = [];
 
-  const randomAthletes = shuffleArray(athletes);
-  randomAthletes.forEach((athlete, index) => {
+  const byClub = new Map<string, Judoka[]>();
+  const noClub: Judoka[] = [];
+
+  for (const athlete of shuffleArray(athletes)) {
+    const clubKey = athlete.club?.trim();
+    if (!clubKey) {
+      noClub.push(athlete);
+      continue;
+    }
+    const group = byClub.get(clubKey) ?? [];
+    group.push(athlete);
+    byClub.set(clubKey, group);
+  }
+
+  const orderedAthletes = [
+    ...shuffleArray([
+      ...byClub.values(),
+    ])
+      .sort((a, b) => b.length - a.length)
+      .flat(),
+    ...noClub,
+  ];
+
+  orderedAthletes.forEach((athlete, index) => {
     const isA = index % 2 === 0;
     if (isA) {
       aAthletes.push(athlete);

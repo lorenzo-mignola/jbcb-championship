@@ -6,6 +6,7 @@
   import { athletesState } from '#lib/state/category-edit/athletes-state.svelte.js';
   import { categoryNameState } from '#lib/state/category-edit/category-name-state.svelte.js';
   import { categoryTypeState } from '#lib/state/category-edit/category-type-state.svelte.js';
+  import { doubleBronzeState } from '#lib/state/category-edit/double-bronze-state.svelte.js';
   import { durationState } from '#lib/state/category-edit/duration-state.svelte.js';
   import { tournamentState } from '#lib/state/settings/tournament-state.js';
   import {
@@ -41,6 +42,7 @@
       const idNewCategory = await editCategoryCommand({
         category: {
           athletes: athletesState.athletes,
+          doubleBronze: doubleBronzeState.doubleBronze || undefined,
           duration: durationState.duration,
           name: categoryNameState.name.trim(),
           tournament: tournamentState.tournament,

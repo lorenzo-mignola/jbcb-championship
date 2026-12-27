@@ -2,64 +2,60 @@ import { produce } from 'immer';
 import { descend, prop, sortWith } from 'ramda';
 
 import type { Category, RankingAthlete } from '../../types/category.type';
+import type { MedalType } from './category';
 
-import { getRanking } from './category';
+import { getMedalType, getRanking } from './category';
 
 type RankingWithClub = RankingAthlete & {
+  athletesCount: number;
   club: string | undefined;
+  doubleBronze: boolean;
 };
 
-type ClubRanking = Record<string, number[]>;
+type ClubRanking = Record<string, MedalType[]>;
 
 type ClubRankingSum = Record<'gold' | 'silver' | 'bronze', number>;
 
 function addClub(category: Category) {
   return (rankingAthlete: RankingAthlete) => ({
     ...rankingAthlete,
+    athletesCount: category.athletes.length,
     club: category.athletes.find(athlete => athlete.id === rankingAthlete.id)
       ?.club,
+    doubleBronze: Boolean(category.doubleBronze),
   });
 }
 
 function getClubRanking(ranking: RankingWithClub[]) {
   return ranking.reduce<ClubRanking>((rankByClub, rankAthlete) => {
-    const { club, rank } = rankAthlete;
+    const { athletesCount, club, doubleBronze, rank } = rankAthlete;
     if (!club) {
       return rankByClub;
     }
+    const medal = getMedalType({ athletesCount, doubleBronze, rank });
     if (!rankByClub[club]) {
       return {
         ...rankByClub,
-        [club]: [rank],
+        [club]: medal
+          ? [medal]
+          : [],
       };
     }
+    if (!medal) {
+      return rankByClub;
+    }
     return produce(rankByClub, (draftRankByClub) => {
-      draftRankByClub[club].push(rank);
+      draftRankByClub[club].push(medal);
     });
   }, {});
 }
 
-function sumMedalByClub(clubRanking: ClubRanking[string]) {
-  return clubRanking.reduce<ClubRankingSum>(
-    (sumRank, rank) => {
-      if (rank === 1) {
-        const a = produce(sumRank, (ranking) => {
-          ranking.gold += 1;
-        });
-        return a;
-      }
-      if (rank === 2) {
-        return produce(sumRank, (ranking) => {
-          ranking.silver += 1;
-        });
-      }
-      if (rank === 3 || rank === 4) {
-        return produce(sumRank, (ranking) => {
-          ranking.bronze += 1;
-        });
-      }
-
-      return sumRank;
+function sumMedalByClub(medals: MedalType[]) {
+  return medals.reduce<ClubRankingSum>(
+    (sumRank, medal) => {
+      return produce(sumRank, (ranking) => {
+        ranking[medal] += 1;
+      });
     },
     { bronze: 0, gold: 0, silver: 0 },
   );
@@ -71,9 +67,9 @@ export function getClubRaking(categories: Category[]) {
   );
   const clubRanking = getClubRanking(ranking);
   const clubRankingSum = Object.entries(clubRanking).map(
-    ([name, rank]) => ({
+    ([name, medals]) => ({
       name,
-      ...sumMedalByClub(rank),
+      ...sumMedalByClub(medals),
     }),
     {},
   );
@@ -82,5 +78,4 @@ export function getClubRaking(categories: Category[]) {
     descend(prop('silver')),
     descend(prop('bronze')),
   ])(clubRankingSum);
-  return clubRankingSum;
 }

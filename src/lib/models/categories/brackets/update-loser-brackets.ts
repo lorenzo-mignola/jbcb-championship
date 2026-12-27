@@ -4,6 +4,7 @@ import type { BracketsCategory } from '#lib/types/category.type';
 import type { Match } from '#lib/types/match.type';
 import type { BracketRound } from '#lib/types/rounds.type';
 
+import { isJudokaWinner } from '../../../utils/judoka-utils';
 import { getMatchIndex, isWhiteOrBlueNext } from './find-round-and-match';
 import { resetAthlete } from './reset-athlete';
 
@@ -23,7 +24,9 @@ export function updateLoserBrackets(
     return brackets.rounds;
   }
 
-  const winner = match[match.winner];
+  const winner = isJudokaWinner(match.winner)
+    ? match[match.winner]
+    : undefined;
 
   const nextMatchIndex
     = type === 'loser'

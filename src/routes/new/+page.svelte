@@ -7,6 +7,7 @@
   import { athletesState } from '#lib/state/category-edit/athletes-state.svelte';
   import { categoryNameState } from '#lib/state/category-edit/category-name-state.svelte';
   import { categoryTypeState } from '#lib/state/category-edit/category-type-state.svelte';
+  import { doubleBronzeState } from '#lib/state/category-edit/double-bronze-state.svelte';
   import { durationState } from '#lib/state/category-edit/duration-state.svelte';
   import { tournamentState } from '#lib/state/settings/tournament-state';
   import { toaster } from '#lib/state/utils/toaster-state';
@@ -26,6 +27,7 @@
     try {
       const newCategoryId = await createCategoryCommand({
         athletes: athletesState.athletes,
+        doubleBronze: doubleBronzeState.doubleBronze || undefined,
         duration: durationState.duration,
         name: categoryNameState.name.trim(),
         tournament: tournamentState.tournament,

@@ -9,12 +9,19 @@
 
   import Footer from './components/footer.svelte';
   import Judoka from './components/judoka/judoka.svelte';
+  import MatchDecisionsDialog from './components/match-decisions-dialog.svelte';
   import PlayPauseButton from './components/play-pause-button.svelte';
   import SaveButton from './components/save-button.svelte';
   import Timer from './components/timer.svelte';
 
   const { data } = $props();
-  const { category, isMedalMatch, match: matchData, nextMatch } = $derived(data);
+  const {
+    category,
+    isMedalMatch,
+    match: matchData,
+    nextMatch,
+    phaseLabel,
+  } = $derived(data);
 
   $effect(() => {
     matchState.match = matchData
@@ -33,6 +40,12 @@
 
   const isRepechage = $derived(matchState.match?.isRepechage || false);
 
+  const displayPhaseLabel = $derived(
+    phaseLabel || (isRepechage && !isMedalMatch
+      ? 'Ripescaggio'
+      : ''),
+  );
+
   $effect(() => {
     localStorageMatchState.initialize({
       category,
@@ -42,6 +55,7 @@
         ? $state.snapshot(matchState.match)
         : undefined,
       nextMatch,
+      phaseLabel: displayPhaseLabel,
     });
   });
 
@@ -53,22 +67,27 @@
     {category.name}
   {/if}
 
-  {#if isMedalMatch}
-    <span
-      class='
-        badge animate-pulse border-4 border-warning-600 text-2xl shadow-md
-        shadow-warning-600
-        md:text-3xl
-      '
-      title="Incontro valido per l'assegnazione delle medaglie">🏅</span
-    >
-  {/if}
-  {#if isRepechage && !isMedalMatch}
-    <span class='
-      text-base text-gray-700 italic
-      dark:text-gray-300
-    '>Ripescaggio</span>
-  {/if}
+  <div class='flex items-center gap-2'>
+    {#if displayPhaseLabel}
+      <span
+        class='
+          text-base text-gray-700 italic
+          dark:text-gray-300
+        '
+        data-testid='match-phase'
+      >{displayPhaseLabel}</span>
+    {/if}
+    {#if isMedalMatch}
+      <span
+        class='
+          badge animate-pulse border-4 border-warning-600 text-2xl shadow-md
+          shadow-warning-600
+          md:text-3xl
+        '
+        title="Incontro valido per l'assegnazione delle medaglie">🏅</span
+      >
+    {/if}
+  </div>
 </div>
 
 {#if matchData}
@@ -80,6 +99,8 @@
 <Timer />
 
 <PlayPauseButton />
+
+<MatchDecisionsDialog />
 
 {#if category?.id && matchData}
   <SaveButton categoryId={category.id} />

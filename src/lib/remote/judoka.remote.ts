@@ -68,6 +68,7 @@ export const moveJudokaCommand = command(
 
       const regeneratedOrig = generateCategory({
         athletes: origAthletes,
+        doubleBronze: originalCategory.doubleBronze,
         duration: originalCategory.duration,
         name: originalCategory.name,
         tournament: originalCategory.tournament,
@@ -76,6 +77,7 @@ export const moveJudokaCommand = command(
 
       const regeneratedTarget = generateCategory({
         athletes: targetAthletes,
+        doubleBronze: targetCategory.doubleBronze,
         duration: targetCategory.duration,
         name: targetCategory.name,
         tournament: targetCategory.tournament,

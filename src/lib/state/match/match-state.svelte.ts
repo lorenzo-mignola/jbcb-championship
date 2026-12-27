@@ -102,8 +102,82 @@ class MatchState {
     const opponentType = getOpponentType(type);
     // If shido drops from 3 to 2, reverse disqualification Hansoku-make
     if (previousShido === 3 && this.match?.winner === opponentType) {
-      this.removeIppon(opponentType);
+      this.match.winner = undefined;
+      this.match.winReason = undefined;
+      this.match.excludeLoser = undefined;
     }
+  }
+
+  directHansokuMake(loserType: JudokaType, excludeLoser = false) {
+    const match = this.match;
+    if (!match) {
+      return;
+    }
+
+    const opponentType = getOpponentType(loserType);
+    if (!opponentType || !match[opponentType]) {
+      return;
+    }
+
+    this.match = produce(match, (draft) => {
+      draft.winner = opponentType;
+      draft.winReason = 'hansoku_make';
+      draft.excludeLoser = excludeLoser || undefined;
+      draft.finalTime = timerState.timer;
+      draft.goldenScore = timerState.isGoldenScore;
+    });
+    this.#stopTimers();
+  }
+
+  forfeit(loserType: JudokaType) {
+    const match = this.match;
+    if (!match) {
+      return;
+    }
+
+    const opponentType = getOpponentType(loserType);
+    if (!opponentType || !match[opponentType]) {
+      return;
+    }
+
+    this.match = produce(match, (draft) => {
+      draft.winner = opponentType;
+      draft.winReason = 'forfeit';
+      draft.excludeLoser = true;
+      draft.finalTime = timerState.timer;
+      draft.goldenScore = timerState.isGoldenScore;
+    });
+    this.#stopTimers();
+  }
+
+  doubleHansokuMake() {
+    const match = this.match;
+    if (!match) {
+      return;
+    }
+
+    this.match = produce(match, (draft) => {
+      draft.winner = 'none';
+      draft.winReason = 'hansoku_make';
+      draft.excludeLoser = undefined;
+      draft.finalTime = timerState.timer;
+      draft.goldenScore = timerState.isGoldenScore;
+    });
+    this.#stopTimers();
+  }
+
+  clearSpecialOutcome() {
+    if (!this.match) {
+      return;
+    }
+
+    this.match = produce(this.match, (draft) => {
+      draft.winner = undefined;
+      draft.winReason = undefined;
+      draft.excludeLoser = undefined;
+      draft.finalTime = null;
+      draft.goldenScore = null;
+    });
   }
 
   #winner(type: JudokaType) {
@@ -144,8 +218,9 @@ class MatchState {
         return;
       }
 
-      match[opponentType].ippon = 1;
       match.winner = opponentType;
+      match.winReason = 'hansoku_make';
+      match.excludeLoser = undefined;
       match.finalTime = timerState.timer;
       match.goldenScore = timerState.isGoldenScore;
     });
@@ -242,13 +317,15 @@ class MatchState {
       const isOverTimer = osaekomiState.isExtraTime
         || timerState.isGoldenScore
         || timerState.timer === 0;
+      const isPinnedInOsaekomi
+        = Boolean(osaekomiState.type) && osaekomiState.type !== type;
       if (
         isOverTimer
+        && !isPinnedInOsaekomi
         && (this.#isWinnerByWazari(type) || this.#isWinnerByYuko(type))
       ) {
         untrack(() => {
           this.#winner(type);
-          timerState.reset();
         });
         return;
       }

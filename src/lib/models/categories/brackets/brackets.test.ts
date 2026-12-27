@@ -4,6 +4,9 @@ import type { BracketsCategory } from '../../../types/category.type';
 import type { Judoka } from '../../../types/judoka.type';
 import type { Match } from '../../../types/match.type';
 
+import { getRanking } from '../../ranking/category';
+import { getClubRaking } from '../../ranking/club-ranking';
+import { getByeWinner, needSkipMatch } from './auto-update-next-match';
 import { createBrackets, updateBrackets } from './brackets';
 import { getCurrentMatch } from './get-current-match';
 
@@ -923,5 +926,204 @@ describe('same club', () => {
     expect(firstMatchAthleteBlue).toBeDefined();
     expect(secondMatchAthleteWhite).toBeDefined();
     expect(secondMatchAthleteBlue).toBeDefined();
+  });
+
+  it('does not send excluded loser to repechage on Direct Hansoku-make expulsion', () => {
+    const brackets = createBrackets('test', athletes.slice(0, 8), 2400);
+    const firstMatch = brackets.rounds[0].winner[0];
+    const updated = updateBrackets(brackets as BracketsCategory, {
+      ...firstMatch,
+      excludeLoser: true,
+      winner: 'white',
+      winReason: 'hansoku_make',
+    });
+
+    expect(updated.rounds[1].winner[0].white?.id).toBe(firstMatch.white?.id);
+    expect(updated.rounds[1].loser[0].white).toBeUndefined();
+  });
+
+  it('advances neither athlete on Double Hansoku-make (winner: none)', () => {
+    const brackets = createBrackets('test', athletes.slice(0, 8), 2400);
+    const firstMatch = brackets.rounds[0].winner[0];
+    const updated = updateBrackets(brackets as BracketsCategory, {
+      ...firstMatch,
+      winner: 'none',
+      winReason: 'hansoku_make',
+    });
+
+    expect(updated.rounds[0].winner[0].winner).toBe('none');
+    expect(updated.rounds[1].winner[0].white).toBeUndefined();
+    expect(updated.rounds[1].loser[0].white).toBeUndefined();
+  });
+});
+
+function advanceBracketsWithAutoBye(
+  category: BracketsCategory,
+  matchUpdated: Match,
+): BracketsCategory {
+  let updated = updateBrackets(category, matchUpdated);
+  let guard = updated.matches.length;
+  while (needSkipMatch(updated) && guard > 0) {
+    const byeMatch = updated.matches.find(m => m.id === updated.currentMatch)!;
+    updated = updateBrackets(updated, {
+      ...byeMatch,
+      winner: getByeWinner(byeMatch),
+    });
+    guard -= 1;
+  }
+  return updated;
+}
+
+describe('full tournament lifecycle', () => {
+  it('runs a 6-athlete Full Repechage to 1 Gold, 1 Silver, 2 Bronzes, 2 Fifths', () => {
+    const clubAthletes: Judoka[] = Array.from({ length: 6 }, (_, i) => ({
+      club: `Club ${(i % 4) + 1}`,
+      id: `ath-${i + 1}`,
+      name: `Judoka ${i + 1}`,
+    }));
+    let category = {
+      ...createBrackets('Brackets 6', clubAthletes, 2400, 'T1'),
+      id: 'cat-b6',
+    } as BracketsCategory;
+
+    while (category.currentMatch) {
+      const current = category.matches.find(m => m.id === category.currentMatch)!;
+      const winner = !current.white || !current.blue
+        ? getByeWinner(current)
+        : 'white';
+      const played: Match = {
+        ...current,
+        finalTime: 1200,
+        goldenScore: false,
+        white: current.white
+          ? {
+            ...current.white,
+            ippon: winner === 'white'
+              ? 1
+              : 0,
+          }
+          : undefined,
+        winner,
+      };
+      category = advanceBracketsWithAutoBye(category, played);
+    }
+
+    const ranking = getRanking(category);
+    expect(ranking.filter(r => r.rank === 1)).toHaveLength(1);
+    expect(ranking.filter(r => r.rank === 2)).toHaveLength(1);
+    expect(ranking.filter(r => r.rank === 3)).toHaveLength(2);
+    expect(ranking.filter(r => r.rank === 5)).toHaveLength(2);
+
+    const totals = getClubRaking([category]).reduce(
+      (acc, c) => ({
+        bronze: acc.bronze + c.bronze,
+        gold: acc.gold + c.gold,
+        silver: acc.silver + c.silver,
+      }),
+      { bronze: 0, gold: 0, silver: 0 },
+    );
+    expect(totals).toStrictEqual({ bronze: 2, gold: 1, silver: 1 });
+  });
+
+  it('auto-resolves empty slots as Bye after exclusion or Double Hansoku-make', () => {
+    let category = {
+      ...createBrackets('Brackets 8 Special', athletes.slice(0, 8), 2400, 'T1'),
+      id: 'cat-b8-special',
+    } as BracketsCategory;
+
+    const m0 = category.rounds[0].winner[0];
+    category = advanceBracketsWithAutoBye(category, {
+      ...m0,
+      excludeLoser: true,
+      finalTime: 1800,
+      goldenScore: false,
+      winner: 'white',
+      winReason: 'hansoku_make',
+    });
+
+    const m1 = category.rounds[0].winner[1];
+    category = advanceBracketsWithAutoBye(category, {
+      ...m1,
+      finalTime: 1500,
+      goldenScore: false,
+      winner: 'none',
+      winReason: 'hansoku_make',
+    });
+
+    const m2 = category.rounds[0].winner[2];
+    category = advanceBracketsWithAutoBye(category, {
+      ...m2,
+      finalTime: 1200,
+      goldenScore: false,
+      winner: 'white',
+    });
+    const m3 = category.rounds[0].winner[3];
+    category = advanceBracketsWithAutoBye(category, {
+      ...m3,
+      finalTime: 1200,
+      goldenScore: false,
+      winner: 'white',
+    });
+
+    expect(category.rounds[1].loser[0].white).toBeUndefined();
+    expect(category.rounds[1].loser[0].blue).toBeUndefined();
+    expect(category.rounds[1].loser[0].winner).toBe('none');
+
+    expect(category.rounds[1].winner[0].white?.id).toBe(m0.white?.id);
+    expect(category.rounds[1].winner[0].blue).toBeUndefined();
+  });
+
+  it('awards 2nd to both on Final Double HM and 5th to both on Bronze Double HM', () => {
+    const clubAthletes: Judoka[] = Array.from({ length: 6 }, (_, i) => ({
+      club: `Club ${i + 1}`,
+      id: `ath-${i + 1}`,
+      name: `Judoka ${i + 1}`,
+    }));
+    let category = {
+      ...createBrackets('Brackets 6 Double HM', clubAthletes, 2400, 'T1'),
+      id: 'cat-b6-dhm',
+    } as BracketsCategory;
+
+    const goldFinalId = category.matches.at(-1)!.id;
+    const firstBronzeId = category.matches.at(-2)!.id;
+
+    while (category.currentMatch) {
+      const current = category.matches.find(m => m.id === category.currentMatch)!;
+      if (current.id === goldFinalId || current.id === firstBronzeId) {
+        category = advanceBracketsWithAutoBye(category, {
+          ...current,
+          finalTime: 600,
+          goldenScore: false,
+          winner: 'none',
+          winReason: 'hansoku_make',
+        });
+        continue;
+      }
+      const winner = !current.white || !current.blue
+        ? getByeWinner(current)
+        : 'white';
+      category = advanceBracketsWithAutoBye(category, {
+        ...current,
+        finalTime: 1200,
+        goldenScore: false,
+        winner,
+      });
+    }
+
+    const ranking = getRanking(category);
+    expect(ranking.filter(r => r.rank === 1)).toHaveLength(0);
+    expect(ranking.filter(r => r.rank === 2)).toHaveLength(2);
+    expect(ranking.filter(r => r.rank === 3)).toHaveLength(1);
+    expect(ranking.filter(r => r.rank === 5)).toHaveLength(3);
+
+    const totals = getClubRaking([category]).reduce(
+      (acc, c) => ({
+        bronze: acc.bronze + c.bronze,
+        gold: acc.gold + c.gold,
+        silver: acc.silver + c.silver,
+      }),
+      { bronze: 0, gold: 0, silver: 0 },
+    );
+    expect(totals).toStrictEqual({ bronze: 1, gold: 0, silver: 2 });
   });
 });

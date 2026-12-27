@@ -11,10 +11,20 @@
   const { athlete, points }: Props = $props();
 </script>
 
-<div class='flex justify-between'>
-  <span>{athlete?.name ?? '-'}</span>
+<div class='flex items-center justify-between gap-2'>
+  <div class='min-w-0 leading-tight'>
+    <div class='truncate'>{athlete?.name ?? '-'}</div>
+    {#if athlete?.club}
+      <div
+        class='truncate text-[0.38em] font-normal opacity-75'
+        data-testid='judoka-club'
+      >
+        {athlete.club}
+      </div>
+    {/if}
+  </div>
   {#if athlete}
-    <span>
+    <span class='shrink-0'>
       {#if athlete.shido === 3}
         <span class='mr-1' data-testid='shido-red'>🟥</span>
       {:else}

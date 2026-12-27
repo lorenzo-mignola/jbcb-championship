@@ -9,6 +9,7 @@ interface InitializeArguments {
   isRepechage: boolean;
   match?: Match;
   nextMatch?: Match;
+  phaseLabel?: string;
 }
 
 const defaultMatch: Match = {
@@ -29,6 +30,8 @@ class LocalStorageMatchState {
     'jbcb-championship-match-type',
     null,
   );
+
+  #localStoragePhaseLabel = persistLocalStore('jbcb-championship-phase-label', '');
 
   #localStorageNextMatch = persistLocalStore<Pick<Match, 'white' | 'blue' | 'id'>>(
     'jbcb-championship-next-match',
@@ -56,6 +59,10 @@ class LocalStorageMatchState {
 
   get matchType() {
     return this.#localStorageMatchType.current;
+  }
+
+  get phaseLabel() {
+    return this.#localStoragePhaseLabel.current;
   }
 
   get nextMatch() {
@@ -107,13 +114,22 @@ class LocalStorageMatchState {
     this.#localStorageOsaekomiType.current = '';
     this.#localStorageGoldenScore.current = false;
     this.#localStorageMatchType.current = null;
+    this.#localStoragePhaseLabel.current = '';
   }
 
-  initialize({ category, isMedalMatch, isRepechage, match, nextMatch }: InitializeArguments) {
+  initialize({
+    category,
+    isMedalMatch,
+    isRepechage,
+    match,
+    nextMatch,
+    phaseLabel,
+  }: InitializeArguments) {
     if (match) {
       this.#localStorageMatch.current = match;
     }
     this.#localStorageMatchType.current = this.#getMatchType(isMedalMatch, isRepechage);
+    this.#localStoragePhaseLabel.current = phaseLabel ?? '';
     this.#localStorageCategoryName.current = category?.name || '';
     this.#localStorageNextMatch.current = this.#getMatchInfo(nextMatch);
   }

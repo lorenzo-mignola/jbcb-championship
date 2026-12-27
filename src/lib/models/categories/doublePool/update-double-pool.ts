@@ -3,8 +3,10 @@ import { produce } from 'immer';
 import type { DoublePoolCategory } from '../../../types/category.type';
 import type { Match } from '../../../types/match.type';
 
+import { isJudokaWinner } from '../../../utils/judoka-utils';
 import { getRankingPool } from '../../ranking/category';
 import { resetAthlete } from '../brackets/reset-athlete';
+import { applyPoolMatchUpdate, getExcludedLoserId } from '../singlePool/update-single-pool';
 
 function isPoolMatch(category: DoublePoolCategory, matchId: string) {
   const { A, B } = category.pools;
@@ -35,6 +37,17 @@ function isFinalMatch(category: DoublePoolCategory, matchId: string) {
   return finalMatch.id === matchId;
 }
 
+function getExcludedIds(matches: Match[]): Set<string> {
+  const excluded = new Set<string>();
+  for (const match of matches) {
+    const id = getExcludedLoserId(match);
+    if (id) {
+      excluded.add(id);
+    }
+  }
+  return excluded;
+}
+
 function getWhiteAndBlueSemifinal(category: DoublePoolCategory, index: 0 | 1) {
   const winnerPool = category.pools[index === 0
     ? 'A'
@@ -50,12 +63,14 @@ function getWhiteAndBlueSemifinal(category: DoublePoolCategory, index: 0 | 1) {
     = category.pools[index === 0
       ? 'bAthletes'
       : 'aAthletes'];
-  const whiteId = getRankingPool(winnerPool, winnerPoolAthletes).find(
-    rank => rank.rank === 1,
-  )?.id;
-  const blueId = getRankingPool(loserPool, loserPoolAthletes).find(
-    rank => rank.rank === 2,
-  )?.id;
+  const excludedWinner = getExcludedIds(winnerPool);
+  const excludedLoser = getExcludedIds(loserPool);
+  const whiteId = getRankingPool(winnerPool, winnerPoolAthletes)
+    .filter(r => Boolean(r.id) && !excludedWinner.has(r.id!))[0]
+    ?.id;
+  const blueId = getRankingPool(loserPool, loserPoolAthletes)
+    .filter(r => Boolean(r.id) && !excludedLoser.has(r.id!))[1]
+    ?.id;
   return {
     blue: resetAthlete(
       category.athletes.find(athlete => athlete.id === blueId),
@@ -83,27 +98,19 @@ function updatePoolMatch(category: DoublePoolCategory, matchUpdated: Match) {
   const currentMatch = category.matches.findIndex(
     match => match.id === matchUpdated.id,
   );
-  const nextMatch = category.matches[currentMatch + 1].id;
-  const isNextMatchSemifinal = isSemiFinalMatch(category, nextMatch);
+  const poolKey = isPoolAorB(category, matchUpdated.id);
   const poolUpdated = produce(category.pools, (pools) => {
-    pools[isPoolAorB(category, matchUpdated.id)] = pools[
-      isPoolAorB(category, matchUpdated.id)
-    ].map((match) => {
-      if (match.id === matchUpdated.id) {
-        return matchUpdated;
-      }
-      return match;
-    });
+    pools[poolKey] = applyPoolMatchUpdate(pools[poolKey], matchUpdated);
   });
+  const matchesUpdated = applyPoolMatchUpdate(category.matches, matchUpdated);
+  const nextMatchObj = matchesUpdated.find((match, idx) => idx > currentMatch && !match.winner)
+    ?? matchesUpdated.find(match => !match.winner);
+  const nextMatch = nextMatchObj?.id ?? null;
+  const isNextMatchSemifinal = Boolean(nextMatch && isSemiFinalMatch(category, nextMatch));
   const categoryUpdated: DoublePoolCategory = {
     ...category,
     currentMatch: nextMatch,
-    matches: category.matches.map((match) => {
-      if (match.id === matchUpdated.id) {
-        return matchUpdated;
-      }
-      return match;
-    }),
+    matches: matchesUpdated,
     pools: poolUpdated,
   };
 
@@ -156,10 +163,14 @@ function updateSemiFinalMatch(
 
   const isLastSemifinal = currentMatch === category.matches.length - 2;
   if (isLastSemifinal) {
-    const winnerFirstSemi
-      = categoryUpdated.semifinals[0][categoryUpdated.semifinals[0].winner!];
-    const winnerSecondSemi
-      = categoryUpdated.semifinals[1][categoryUpdated.semifinals[1].winner!];
+    const firstSemi = categoryUpdated.semifinals[0];
+    const secondSemi = categoryUpdated.semifinals[1];
+    const winnerFirstSemi = isJudokaWinner(firstSemi.winner)
+      ? firstSemi[firstSemi.winner]
+      : undefined;
+    const winnerSecondSemi = isJudokaWinner(secondSemi.winner)
+      ? secondSemi[secondSemi.winner]
+      : undefined;
     categoryUpdated.finalMatch = {
       ...categoryUpdated.finalMatch,
       blue: resetAthlete(winnerSecondSemi),

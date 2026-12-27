@@ -4,7 +4,7 @@ import type { BracketsCategory } from '#lib/types/category.type';
 import type { JudokaType, Match } from '#lib/types/match.type';
 import type { BracketRound } from '#lib/types/rounds.type';
 
-import { getOpponentType } from '../../../utils/judoka-utils';
+import { getOpponentType, isJudokaWinner } from '../../../utils/judoka-utils';
 import { getMatchIndex, isWhiteOrBlueNext } from './find-round-and-match';
 import { resetAthlete } from './reset-athlete';
 
@@ -54,10 +54,6 @@ export function updateWinnerBrackets(
   if (!match.winner) {
     return brackets.rounds;
   }
-  const loserType = getOpponentType(match.winner);
-  if (!loserType) {
-    return brackets.rounds;
-  }
 
   const matchIndex = getMatchIndex(round, match, 'winner');
 
@@ -72,8 +68,13 @@ export function updateWinnerBrackets(
   const winnerMatches = round.winner.length;
   const nextCoordinate = getNextCoordinate(currentCoordinate, winnerMatches);
 
-  const loser = match[loserType];
-  const winner = match[match.winner];
+  const loserType = getOpponentType(match.winner);
+  const winner = isJudokaWinner(match.winner)
+    ? match[match.winner]
+    : undefined;
+  const loser = !match.excludeLoser && loserType
+    ? match[loserType]
+    : undefined;
 
   const isLastRound = nextCoordinate.round === brackets.rounds.length;
   if (isLastRound) {

@@ -6,17 +6,19 @@ Technical specification and architectural guide for the JBCB Championship tourna
 
 ## 1. High-Level Architecture
 
-The system is designed as a hybrid full-stack web application powered by **SvelteKit 2** and deployed to **Vercel**. It pairs a high-performance, zero-latency reactive client engine for real-time match scoring with a serverless backend interacting with **Firebase Firestore**.
+The system is designed as a hybrid full-stack web application powered by **SvelteKit 3** and deployed to **Vercel** (Node.js 26 runtime). It pairs a zero-latency reactive client engine for real-time match scoring with a serverless backend interacting with **Firebase Firestore**, plus a synchronized public **Spectator Scoreboard** (`/view`) driven via browser `localStorage`.
 
 ```mermaid
 flowchart TD
-    subgraph Client["Client Browser (Scoreboard & Table Judge UI)"]
-        UI["Svelte 5 Runes Components\n(Scoreboard, Categories, Brackets)"]
+    subgraph Client["Client Browser (Same Device / Profile)"]
+        UI["Table Judge UI\n(Scoreboard, Categories, Brackets)"]
         MSE["Match State Engine\n(MatchState, TimerState, OsaekomiState)"]
-        LS[("Browser LocalStorage\n(State Recovery Cache)")]
+        LS[("Browser LocalStorage\n(Live Mirror for /view & Error Queue)")]
+        VIEW["Spectator Scoreboard (/view)\n(Public Fullscreen Display)"]
 
         UI <--> MSE
-        MSE <--> LS
+        MSE --> LS
+        LS --> VIEW
     end
 
     subgraph Server["SvelteKit Server Runtime (Vercel Serverless)"]
@@ -50,6 +52,7 @@ flowchart TD
 
 - **Application Framework**: [SvelteKit 3](https://kit.svelte.dev/) with [Svelte 5](https://svelte.dev/) utilizing runes (`$state`, `$derived`, `$effect`, `$props`).
 - **Styling & UI Components**: [Tailwind CSS v4](https://tailwindcss.com/) alongside [Skeleton UI v5](https://skeleton.dev/) (`@skeletonlabs/skeleton`, `@skeletonlabs/skeleton-svelte`).
+- **PWA & Browser Capabilities**: `@vite-pwa/sveltekit` (standalone installable PWA with `autoUpdate`), Screen Wake Lock API (`wake-lock.svelte`), and Fullscreen API (`full-screen.svelte`).
 - **Database & Persistence**: [Firebase Admin SDK](https://firebase.google.com/docs/admin/setup) interacting directly with Google Cloud Firestore in native mode.
 - **Authentication**: [Better-Auth](https://www.better-auth.com/) configured with the `better-auth-firestore` adapter and Google Social OAuth provider.
 - **State Manipulation & Utilities**:
@@ -68,7 +71,7 @@ flowchart TD
 
 ## 3. Data Architecture & Firestore Schema
 
-All tournament data resides in Firestore under root collections managed via typed converters:
+All tournament data resides in Firestore under root collections managed via typed converters (`src/lib/db/firebase.ts`):
 
 ### Collection: `categories`
 
@@ -78,7 +81,7 @@ Each document represents a competition category division within a tournament:
 interface CategoryBase {
   athletes: Judoka[];
   currentMatch: string | null;
-  duration: number;
+  duration: number; // stored in tenths of a second (e.g., 4 min = 2400)
   id: string;
   matches: Match[];
   name: string;
@@ -90,7 +93,7 @@ interface CategoryBase {
 #### Category Type Variants:
 
 1. **`PoolCategory` (`type: 'pool'`)**:
-   Standard round-robin structure where `matches` contains all pair pairings generated via the Berger rotation algorithm.
+   Standard round-robin structure where `matches` contains all pairings generated via the Berger rotation algorithm.
 2. **`DoublePoolCategory` (`type: 'double_pool'`)**:
    Contains sub-pools and championship finals:
    ```typescript
@@ -106,7 +109,7 @@ interface CategoryBase {
    }
    ```
 3. **`BracketsCategory` (`type: 'brackets'`)**:
-   Contains structured double-elimination bracket rounds:
+   Contains structured double-elimination (Full Repechage) bracket rounds:
    ```typescript
    interface BracketsExtension {
      rounds: Array<{
@@ -119,18 +122,21 @@ interface CategoryBase {
 
 ### Collection: `allowed_accounts`
 
-Administrative whitelist governing user access:
+Administrative whitelist governing user access (`src/lib/types/allowed-user.type.ts`):
 
 ```typescript
 interface AllowedUser {
   email: string;
+  enabled: boolean;
   id: string;
 }
 ```
 
+`isEmailAllowed` queries `allowed_accounts` requiring both `email == <userEmail>` and `enabled == true`.
+
 ---
 
-## 4. Client-Side Reactive Match Engine
+## 4. Client-Side Reactive Match Engine & Spectator Mirroring
 
 Match execution operates as a dedicated client-side state machine. Because scorekeeping at the table cannot afford network latency, all countdowns, pin timers, point additions, and victory condition evaluations are computed synchronously in memory.
 
@@ -141,24 +147,28 @@ Match execution operates as a dedicated client-side state machine. Because score
    - Evaluates victory conditions reactively via `$effect` in `watchWinnerOrLoser(type)`.
    - Supports undo/correction via `removeIppon`, `removeWazari`, `removeYuko`, and `removeShido`.
 2. **`TimerState` (`src/lib/state/match/timer-state.svelte.ts`)**:
-   - Manages match clock running at 100ms intervals (tracking tenths of seconds).
+   - Manages the match clock running at 100ms intervals (tracking tenths of seconds).
    - Counts down from `duration` to `00:00`.
-   - Automatically activates **Golden Score** mode upon timer expiration when points are tied, reversing the clock into an elapsed-time count-up.
+   - Automatically activates **Golden Score** mode when resumed at `00:00`, reversing the clock into an elapsed-time count-up.
 3. **`OsaekomiState` (`src/lib/state/match/osaekomi-state.svelte.ts`)**:
    - Manages the active pin clock running at 1-second intervals.
    - Escalates points automatically:
-     - **5s**: awards `Yuko`. In **Golden Score**, reaching 5s ends the contest immediately (_Sore-made_).
-     - **10s**: revokes Yuko and awards `Waza-ari` (or `Ippon` if the judoka already has a previous `Waza-ari`).
-     - **20s**: revokes Waza-ari and awards `Ippon` (halting the match).
-   - Supports **Mate** (main pause resetting unfinalized groundwork), **Sonomama / Yoshi** (dedicated hold timer pause freezing both clocks together without losing hold time, and resuming both on play), and **Extra Time** (allowing a pin to finish if regulation time expires while hold is active).
+     - **5s**: awards `Yuko` (in **Golden Score**, ends the contest immediately).
+     - **10s**: revokes `Yuko` and awards `Waza-ari` (or triggers win if the judoka already holds a previous `Waza-ari`).
+     - **20s**: revokes `Waza-ari` and awards `Ippon` (halting the match).
+   - Supports **Mate** (main pause resetting unfinalized groundwork outside extra time), **Sonomama / Yoshi** (dedicated hold timer pause freezing both clocks together without losing hold time, and resuming both on play), and **Osae-komi Extra Time**.
 4. **`localStorageMatchState` (`src/lib/state/match/local-storage-match-state.svelte.ts`)**:
-   - Synchronizes live match state, scores, and active times to browser storage, preventing catastrophic data loss during accidental reloads.
+   - Mirrors live match state (`jbcb-championship-match`, `jbcb-championship-time`, `jbcb-championship-osaekomi`, `jbcb-championship-osaekomi-type`, `jbcb-championship-golden-score`, `jbcb-championship-category-name`, `jbcb-championship-match-type`, `jbcb-championship-next-match`) to `localStorage` so the public **Spectator Scoreboard** (`/view`) stays synchronized in real time across tabs/windows on the same device.
+   - Records failed Firestore save payloads in `jbcb-championship-error` when `saveMatchCommand` throws.
+   - **Important**: Reloading or navigating away from the match page overwrites `MatchState` from server data and resets live `localStorage` keys on unmount; `localStorage` is **not** used for mid-match crash/reload recovery.
+5. **Screen Wake Lock (`wake-lock.svelte`)**:
+   - Acquires a browser `WakeLockSentinel` while a match screen is mounted (and re-acquires on tab visibility restoration) to prevent table devices from sleeping mid-contest.
 
 ---
 
-## 5. Scoring & Victory Hierarchy (IJF 2025+ Rules)
+## 5. Scoring & Victory Hierarchy
 
-The software implements the official International Judo Federation (IJF) scoring system under the 2025+ refereeing rules:
+The match engine targets the **IJF Sport and Organisation Rules (August 2026)**. For the full rule-by-rule compliance matrix and known bugs/gaps (including _Osae-komi Extra Time_ edge cases, _Shido_ during active _Osae-komi_, and missing _Direct/Double Hansoku-make_, _Fusen-gachi_, and _Kiken-gachi_ states), see [IJF Compliance Audit](./ijf-compliance.md).
 
 ### Regulation Time Evaluation
 
@@ -167,63 +177,85 @@ The software implements the official International Judo Federation (IJF) scoring
    - Scored 2 `Waza-ari` (_Waza-ari-awasete-ippon_).
    - Opponent receives 3 `Shido` (_Hansoku-make_ disqualification).
 2. **Expiration of Regulation Time (`timer === 0`)**:
-   - Athlete with more `Waza-ari` wins.
-   - If `Waza-ari` are tied (e.g. 0-0 or 1-1), athlete with more `Yuko` wins.
-   - If both `Waza-ari` and `Yuko` are equal, match enters **Golden Score**. 1st and 2nd Shido do not break regulation ties.
+   - Judoka with more `Waza-ari` wins.
+   - If `Waza-ari` are tied (e.g., 0–0 or 1–1), judoka with more `Yuko` wins.
+   - If both `Waza-ari` and `Yuko` are equal, the match enters **Golden Score**. 1st and 2nd `Shido` do not break regulation ties.
 
 ### Golden Score Evaluation
 
-- The first athlete to score **any technical score** (1 `Yuko`, 1 `Waza-ari`, or 1 `Ippon`) or whose opponent receives a 3rd `Shido` immediately wins (_Sore-made_). An immobilization hold reaching 5 seconds awards Yuko and ends the contest immediately.
+- The first judoka to score **any technical score** (1 `Yuko`, 1 `Waza-ari`, or 1 `Ippon`) or whose opponent receives a 3rd `Shido` immediately wins (_Sore-made_). An immobilization hold reaching 5 seconds awards `Yuko` and ends the contest immediately.
 
 ---
 
-## 6. Tournament Progression & Tie-Breaking Algorithms
+## 6. Tournament Progression, Category Operations & Ranking
 
-### 6.1 Berger Round-Robin Rotation (`createMatchesPool`)
+### 6.1 Category Creation, Editing & Atomic Judoka Transfer
 
-For single pools and double-pool subgroups, the match pairing generator applies the standard Berger round-robin algorithm:
+- **Creation (`createCategoryCommand`)**: Generates matches deterministically via `generateCategory`. Minimum judoka counts currently enforced:
+  - UI (`src/routes/new/components/category-type.svelte`): `pool >= 2`, `double_pool >= 4`, `brackets >= 6`.
+  - Server/DB (`src/lib/remote/categories.remote.ts`, `src/lib/db/create-cateogry.ts`): `pool >= 2`, `double_pool >= 4`, `brackets >= 3`.
+- **Editing (`editCategoryCommand`)**: Runs inside a Firestore transaction (`src/lib/db/edit-category.ts`). If no non-bye match has been completed, the entire category grid is regenerated. Once any match has a winner, structural changes (modifying `athletes` or `type`) are rejected, and only metadata (`name`, `duration`, `tournament`) can be updated.
+- **Judoka Transfer (`moveJudokaCommand`)**: Moves a judoka atomically between two **not-started** categories in a single Firestore transaction (`src/lib/remote/judoka.remote.ts`), regenerating both categories' grids.
 
-- If athlete count $N$ is odd, a dummy `undefined` competitor (Bye) is appended to make $N$ even.
+### 6.2 Category Naming & Automatic Sorting (`sortCategories`)
+
+Category lists and print views automatically sort categories using `src/lib/utils/categories-utils.ts` by parsing tokens from each category's `name`:
+
+1. **Age group**: Regex `/U\d{1,2}/` (sorted numerically ascending, e.g., `U11` → `U13` → `U15`; unmatched names sort last).
+2. **Gender**: Regex `/F|M/` (`F` before `M`, unmatched last).
+3. **Weight class**: Regex `/(?<sign>\+|-)\d{1,3}/` (sorted ascending by magnitude, with `+X` ordered immediately after `-X`, e.g., `-50` → `-55` → `+55`).
+
+### 6.3 Berger Round-Robin Rotation (`createMatchesPool`)
+
+For single pools and double-pool subgroups, the match pairing generator applies the Berger round-robin algorithm:
+
+- If athlete count $N$ is odd, a dummy `undefined` competitor (**Bye**) is appended to make $N$ even.
 - Competitors are partitioned into Group A and Group B.
-- For each subsequent round $r \in [1, N-1]$, Group A rotates clockwise while fixing the first element, guaranteeing that every judoka faces every opponent exactly once with alternating sash colors where possible.
+- For each round $r \in [1, N-1]$, Group A rotates clockwise while fixing the first element, pairing every judoka once and filtering out Bye matches.
 
-### 6.2 Single-Pool Ranking Formulation (`getRankingPool`)
+### 6.4 Current Single-Pool Ranking Implementation (`getRankingPool`)
 
-Pool standings are computed using a four-tier hierarchical comparator:
+> **Note**: The algorithm below describes the **current code implementation**, which diverges from IJF SOR (August 2026) Section 2.5.5.1 (`100 / 10 / 1`, all scores including losses, and Shido tie-breaker) and Section 2.6.1/2.6.2 (single bronze for 3–5 athletes). See [docs/ijf-compliance.md](./ijf-compliance.md) for the exact gap analysis.
+
+Pool standings are currently computed using a four-tier comparator:
 
 1. **Match Points ($\mathcal{M}$)**:
    $$\mathcal{M} = 2 \times \text{Wins}$$
 2. **Evaluation Points ($\mathcal{E}$)**:
-   Quality points accumulated across winning matches:
+   Quality points accumulated across winning matches (winner's highest tier only):
    $$
    \mathcal{E}_i = \begin{cases}
    10 & \text{if won by Ippon, 2 Waza-ari, or opponent Hansoku-make} \\
    7 & \text{if won by 1 Waza-ari} \\
    5 & \text{if won by Yuko} \\
-   7 & \text{fallback for non-technical victory}
+   0 & \text{otherwise (no score recorded)}
    \end{cases}
    $$
 3. **Head-to-Head Direct Clash**:
-   If two judoka share identical $\mathcal{M}$ and $\mathcal{E}$, the winner of their direct individual match ranks higher.
+   If two judoka share identical $\mathcal{M}$ and $\mathcal{E}$, the winner of their direct match ranks higher.
 4. **Circle of Beating Resolution**:
-   If three or more competitors are tied in a cycle ($A \to B \to C \to A$) with identical $\mathcal{M}$ and $\mathcal{E}$, the tie is broken by total **remaining victory time** ($\mathcal{T}_{\text{win}}$):
+   If three or more competitors are tied in a cycle ($A \to B \to C \to A$) with identical $\mathcal{M}$ and $\mathcal{E}$, the tie is broken by total **Remaining Time in Win** ($\mathcal{T}_{\text{win}}$):
    $$\mathcal{T}_{\text{win}} = \sum_{m \in \text{Victories}} t_{\text{final}} \times (1 \text{ if regulation else } -1)$$
-   The judoka with the greatest remaining victory time (fastest victories) takes precedence.
+   The judoka with the greatest remaining victory time (fastest victories) ranks higher.
 
-### 6.3 Double-Elimination Bracket Tree (`createBrackets`)
+### 6.5 Double-Elimination Bracket Tree (`createBrackets`)
 
-For large categories:
+For larger categories:
 
-- Computes bracket capacity $2^{\lceil \log_2 N \rceil}$ and seeds byes in Round 1.
-- Defeated judoka from championship rounds drop into corresponding repechage brackets (`repechage` and `loser` lists).
-- Culminates in two bronze-medal repechage finals (3rd place) and one gold-medal final (1st and 2nd place).
+- Computes bracket capacity $2^{\lceil \log_2 N \rceil}$, places byes in Round 1, and attempts to avoid same-club Round 1 pairings.
+- Defeated judoka from championship rounds drop into the Full Repechage (`loser` and `repechage`) paths; Bye matches are skipped automatically during `saveMatch`.
+- Culminates in two bronze-medal finals (3rd and 5th places) and one gold-medal final (1st and 2nd places).
+
+### 6.6 Printing & Auto-Print Configuration
+
+Print routes (`/categories/[category_id]/print`, `/categories/print`, `/categories/print/registered`, `/categories/print/summary`) read the public environment variable `PUBLIC_AUTO_PRINT` (`src/env.ts`). Unless set to `'false'`, printable views automatically trigger `window.print()` on load.
 
 ---
 
 ## 7. Security & Authentication Architecture
 
-- **Session Authentication**: Managed via `Better-Auth` cookies verified on every non-public request in SvelteKit's `hooks.server.ts`.
-- **Authorization Whitelist**: The user's authenticated Google email is verified against the Firestore `allowed_accounts` collection before rendering protected routes.
-- **Public vs Protected Routes**:
-  - Public: `/login`, `/error`.
-  - Protected: `/`, `/settings`, `/categories/*`, `/new`, `/club-ranking`, `/print/*`.
+- **Session Authentication**: Managed via `Better-Auth` cookies verified on every request in `src/hooks.server.ts`.
+- **Authorization Whitelist**: The authenticated user's Google email is checked against Firestore `allowed_accounts` (`email == user.email && enabled == true`) before allowing protected pages, non-auth `/api/*` endpoints, or SvelteKit Remote Function calls (`event.isRemoteRequest`).
+- **Public vs Protected Routes** (`src/hooks.server.ts`):
+  - **Public**: `/login`, `/error`, `/view`, `/api/auth/*`.
+  - **Protected**: `/`, `/settings`, `/categories/*`, `/new`, `/club-ranking`, `/print/*`, and all Remote Functions.

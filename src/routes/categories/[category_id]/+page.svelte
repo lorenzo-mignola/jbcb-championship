@@ -17,6 +17,12 @@
   const category = $derived(data.category);
   const matches = $derived(category?.matches.filter(isNotByeMatch) || []);
   const started = $derived(matches.some(match => Boolean(match.winner)));
+  const hasDoubleBronze = $derived.by(() => {
+    if (category?.type !== 'pool' || !category.doubleBronze) {
+      return false;
+    }
+    return category.athletes.length >= 4 && category.athletes.length <= 5;
+  });
 </script>
 
 <div>
@@ -69,12 +75,20 @@
       </div>
     </div>
     <AthleteList athletes={category.athletes}></AthleteList>
-    <div class='my-2 flex gap-2'>
+    <div class='my-2 flex flex-wrap items-center gap-2'>
       <p>Durata incontri:</p>
       <span
         class='badge border border-surface-500 preset-tonal-surface'>
         {formatTimeString(category.duration)}
       </span>
+      {#if hasDoubleBronze}
+        <span
+          class='badge border border-surface-500 preset-tonal-surface'
+          data-testid='double-bronze-badge'
+        >
+          🥉 2 bronzi
+        </span>
+      {/if}
     </div>
     <Stats {category} />
   {/if}

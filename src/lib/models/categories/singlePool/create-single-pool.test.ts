@@ -1,9 +1,12 @@
 import { produce } from 'immer';
 import { describe, expect, it } from 'vitest';
 
+import type { PoolCategory } from '../../../types/category.type';
 import type { Judoka } from '../../../types/judoka.type';
 
+import { getRanking } from '../../ranking/category';
 import { createSinglePool } from './create-single-pool';
+import { updateSinglePool } from './update-single-pool';
 
 const name = 'single';
 
@@ -207,5 +210,95 @@ describe('singlePool even', () => {
   it('should create category with 1 athlete', () => {
     const pool = createSinglePool(name, athletes.slice(0, 1), 0);
     expect(pool.athletes).toHaveLength(1);
+  });
+
+  it('should preserve athlete club in created matches', () => {
+    const pool = createSinglePool(
+      name,
+      [
+        { club: 'JBCB Bellinzona', id: '1', name: 'Marco' },
+        { club: 'Judo Lugano', id: '2', name: 'Luca' },
+      ],
+      1800,
+    );
+
+    expect(pool.matches[0].white?.club).toBe('JBCB Bellinzona');
+    expect(pool.matches[0].blue?.club).toBe('Judo Lugano');
+  });
+
+  it('should set doubleBronze only when enabled', () => {
+    const defaultPool = createSinglePool(name, athletes.slice(0, 4), 1800);
+    const doubleBronzePool = createSinglePool(name, athletes.slice(0, 4), 1800, '', true);
+
+    expect(defaultPool.doubleBronze).toBeUndefined();
+    expect(doubleBronzePool.doubleBronze).toBe(true);
+  });
+});
+
+describe('updateSinglePool exclusion (Art. 18.2.2 & Art. 19)', () => {
+  it('auto-awards remaining pool matches when a judoka is excluded and skips them', () => {
+    const poolAthletes: Judoka[] = [
+      { id: 'A', name: 'A' },
+      { id: 'B', name: 'B' },
+      { id: 'C', name: 'C' },
+      { id: 'D', name: 'D' },
+    ];
+    let category = {
+      ...createSinglePool('Exclusion Pool', poolAthletes, 1800, 'T1'),
+      id: 'cat-excl',
+    } as PoolCategory;
+
+    // Play match 0 normally -> white wins by Ippon
+    const m0 = category.matches[0];
+    category = updateSinglePool(category, {
+      ...m0,
+      finalTime: 1000,
+      goldenScore: false,
+      white: { ...m0.white!, ippon: 1 },
+      winner: 'white',
+    }) as PoolCategory;
+
+    // Match 1: blue receives Direct Hansoku-make with tournament exclusion (excludeLoser: true)
+    const m1 = category.matches.find(m => m.id === category.currentMatch)!;
+    const excludedId = m1.blue!.id;
+    category = updateSinglePool(category, {
+      ...m1,
+      excludeLoser: true,
+      finalTime: 900,
+      goldenScore: false,
+      winner: 'white',
+      winReason: 'hansoku_make',
+    }) as PoolCategory;
+
+    // All remaining matches involving excludedId must now be resolved as opponent wins
+    const excludedMatches = category.matches.filter(
+      m => m.white?.id === excludedId || m.blue?.id === excludedId,
+    );
+    expect(excludedMatches.every(m => Boolean(m.winner))).toBe(true);
+
+    // currentMatch must skip any auto-resolved match and point to an unplayed match
+    if (category.currentMatch) {
+      const next = category.matches.find(m => m.id === category.currentMatch)!;
+      expect(next.winner).toBeUndefined();
+      expect(next.white?.id).not.toBe(excludedId);
+      expect(next.blue?.id).not.toBe(excludedId);
+    }
+
+    // Finish remaining matches normally
+    while (category.currentMatch) {
+      const current = category.matches.find(m => m.id === category.currentMatch)!;
+      category = updateSinglePool(category, {
+        ...current,
+        finalTime: 1000,
+        goldenScore: false,
+        white: { ...current.white!, ippon: 1 },
+        winner: 'white',
+      }) as PoolCategory;
+    }
+
+    // Opponents who won via auto-resolution received 100 Evaluation Points for those wins
+    const ranking = getRanking(category);
+    expect(ranking).toHaveLength(4);
+    expect(ranking.some(r => (r.evaluationPoint ?? 0) >= 100)).toBe(true);
   });
 });

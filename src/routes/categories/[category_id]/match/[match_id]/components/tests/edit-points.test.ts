@@ -293,7 +293,6 @@ describe.each([
         const opponentType = getOpponentType(type)!;
         data.match[type].shido = 3;
         data.match.winner = opponentType;
-        data.match[opponentType].ippon = 1;
       }),
     });
 

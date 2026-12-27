@@ -9,6 +9,7 @@ const CategoryTypeSchema = z.enum(['pool', 'double_pool', 'brackets']);
 export const CategoryBaseSchema = z.object({
   athletes: z.array(JudokaSchema),
   currentMatch: z.string().or(z.null()),
+  doubleBronze: z.boolean().optional(),
   duration: z.coerce.number(),
   id: z.string(),
   matches: z.array(MatchSchema),

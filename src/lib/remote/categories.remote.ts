@@ -7,6 +7,7 @@ import { MatchSchema } from '#lib/types/match.type';
 
 const CategoryInputSchema = CategoryBaseSchema.pick({
   athletes: true,
+  doubleBronze: true,
   duration: true,
   name: true,
   tournament: true,
@@ -20,7 +21,7 @@ const CategoryInputSchema = CategoryBaseSchema.pick({
       return data.athletes.length >= 4;
     }
     if (data.type === 'brackets') {
-      return data.athletes.length >= 3;
+      return data.athletes.length >= 6;
     }
     return true;
   },

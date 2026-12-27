@@ -15,22 +15,30 @@ export function validateCategoryAthletes(
   if (type === 'double_pool' && athletesCount < 4) {
     throw new Error('Double pool category requires at least 4 judoka');
   }
-  if (type === 'brackets' && athletesCount < 3) {
-    throw new Error('Brackets category requires at least 3 judoka');
+  if (type === 'brackets' && athletesCount < 6) {
+    throw new Error('Brackets category requires at least 6 judoka');
   }
 }
 
+type CreateCategoryInput = Pick<
+  Category,
+  'name' | 'athletes' | 'type' | 'duration' | 'tournament' | 'doubleBronze'
+>;
+
 export function generateCategory({
   athletes,
+  doubleBronze,
   duration,
   name,
   tournament,
   type,
-}: Pick<Category, 'name' | 'athletes' | 'type' | 'duration' | 'tournament'>) {
+}: CreateCategoryInput) {
   validateCategoryAthletes(type, athletes.length);
   switch (type) {
-    case 'pool':
-      return createSinglePool(name, athletes, duration, tournament);
+    case 'pool': {
+      const hasDoubleBronze = Boolean(doubleBronze && athletes.length >= 4 && athletes.length <= 5);
+      return createSinglePool(name, athletes, duration, tournament, hasDoubleBronze);
+    }
     case 'brackets':
       return createBrackets(name, athletes, duration, tournament);
     case 'double_pool':
@@ -42,15 +50,17 @@ export function generateCategory({
 
 export async function createCategory({
   athletes,
+  doubleBronze,
   duration,
   name,
   tournament,
   type,
-}: Pick<Category, 'name' | 'athletes' | 'type' | 'duration' | 'tournament'>) {
+}: CreateCategoryInput) {
   const doc = await db
     .collection(CATEGORIES_COLLECTION)
     .add(generateCategory({
       athletes,
+      doubleBronze,
       duration,
       name,
       tournament,

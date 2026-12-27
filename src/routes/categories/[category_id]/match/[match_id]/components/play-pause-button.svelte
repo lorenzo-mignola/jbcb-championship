@@ -10,7 +10,12 @@
 
   import { reset } from '../../../edit/reset';
 
-  const disabled = $derived(Boolean(matchState.match?.winner) || osaekomiState.isExtraTime);
+  const isFrozenExtraTime = $derived(
+    osaekomiState.isExtraTime && Boolean(osaekomiState.type) && !osaekomiState.isPlaying,
+  );
+  const disabled = $derived(
+    Boolean(matchState.match?.winner) || (osaekomiState.isExtraTime && !isFrozenExtraTime),
+  );
 
   onDestroy(() => reset());
 </script>

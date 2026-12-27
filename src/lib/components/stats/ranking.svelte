@@ -1,7 +1,7 @@
 <script lang='ts'>
   import type { Category } from '#lib/types/category.type';
 
-  import { getRanking } from '#lib/models/ranking/category';
+  import { getMedalType, getRanking } from '#lib/models/ranking/category';
 
   import Rank from './rank.svelte';
 
@@ -11,11 +11,13 @@
   }
 
   const { category, compact = false }: Props = $props();
+  const athletesCount = $derived(category.athletes.length);
+  const doubleBronze = $derived(Boolean(category.doubleBronze));
   const ranking = $derived.by(() => getRanking(category).filter((rank) => {
     if (!compact) {
       return true;
     }
-    return rank.rank <= 4;
+    return Boolean(getMedalType({ athletesCount, doubleBronze, rank: rank.rank }));
   }));
 </script>
 
@@ -26,6 +28,8 @@
     {#each ranking as rankingAthlete (rankingAthlete.id)}
       <li class='flex justify-between py-1'>
         <Rank
+          {athletesCount}
+          {doubleBronze}
           name={category.athletes.find(athlete => athlete.id === rankingAthlete.id)?.name}
           club={category.athletes.find(athlete => athlete.id === rankingAthlete.id)?.club}
           rank={rankingAthlete.rank}

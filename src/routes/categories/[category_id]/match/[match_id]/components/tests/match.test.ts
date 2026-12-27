@@ -31,6 +31,19 @@ describe('match data', () => {
     expect(within(nextMatchElement).getByText('BIANCO judoka')).toBeInTheDocument();
     expect(within(nextMatchElement).getByText('BLU judoka')).toBeInTheDocument();
   });
+
+  it('renders white judoka on top and blue judoka on bottom', () => {
+    render(Match, { data });
+
+    const whiteCard = screen.getByTestId(`judoka-card-${data.match.white.id}`);
+    const blueCard = screen.getByTestId(`judoka-card-${data.match.blue.id}`);
+
+    expect(whiteCard.classList).toContain('judoka-white-card');
+    expect(blueCard.classList).toContain('judoka-blue-card');
+    expect(
+      whiteCard.compareDocumentPosition(blueCard) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
 });
 
 describe('initial state match', () => {
@@ -211,6 +224,87 @@ describe('end match', () => {
 
     vi.advanceTimersByTime(data.category.duration * TIME_CLOCK_MULTIPLIER);
 
+    await waitFor(() => {
+      expect(screen.getByTestId('timer')).toHaveTextContent('00:00');
+    });
+    expect(matchState.match?.winner).toBeUndefined();
+  });
+
+  it('does not accumulate yuko and decides waza-ari ties by yuko at 00:00', async () => {
+    const user = userEvent.setup({
+      advanceTimers: (ms: number) => vi.advanceTimersByTime(ms),
+    });
+    const whiteCardId = data.match.white.id;
+    const blueCardId = data.match.blue.id;
+    render(Match, { data });
+
+    const playPauseButton = screen.getByTestId<HTMLButtonElement>('play-pause');
+    const whiteCard = screen.getByTestId(`judoka-card-${whiteCardId}`);
+    const blueCard = screen.getByTestId(`judoka-card-${blueCardId}`);
+
+    await user.click(playPauseButton);
+    // Both score 1 waza-ari, white scores 2 yuko, blue scores 1 yuko
+    await user.click(within(whiteCard).getByRole('button', { name: /Waza-ari/i }));
+    await user.click(within(blueCard).getByRole('button', { name: /Waza-ari/i }));
+    await user.click(within(whiteCard).getByRole('button', { name: /Yuko/i }));
+    await user.click(within(whiteCard).getByRole('button', { name: /Yuko/i }));
+    await user.click(within(blueCard).getByRole('button', { name: /Yuko/i }));
+
+    // 2 Yuko must NOT accumulate into a 2nd Waza-ari or end the match early
+    expect(within(whiteCard).getByTestId('judoka-score')).toHaveTextContent('0 1 2');
+    expect(matchState.match?.winner).toBeUndefined();
+
+    // At 00:00, higher Yuko breaks the 1-1 Waza-ari tie
+    vi.advanceTimersByTime(data.category.duration * TIME_CLOCK_MULTIPLIER);
+    await waitFor(() => {
+      expect(screen.getByTestId('timer')).toHaveTextContent('00:00');
+    });
+    expect(matchState.match?.winner).toBe('white');
+  });
+
+  it('awards win to 1 waza-ari over multiple yuko at 00:00', async () => {
+    const user = userEvent.setup({
+      advanceTimers: (ms: number) => vi.advanceTimersByTime(ms),
+    });
+    const whiteCardId = data.match.white.id;
+    const blueCardId = data.match.blue.id;
+    render(Match, { data });
+
+    const playPauseButton = screen.getByTestId<HTMLButtonElement>('play-pause');
+    const whiteCard = screen.getByTestId(`judoka-card-${whiteCardId}`);
+    const blueCard = screen.getByTestId(`judoka-card-${blueCardId}`);
+
+    await user.click(playPauseButton);
+    await user.click(within(whiteCard).getByRole('button', { name: /Waza-ari/i }));
+    await user.click(within(blueCard).getByRole('button', { name: /Yuko/i }));
+    await user.click(within(blueCard).getByRole('button', { name: /Yuko/i }));
+    await user.click(within(blueCard).getByRole('button', { name: /Yuko/i }));
+
+    expect(within(blueCard).getByTestId('judoka-score')).toHaveTextContent('0 0 3');
+    expect(matchState.match?.winner).toBeUndefined();
+
+    vi.advanceTimersByTime(data.category.duration * TIME_CLOCK_MULTIPLIER);
+    await waitFor(() => {
+      expect(screen.getByTestId('timer')).toHaveTextContent('00:00');
+    });
+    expect(matchState.match?.winner).toBe('white');
+  });
+
+  it('does not break a regulation tie using 1 or 2 shido at 00:00', async () => {
+    const user = userEvent.setup({
+      advanceTimers: (ms: number) => vi.advanceTimersByTime(ms),
+    });
+    const blueCardId = data.match.blue.id;
+    render(Match, { data });
+
+    const playPauseButton = screen.getByTestId<HTMLButtonElement>('play-pause');
+    const blueCard = screen.getByTestId(`judoka-card-${blueCardId}`);
+
+    await user.click(playPauseButton);
+    await user.click(within(blueCard).getByRole('button', { name: /Shido/i }));
+    await user.click(within(blueCard).getByRole('button', { name: /Shido/i }));
+
+    vi.advanceTimersByTime(data.category.duration * TIME_CLOCK_MULTIPLIER);
     await waitFor(() => {
       expect(screen.getByTestId('timer')).toHaveTextContent('00:00');
     });

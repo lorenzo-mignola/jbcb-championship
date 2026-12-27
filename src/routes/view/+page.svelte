@@ -19,43 +19,53 @@
   const whitePoints = $derived(getPoints(white));
   const bluePoints = $derived(getPoints(blue));
 
+  const displayPhaseLabel = $derived.by(() => {
+    if (localStorageMatchState.phaseLabel) {
+      return localStorageMatchState.phaseLabel;
+    }
+    if (localStorageMatchState.matchType === 'repechage') {
+      return 'Ripescaggio';
+    }
+    return '';
+  });
+
   const min = $derived(getMinutes(localStorageMatchState.time));
   const sec = $derived(getSeconds(localStorageMatchState.time));
 </script>
 
 <div class='local-view-container'>
-  <div class='mb-10 flex items-center justify-between'>
-    <h1 class='text-6xl'>
+  <div class='mb-4 flex items-center justify-between gap-4'>
+    <h1 class='truncate text-5xl'>
       {#if localStorageMatchState.categoryName}
         {localStorageMatchState.categoryName}
       {:else}
         &nbsp;
       {/if}
     </h1>
-    <div class='text-5xl'>
+    <div class='flex shrink-0 items-center gap-3 text-4xl'>
+      {#if displayPhaseLabel}
+        <span class='italic' data-testid='view-phase'>{displayPhaseLabel}</span>
+      {/if}
       {#if localStorageMatchState.matchType === 'medal'}
         <span
           class='
-            badge border-4 border-warning-600 text-4xl shadow-md
+            badge border-4 border-warning-600 text-3xl shadow-md
             shadow-warning-600
           '
           title="Incontro valido per l'assegnazione delle medaglie">🏅</span
         >
       {/if}
-      {#if localStorageMatchState.matchType === 'repechage'}
-        <span class='italic'>Ripescaggio</span>
-      {/if}
     </div>
   </div>
   <div
-    class='judoka-white-card border-2 text-8xl!'
+    class='judoka-white-card border-2 text-7xl!'
     class:border-transparent={winner !== 'white'}
     class:local-winner={winner === 'white'}
   >
     <JudokaNameAndPoints athlete={white} points={whitePoints} />
   </div>
   <div
-    class='judoka-blue-card border-2 text-8xl!'
+    class='judoka-blue-card border-2 text-7xl!'
     class:border-transparent={winner !== 'blue'}
     class:local-winner={winner === 'blue'}
   >
@@ -69,7 +79,7 @@
     timer={localStorageMatchState.osaekomiTime}
     view={true}
   />
-  <div class='mt-4 flex justify-end'>
+  <div class='mt-1 flex justify-end'>
     <NextMatch nextMatch={localStorageMatchState.nextMatch} view={true} />
   </div>
   <FullScreen />
@@ -83,8 +93,8 @@
     display: none !important;
   }
   .local-view-container {
-    height: calc(100vh - 64px);
-    @apply flex flex-col justify-center;
+    min-height: calc(100vh - 64px);
+    @apply flex flex-col justify-center py-2;
   }
   .local-winner {
     @apply border-yellow-300 shadow-lg shadow-yellow-300/50;

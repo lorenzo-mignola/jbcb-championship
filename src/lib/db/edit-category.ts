@@ -18,7 +18,7 @@ export async function editCategory(
   categoryId: string,
   categoryEdit: Pick<
     Category,
-    'name' | 'athletes' | 'type' | 'duration' | 'tournament'
+    'name' | 'athletes' | 'type' | 'duration' | 'tournament' | 'doubleBronze'
   >,
 ) {
   const categoryRef = categoriesCollection.doc(categoryId);
@@ -49,6 +49,12 @@ export async function editCategory(
 
     if (hasCompletedMatches) {
       transaction.update(categoryRef, {
+        doubleBronze: Boolean(
+          categoryEdit.doubleBronze
+          && existingCategory.type === 'pool'
+          && existingCategory.athletes.length >= 4
+          && existingCategory.athletes.length <= 5,
+        ),
         duration: categoryEdit.duration,
         name: categoryEdit.name,
         tournament: categoryEdit.tournament,
@@ -114,7 +120,7 @@ export async function saveMatch(
       : categoryUpdated.matches.length;
 
   if (
-    category.type === 'brackets'
+    (category.type === 'brackets' || category.type === 'double_pool')
     && needSkipMatch(categoryUpdated)
     && currentLoop >= 0
   ) {

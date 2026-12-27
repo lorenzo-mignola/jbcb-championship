@@ -1,53 +1,31 @@
+import type { RankingAthlete } from '../../types/category.type';
 import type { Match } from '../../types/match.type';
 
-import { getOpponentType } from '../../utils/judoka-utils';
+import { getMatchRanking } from './match-ranking';
 
-export function getRankingBrackets(matches: Match[]) {
-  const lastMatchIndex = matches.length - 1;
-  if (lastMatchIndex < 0) {
+export function getRankingBrackets(matches: Match[]): RankingAthlete[] {
+  const goldFinal = matches.at(-1);
+  if (!goldFinal) {
     return [];
   }
-  const goldFinal = matches[lastMatchIndex];
-  const firstBronzeFinal = lastMatchIndex >= 1
-    ? matches[lastMatchIndex - 1]
-    : undefined;
-  const secondBronzeFinal = lastMatchIndex >= 2
-    ? matches[lastMatchIndex - 2]
-    : undefined;
 
-  const ranking = [];
+  const bronzeFinals = [
+    matches.at(-2),
+    matches.at(-3),
+  ].filter(match => match != null);
 
-  if (goldFinal?.winner) {
-    ranking.push({
-      id: goldFinal[goldFinal.winner]?.id,
-      rank: 1,
-    });
-    ranking.push({
-      id: goldFinal[getOpponentType(goldFinal.winner)!]?.id,
-      rank: 2,
-    });
-  }
+  const goldRanking = getMatchRanking(goldFinal, {
+    bothDisqualifiedRank: 2,
+    loserRank: 2,
+    winnerRank: 1,
+  });
+  const bronzeRanking = bronzeFinals.flatMap(bronzeFinal =>
+    getMatchRanking(bronzeFinal, {
+      bothDisqualifiedRank: 5,
+      loserRank: 5,
+      winnerRank: 3,
+    }),
+  );
 
-  if (firstBronzeFinal?.winner) {
-    ranking.push({
-      id: firstBronzeFinal[firstBronzeFinal.winner]?.id,
-      rank: 3,
-    });
-    ranking.push({
-      id: firstBronzeFinal[getOpponentType(firstBronzeFinal.winner)!]?.id,
-      rank: 5,
-    });
-  }
-  if (secondBronzeFinal?.winner) {
-    ranking.push({
-      id: secondBronzeFinal[secondBronzeFinal.winner]?.id,
-      rank: 3,
-    });
-    ranking.push({
-      id: secondBronzeFinal[getOpponentType(secondBronzeFinal.winner)!]?.id,
-      rank: 5,
-    });
-  }
-
-  return ranking.sort((a, b) => a.rank - b.rank);
+  return goldRanking.concat(bronzeRanking).sort((a, b) => a.rank - b.rank);
 }

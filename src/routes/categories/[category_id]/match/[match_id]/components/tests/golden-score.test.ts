@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { matchState } from '#lib/state/match/match-state.svelte';
+import { timerState } from '#lib/state/match/timer-state.svelte';
 import categoryMock from '#tests/mock/category.json';
 import matchMock from '#tests/mock/match.json';
 import match2Mock from '#tests/mock/match2.json';
@@ -181,4 +182,80 @@ describe('golden score', () => {
       expect(playPauseButton.classList).toContain('play');
     },
   );
+
+  it('preserves golden score timer and badge when a match is won by yuko', async () => {
+    const user = userEvent.setup();
+    const { id } = data.match.white;
+
+    await setupGoldenScore();
+    vi.advanceTimersByTime(12 * ONE_SECOND_TIMER);
+    await waitFor(() => {
+      expect(screen.getByTestId('timer')).toHaveTextContent('00:12');
+    });
+
+    const card = screen.getByTestId(`judoka-card-${id}`);
+    await user.click(within(card).getByRole('button', { name: /Yuko/i }));
+
+    expect(matchState.match?.winner).toBe('white');
+    expect(timerState.isGoldenScore).toBe(true);
+    expect(screen.getByTestId('golden-score-badge')).toBeVisible();
+    expect(screen.getByTestId('timer')).toHaveTextContent('00:12');
+  });
+
+  it('ends match immediately after 5s osaekomi (Yuko) in golden score', async () => {
+    const user = userEvent.setup();
+    const { id } = data.match.white;
+
+    await setupGoldenScore();
+    vi.advanceTimersByTime(3 * ONE_SECOND_TIMER);
+
+    const card = screen.getByTestId(`judoka-card-${id}`);
+    await user.click(within(card).getByRole('button', { name: /Osae-komi/i }));
+
+    vi.advanceTimersByTime(5 * ONE_SECOND_TIMER);
+
+    await waitFor(() => {
+      expect(matchState.match?.winner).toBe('white');
+    });
+    expect(matchState.match?.white?.yuko).toBe(1);
+    expect(matchState.match?.goldenScore).toBe(true);
+    expect(screen.getByTestId<HTMLButtonElement>('play-pause').classList).toContain('play');
+  });
+
+  it('carries shido from regular time into golden score and ends on 3rd shido', async () => {
+    const user = userEvent.setup();
+    const whiteId = data.match.white.id;
+    const blueId = data.match.blue.id;
+    render(Match, { data });
+
+    const playPauseButton = screen.getByTestId<HTMLButtonElement>('play-pause');
+    const whiteCard = screen.getByTestId(`judoka-card-${whiteId}`);
+    const blueCard = screen.getByTestId(`judoka-card-${blueId}`);
+
+    await user.click(playPauseButton);
+    // Give 2 shidos to blue during regular time
+    const blueShidoButton = within(blueCard).getByRole('button', { name: /Shido/i });
+    await user.click(blueShidoButton);
+    await user.click(blueShidoButton);
+
+    // End regular time -> 2 shidos do not decide winner
+    vi.advanceTimersByTime(data.category.duration * TIME_CLOCK_MULTIPLIER);
+    await waitFor(() => {
+      expect(screen.getByTestId('timer')).toHaveTextContent('00:00');
+    });
+    expect(matchState.match?.winner).toBeUndefined();
+
+    // Start Golden Score -> 2 yellow cards still shown
+    await user.click(playPauseButton);
+    expect(screen.getByTestId('golden-score-badge')).toBeVisible();
+    expect(within(blueCard).queryAllByTestId('shido-yellow')).toHaveLength(2);
+
+    // 3rd shido in Golden Score -> white wins by Hansoku-make without technical ippon
+    await user.click(blueShidoButton);
+    expect(matchState.match?.winner).toBe('white');
+    expect(matchState.match?.winReason).toBe('hansoku_make');
+    expect(matchState.match?.goldenScore).toBe(true);
+    expect(within(blueCard).getByTestId('shido-red')).toBeInTheDocument();
+    expect(within(whiteCard).getByTestId('judoka-score')).toHaveTextContent('0 0 0');
+  });
 });

@@ -1,164 +1,196 @@
-import { descend, prop, sortWith } from 'ramda';
+import { ascend, descend, eqBy, groupWith, sort } from 'ramda';
 
 import type { RankingAthlete } from '../../types/category.type';
 import type { Judoka } from '../../types/judoka.type';
-import type { Match, MatchJudoka, MatchWithWinner } from '../../types/match.type';
+import type { JudokaType, Match, MatchJudoka, WinReason } from '../../types/match.type';
 
-import { getOpponentType } from '../../utils/judoka-utils';
+import { getOpponentType, isJudokaWinner } from '../../utils/judoka-utils';
 
-interface RankingWithEven {
+interface AthleteStanding {
   evaluationPoint: number;
   id: string;
   matchPoint: number;
   opponentWin: string[];
   remainingTimeInWin: number;
+  shido: number;
 }
 
-function sortByDirect(a: RankingWithEven, b: RankingWithEven) {
-  const aIsWinnerDirect = a.opponentWin.includes(b.id);
-  if (aIsWinnerDirect) {
-    return -1;
-  }
-  const bIsWinnerDirect = b.opponentWin.includes(a.id);
-  if (bIsWinnerDirect) {
-    return 1;
-  }
-
-  return 0;
+interface EvaluationPointOptions {
+  isWinner?: boolean;
+  opponentShido?: number;
+  winReason?: WinReason;
 }
 
-function getLosersOf(allRankings: RankingWithEven[]) {
-  return (id: string) => allRankings.find(rank => rank.id === id);
-}
-
-// check if there's a circle of beating (A->B, B->C, C->A)
-function isCircle(getLoserFn: (id: string) => RankingWithEven | undefined) {
-  return (evaluationPoints: number, matchPoints: number) =>
-    (id: string, opponentId: string) => {
-      const losers = getLoserFn(id);
-      if (!losers) {
-        return false;
-      }
-      if (
-        losers.evaluationPoint !== evaluationPoints
-        || losers.matchPoint !== matchPoints
-      ) {
-        return false;
-      }
-      return losers.opponentWin.includes(opponentId);
-    };
-}
-
-function isCircleOfBeating(allRankings: RankingWithEven[]) {
-  return (a: RankingWithEven, b: RankingWithEven) => {
-    const aWinAgainstB = a.opponentWin.includes(b.id);
-    const bWinAgainstA = b.opponentWin.includes(a.id);
-
-    if (!aWinAgainstB && !bWinAgainstA) {
-      return false;
-    }
-
-    const { evaluationPoint, matchPoint } = a;
-    const isCircleBy = isCircle(getLosersOf(allRankings))(
-      evaluationPoint,
-      matchPoint,
-    );
-
-    const isCircleByB = b.opponentWin.some(idWinB =>
-      isCircleBy(idWinB, a.id),
-    );
-    const isCircleByA = a.opponentWin.some(idWinA =>
-      isCircleBy(idWinA, b.id),
-    );
-
-    return isCircleByA || isCircleByB;
-  };
-}
-
-export function getEvaluationPoint(winner?: MatchJudoka | null): number {
-  if (!winner) {
+export function getEvaluationPoint(
+  judoka?: MatchJudoka | null,
+  options?: EvaluationPointOptions,
+): number {
+  if (!judoka) {
     return 0;
   }
-  if (winner.ippon === 1 || winner.wazari === 2) {
-    return 10;
+  const isSpecialWin
+    = Boolean(options?.isWinner)
+      && (options?.winReason === 'hansoku_make'
+        || options?.winReason === 'forfeit'
+        || (options?.opponentShido ?? 0) >= 3);
+
+  if (isSpecialWin || judoka.ippon >= 1 || judoka.wazari >= 2) {
+    return 100;
   }
-  if (winner.wazari === 1) {
-    return 7;
-  }
-  if ((winner.yuko ?? 0) > 0) {
-    return 5;
-  }
-  return 0;
+
+  const rawPoints = judoka.wazari * 10 + (judoka.yuko ?? 0);
+  return Math.min(100, rawPoints);
 }
 
-export function getRankingPool(matches: Match[], athletes: Judoka[]) {
-  const athleteMap: Record<
-    string,
-    { matchPoint: number; evaluationPoint: number; remainingTimeInWin: number }
-  > = athletes.reduce((map, athlete) => {
-    const { id } = athlete;
-    return {
-      ...map,
-      [id]: { evaluationPoint: 0, matchPoint: 0, remainingTimeInWin: 0 },
-    };
-  }, {});
+function getMatchShidoForJudoka(
+  match: Match,
+  type: JudokaType,
+  judoka: MatchJudoka,
+): number {
+  if (!judoka) {
+    return 0;
+  }
+  if (match.winner === 'none') {
+    return 3;
+  }
+  const isLoser = isJudokaWinner(match.winner) && match.winner !== type;
+  if (isLoser && (match.winReason === 'hansoku_make' || judoka.shido >= 3)) {
+    return 3;
+  }
+  return judoka.shido;
+}
 
-  matches.forEach((match) => {
-    if (!match.winner) {
-      return;
-    }
-    const winner = match[match.winner];
-    if (!winner) {
-      return;
-    }
-    athleteMap[winner.id].matchPoint += 2;
-    const evaluationPoint = getEvaluationPoint(winner);
-    athleteMap[winner.id].evaluationPoint += evaluationPoint;
-    if (!match.finalTime) {
-      return;
-    }
-    const remainingTimeInWin = match.finalTime * (match.goldenScore
-      ? -1
-      : 1);
-    athleteMap[winner.id].remainingTimeInWin += remainingTimeInWin;
-  });
+const SIDES: readonly JudokaType[] = ['white', 'blue'];
 
-  const rankingWithEven: RankingWithEven[] = Object.entries(athleteMap)
-    .map(([id, points]) => ({ id, ...points }))
-    .map((athleteRank) => {
-      const win = matches.filter((match): match is MatchWithWinner => {
-        const { winner } = match;
-        if (!winner) {
-          return false;
+function groupByKey<T>(
+  items: T[],
+  getKey: (item: T) => number,
+  direction: 'asc' | 'desc',
+): T[][] {
+  const comparator = direction === 'desc'
+    ? descend(getKey)
+    : ascend(getKey);
+
+  return groupWith(eqBy(getKey), sort(comparator, items));
+}
+
+function partitionByDirectComparison(group: AthleteStanding[]): AthleteStanding[][] {
+  if (group.length !== 2) {
+    return [group];
+  }
+
+  const ids = new Set(group.map(a => a.id));
+  const headToHeadWins = (athlete: AthleteStanding) =>
+    athlete.opponentWin.filter(opponentId => ids.has(opponentId)).length;
+
+  const partitioned = groupByKey(group, headToHeadWins, 'desc');
+  return partitioned.length > 1
+    ? partitioned
+    : [group];
+}
+
+function resolveTieGroup(group: AthleteStanding[]): AthleteStanding[][] {
+  if (group.length <= 1) {
+    return [group];
+  }
+
+  // 3. Direct comparison (resolves 2-way ties and non-cyclic multi-way ties)
+  const byDirect = partitionByDirectComparison(group);
+  if (byDirect.length > 1) {
+    return byDirect.flatMap(subGroup => resolveTieGroup(subGroup));
+  }
+
+  // 4. Lowest accumulated Shido
+  const byShido = groupByKey(group, a => a.shido, 'asc');
+  if (byShido.length > 1) {
+    return byShido.flatMap(subGroup => resolveTieGroup(subGroup));
+  }
+
+  // 5. Shortest total winning contest time (equivalent to highest remainingTimeInWin)
+  const byTime = groupByKey(group, a => a.remainingTimeInWin, 'desc');
+  if (byTime.length > 1) {
+    return byTime.flatMap(subGroup => resolveTieGroup(subGroup));
+  }
+
+  // Unresolved tie after all IJF Sec. 2.5.5.1 criteria -> equal placing (ex-aequo)
+  return [group];
+}
+
+export function getRankingPool(matches: Match[], athletes: Judoka[]): RankingAthlete[] {
+  const athleteMap: Record<string, AthleteStanding> = Object.fromEntries(
+    athletes.map(athlete => [
+      athlete.id,
+      {
+        evaluationPoint: 0,
+        id: athlete.id,
+        matchPoint: 0,
+        opponentWin: [],
+        remainingTimeInWin: 0,
+        shido: 0,
+      },
+    ]),
+  );
+
+  matches
+    .filter(match => Boolean(match.winner))
+    .forEach((match) => {
+      SIDES.forEach((side) => {
+        const judoka = match[side];
+        const standing = judoka
+          ? athleteMap[judoka.id]
+          : undefined;
+        if (!judoka || !standing) {
+          return;
         }
-        return match[winner]?.id === athleteRank.id;
-      });
 
-      const opponentWin = win
-        .map(winMatch => winMatch[getOpponentType(winMatch.winner)!]?.id)
-        .filter((id): id is string => Boolean(id));
-      return { ...athleteRank, opponentWin };
+        const opponentType = getOpponentType(side);
+        const opponent = opponentType
+          ? match[opponentType]
+          : undefined;
+        const isWinner = match.winner === side;
+
+        standing.evaluationPoint += getEvaluationPoint(judoka, {
+          isWinner,
+          opponentShido: opponent?.shido,
+          winReason: match.winReason,
+        });
+        standing.shido += getMatchShidoForJudoka(match, side, judoka);
+
+        if (isWinner) {
+          standing.matchPoint += 2;
+          if (opponent?.id) {
+            standing.opponentWin.push(opponent.id);
+          }
+          if (match.finalTime !== null) {
+            standing.remainingTimeInWin
+              += match.finalTime * (match.goldenScore
+                ? -1
+                : 1);
+          }
+        }
+      });
     });
 
-  const isCircleOfBeatingOfRankings = isCircleOfBeating(rankingWithEven);
+  const standings = Object.values(athleteMap);
 
-  const sortByDirectOrTime = (a: RankingWithEven, b: RankingWithEven) => {
-    if (isCircleOfBeatingOfRankings(a, b)) {
-      return b.remainingTimeInWin - a.remainingTimeInWin;
-    }
-    return sortByDirect(a, b);
-  };
+  // 1. Match points (wins), 2. Evaluation points, 3-5. Tie-breakers with equal placing
+  const groupedByPrimary = groupByKey(standings, a => a.matchPoint, 'desc')
+    .flatMap(group => groupByKey(group, a => a.evaluationPoint, 'desc'))
+    .flatMap(group => resolveTieGroup(group));
 
-  const sorted = sortWith<RankingWithEven>([
-    descend(prop('matchPoint')),
-    descend(prop('evaluationPoint')),
-    sortByDirectOrTime,
-  ])(rankingWithEven);
-
-  return sorted.map<RankingAthlete>((athleteRank, index) => ({
-    evaluationPoint: athleteRank.evaluationPoint,
-    id: athleteRank.id,
-    matchPoint: athleteRank.matchPoint,
-    rank: index + 1,
-  }));
+  return groupedByPrimary.reduce<{ currentRank: number; ranked: RankingAthlete[] }>(
+    ({ currentRank, ranked }, tiedGroup) => ({
+      currentRank: currentRank + tiedGroup.length,
+      ranked: [
+        ...ranked,
+        ...tiedGroup.map(athlete => ({
+          evaluationPoint: athlete.evaluationPoint,
+          id: athlete.id,
+          matchPoint: athlete.matchPoint,
+          rank: currentRank,
+        })),
+      ],
+    }),
+    { currentRank: 1, ranked: [] },
+  ).ranked;
 }

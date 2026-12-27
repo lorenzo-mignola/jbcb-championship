@@ -2,14 +2,16 @@
   import { getRankingIcon } from '#lib/models/ranking/category';
 
   interface Props {
+    athletesCount?: number;
     club: string | undefined;
+    doubleBronze?: boolean;
     name?: string | undefined;
     rank: number;
   }
 
-  const { club, name = '-', rank }: Props = $props();
+  const { athletesCount, club, doubleBronze = false, name = '-', rank }: Props = $props();
 
-  const rankIcon = $derived(getRankingIcon(rank));
+  const rankIcon = $derived(getRankingIcon({ athletesCount, doubleBronze, rank }));
 </script>
 
 <span

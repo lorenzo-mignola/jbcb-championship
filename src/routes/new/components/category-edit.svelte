@@ -6,6 +6,7 @@
   import { categoryTypeState } from '#lib/state/category-edit/category-type-state.svelte';
 
   import Athletes from './athletes.svelte';
+  import CategoryDoubleBronze from './category-double-bronze.svelte';
   import CategoryDuration from './category-duration.svelte';
   import CategoryName from './category-name.svelte';
   import CategoryType from './category-type.svelte';
@@ -40,10 +41,12 @@
 
 <CategoryType />
 
+<CategoryDoubleBronze />
+
 <button
   class='
     mx-auto mt-10 mb-1 btn flex w-full items-end preset-filled-secondary-500
-    btn-lg
+    py-3 btn-lg
   '
   disabled={!canClick || loading}
   type='submit'

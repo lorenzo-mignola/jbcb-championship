@@ -151,7 +151,7 @@ describe.each([
     expect(within(card).queryAllByTestId('shido-red')).toHaveLength(1);
   });
 
-  it('should set 10 to opponent when is 3 shido', async () => {
+  it('should not add technical ippon to opponent scoreboard when is 3 shido', async () => {
     const user = userEvent.setup();
     const { id } = data.match[type];
     const { id: opponentId } = data.match[getOpponentType(type)!];
@@ -167,7 +167,8 @@ describe.each([
     await user.click(buttonShido);
     await user.click(buttonShido);
 
-    expect(within(opponentCard).getByTestId('judoka-score')).toHaveTextContent('1 0 0');
+    expect(within(opponentCard).getByTestId('judoka-score')).toHaveTextContent('0 0 0');
+    expect(matchState.match?.winReason).toBe('hansoku_make');
   });
 
   it('should set opponent as when is 3 shido', async () => {
@@ -370,7 +371,7 @@ describe.each([
     expect(within(card).queryAllByTestId('shido-red')).toHaveLength(1);
   });
 
-  it('should set 1 0 0 to opponent when is 3 shido', async () => {
+  it('should not add technical ippon to opponent scoreboard when is 3 shido', async () => {
     const user = userEvent.setup();
     const { id } = data.match[type];
     const { id: opponentId } = data.match[getOpponentType(type)!];
@@ -394,7 +395,8 @@ describe.each([
     await waitFor(() => {
       expect(playPauseButton.classList).toContain('play');
     });
-    expect(within(opponentCard).getByTestId('judoka-score')).toHaveTextContent('1 0 0');
+    expect(within(opponentCard).getByTestId('judoka-score')).toHaveTextContent('0 0 0');
+    expect(matchState.match?.winReason).toBe('hansoku_make');
   });
 
   it('should set opponent as when is 3 shido', async () => {

@@ -51,6 +51,12 @@ class TimerState {
       clearInterval(this.#interval);
     }
 
+    // Yoshi after Sono-mama during extra-time Osae-komi: resume hold without starting Golden Score
+    if (osaekomiState.isExtraTime && osaekomiState.type) {
+      osaekomiState.startOsaekomi();
+      return;
+    }
+
     if (this.#timer === 0) {
       this.#isGoldenScore = true;
     }
@@ -66,7 +72,7 @@ class TimerState {
       if (this.#isPlaying) {
         this.#timer = this.#isGoldenScore
           ? inc(this.#timer)
-          : dec(this.#timer);
+          : Math.max(0, dec(this.#timer));
       }
     }, 100);
   };

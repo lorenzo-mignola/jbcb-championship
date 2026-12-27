@@ -22,10 +22,10 @@ export function needSkipMatch(category: Category) {
 export function getByeWinner(match: Match) {
   const { blue, white } = match;
   if (white) {
-    return 'white';
+    return 'white' as const;
   }
   if (blue) {
-    return 'blue';
+    return 'blue' as const;
   }
-  return undefined;
+  return 'none' as const;
 }
