@@ -71,7 +71,7 @@
         fixed inset-0 z-50 flex items-center justify-center p-4
       '>
         <Dialog.Content class='
-          w-full max-w-xl space-y-4 card bg-gray-200 p-5 shadow-2xl
+          w-full max-w-xl space-y-4 card bg-surface-100-900 p-5 shadow-2xl
         '>
           <header class='flex items-center justify-between'>
             <Dialog.Title class='h4 font-bold'>Squalifiche e ritiri</Dialog.Title>
