@@ -2,8 +2,8 @@ import type {
   BracketsCategory,
   Category,
   DoublePoolCategory,
-} from '../types/category.type';
-import type { Match } from '../types/match.type';
+} from '#types/category.type';
+import type { Match } from '#types/match.type';
 
 export interface MatchPhase {
   isMedalMatch: boolean;

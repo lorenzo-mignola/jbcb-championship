@@ -1,6 +1,7 @@
-import type { Category } from '../types/category.type';
+import type { Category } from '#types/category.type';
 
-import { isNotByeMatch } from '../models/ranking/category';
+import { isNotByeMatch } from '#models/ranking/category';
+
 import { categoriesCollection } from './categories-collection';
 
 export async function getCategory(id: string): Promise<Category | undefined> {

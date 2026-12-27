@@ -6,11 +6,10 @@
   import { resolve } from '$app/paths';
   import { pwaInfo } from 'virtual:pwa-info';
 
-  import Reload from '#lib/icons/reload.svelte';
-  import { toaster } from '#lib/state/utils/toaster-state';
-
-  import Avatar from '../lib/auth/avatar.svelte';
-  import LightSwitch from '../lib/components/light-switch.svelte';
+  import Avatar from '#auth/avatar.svelte';
+  import LightSwitch from '#components/light-switch.svelte';
+  import Reload from '#icons/reload.svelte';
+  import { toaster } from '#state/utils/toaster-state';
 
   const { children } = $props();
   const webManifestLink = $derived(pwaInfo ? pwaInfo.webManifest.linkTag : '');

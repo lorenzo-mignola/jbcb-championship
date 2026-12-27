@@ -1,6 +1,6 @@
 <script lang='ts'>
-  import EnterFullScreen from '#lib/icons/enter-full-screen.svelte';
-  import ExitFullScreen from '#lib/icons/exit-full-screen.svelte';
+  import EnterFullScreen from '#icons/enter-full-screen.svelte';
+  import ExitFullScreen from '#icons/exit-full-screen.svelte';
 
   let fullScreen = $state(false);
 

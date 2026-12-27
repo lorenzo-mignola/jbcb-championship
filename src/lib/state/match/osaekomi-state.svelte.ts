@@ -1,7 +1,7 @@
 import { inc } from 'ramda';
 import { untrack } from 'svelte';
 
-import type { JudokaType } from '../../types/match.type';
+import type { JudokaType } from '#types/match.type';
 
 import { localStorageMatchState } from './local-storage-match-state.svelte';
 import { matchState } from './match-state.svelte';

@@ -2,15 +2,15 @@ import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import MatchPage from '#routes/categories/[category_id]/match/[match_id]/+page.svelte';
 import {
   localStorageMatchState,
-} from '#lib/state/match/local-storage-match-state.svelte';
+} from '#state/match/local-storage-match-state.svelte';
 import categoryMock from '#tests/mock/category.json';
 import matchMock from '#tests/mock/match.json';
 import match2Mock from '#tests/mock/match2.json';
 import { ONE_SECOND_TIMER, TIME_CLOCK_MULTIPLIER } from '#tests/util/constants';
 
-import MatchPage from '../../categories/[category_id]/match/[match_id]/+page.svelte';
 import ViewPage from '../+page.svelte';
 
 const baseData = {

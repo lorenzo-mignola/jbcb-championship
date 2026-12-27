@@ -3,9 +3,9 @@
 
   import {
     localStorageMatchState,
-  } from '#lib/state/match/local-storage-match-state.svelte';
-  import { matchState } from '#lib/state/match/match-state.svelte.js';
-  import { timerState } from '#lib/state/match/timer-state.svelte.js';
+  } from '#state/match/local-storage-match-state.svelte';
+  import { matchState } from '#state/match/match-state.svelte';
+  import { timerState } from '#state/match/timer-state.svelte';
 
   import Footer from './components/footer.svelte';
   import Judoka from './components/judoka/judoka.svelte';

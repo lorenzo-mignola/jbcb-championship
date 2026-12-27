@@ -1,8 +1,9 @@
-import type { Category } from '../types/category.type';
+import type { Category } from '#types/category.type';
 
-import { createBrackets } from '../models/categories/brackets/create-brackets';
-import { createDoublePool } from '../models/categories/doublePool/create-double-pool';
-import { createSinglePool } from '../models/categories/singlePool/create-single-pool';
+import { createBrackets } from '#models/categories/brackets/create-brackets';
+import { createDoublePool } from '#models/categories/doublePool/create-double-pool';
+import { createSinglePool } from '#models/categories/singlePool/create-single-pool';
+
 import { CATEGORIES_COLLECTION, db } from './firebase';
 
 export function validateCategoryAthletes(

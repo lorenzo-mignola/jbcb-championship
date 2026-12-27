@@ -1,5 +1,5 @@
-import type { BracketsCategory } from '../../../types/category.type';
-import type { Judoka } from '../../../types/judoka.type';
+import type { BracketsCategory } from '#types/category.type';
+import type { Judoka } from '#types/judoka.type';
 
 import { getMatches } from './create-matches';
 import { createRounds } from './create-rounds';

@@ -3,8 +3,8 @@
   import { browser } from '$app/env';
   import { onMount } from 'svelte';
 
-  import PrintButton from '#lib/components/print-button.svelte';
-  import { isMobile } from '#lib/utils/mobile.js';
+  import PrintButton from '#components/print-button.svelte';
+  import { isMobile } from '#utils/mobile';
 
   import PrintCategoryRankingOnly from '../components/print-category-ranking-only.svelte';
   import PrintCategory from '../components/print-category.svelte';

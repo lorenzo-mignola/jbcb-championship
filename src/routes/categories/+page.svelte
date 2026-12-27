@@ -1,9 +1,8 @@
 <script lang='ts'>
   import { resolve } from '$app/paths';
 
-  import Check from '#lib/icons/check.svelte';
-
-  import Search from '../../lib/icons/search.svelte';
+  import Check from '#icons/check.svelte';
+  import Search from '#icons/search.svelte';
 
   const { data } = $props();
 

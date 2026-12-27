@@ -1,9 +1,9 @@
 <script lang='ts'>
   import type { Snippet } from 'svelte';
 
-  import LoadingSpinner from '#lib/components/loading-spinner.svelte';
-  import { categoryNameState } from '#lib/state/category-edit/category-name-state.svelte';
-  import { categoryTypeState } from '#lib/state/category-edit/category-type-state.svelte';
+  import LoadingSpinner from '#components/loading-spinner.svelte';
+  import { categoryNameState } from '#state/category-edit/category-name-state.svelte';
+  import { categoryTypeState } from '#state/category-edit/category-type-state.svelte';
 
   import Athletes from './athletes.svelte';
   import CategoryDoubleBronze from './category-double-bronze.svelte';

@@ -3,9 +3,9 @@ import '@testing-library/jest-dom/vitest';
 import '@testing-library/svelte/vitest';
 import { afterEach, beforeEach, vi } from 'vitest';
 
-import { matchState } from '../../src/lib/state/match/match-state.svelte';
-import { osaekomiState } from '../../src/lib/state/match/osaekomi-state.svelte';
-import { timerState } from '../../src/lib/state/match/timer-state.svelte';
+import { matchState } from '#state/match/match-state.svelte';
+import { osaekomiState } from '#state/match/osaekomi-state.svelte';
+import { timerState } from '#state/match/timer-state.svelte';
 
 vi.stubGlobal('matchMedia', vi.fn().mockReturnValue([]));
 

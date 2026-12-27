@@ -1,7 +1,7 @@
-import type { Category } from '../../../types/category.type';
-import type { Match } from '../../../types/match.type';
+import type { Category } from '#types/category.type';
+import type { Match } from '#types/match.type';
 
-import { isByeMatch } from '../../ranking/category';
+import { isByeMatch } from '#models/ranking/category';
 
 export function needSkipMatch(category: Category) {
   if (!category.currentMatch) {

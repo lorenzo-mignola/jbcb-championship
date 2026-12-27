@@ -1,5 +1,5 @@
-import type { Judoka } from '../../../types/judoka.type';
-import type { MatchJudoka } from '../../../types/match.type';
+import type { Judoka } from '#types/judoka.type';
+import type { MatchJudoka } from '#types/match.type';
 
 export function resetAthlete(
   athlete?: MatchJudoka | Judoka,

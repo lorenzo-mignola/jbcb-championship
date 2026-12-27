@@ -1,11 +1,12 @@
 import { T } from 'ramda';
 
-import type { Judoka } from '#lib/types/judoka.type';
-import type { Match } from '#lib/types/match.type';
-import type { Rounds } from '#lib/types/rounds.type';
+import type { Judoka } from '#types/judoka.type';
+import type { Match } from '#types/match.type';
+import type { Rounds } from '#types/rounds.type';
 
-import { getRandomElement } from '../../../utils/match-utils';
-import { createMatch } from '../../match';
+import { createMatch } from '#models/match';
+import { getRandomElement } from '#utils/match-utils';
+
 import { removeAthlete } from './remove-athlete';
 
 function pickAthlete(

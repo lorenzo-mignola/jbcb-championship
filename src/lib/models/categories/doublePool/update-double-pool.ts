@@ -1,10 +1,11 @@
 import { produce } from 'immer';
 
-import type { DoublePoolCategory } from '../../../types/category.type';
-import type { Match } from '../../../types/match.type';
+import type { DoublePoolCategory } from '#types/category.type';
+import type { Match } from '#types/match.type';
 
-import { isJudokaWinner } from '../../../utils/judoka-utils';
-import { getRankingPool } from '../../ranking/category';
+import { getRankingPool } from '#models/ranking/category';
+import { isJudokaWinner } from '#utils/judoka-utils';
+
 import { resetAthlete } from '../brackets/reset-athlete';
 import { applyPoolMatchUpdate, getExcludedLoserId } from '../singlePool/update-single-pool';
 

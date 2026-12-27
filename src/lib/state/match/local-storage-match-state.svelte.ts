@@ -1,5 +1,5 @@
-import type { Category } from '../../types/category.type';
-import type { JudokaType, Match } from '../../types/match.type';
+import type { Category } from '#types/category.type';
+import type { JudokaType, Match } from '#types/match.type';
 
 import { persistLocalStore } from '../utils/persist-local-state.svelte';
 

@@ -1,7 +1,8 @@
 <script lang='ts'>
   import { shortcut } from '@svelte-put/shortcut';
 
-  import type { JudokaType } from '../../types/match.type';
+  import type { JudokaType } from '#types/match.type';
+
   import type { ShortcutFunction } from './shortcut-function.type';
 
   import { getKey } from './get-key';

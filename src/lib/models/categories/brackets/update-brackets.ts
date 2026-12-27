@@ -1,5 +1,5 @@
-import type { BracketsCategory } from '../../../types/category.type';
-import type { Match } from '../../../types/match.type';
+import type { BracketsCategory } from '#types/category.type';
+import type { Match } from '#types/match.type';
 
 import { getMatches } from './create-matches';
 import { getMatchType, getRoundByMatch } from './find-round-and-match';

@@ -1,9 +1,9 @@
 <script lang='ts'>
   import { Switch } from '@skeletonlabs/skeleton-svelte';
 
-  import { athletesState } from '#lib/state/category-edit/athletes-state.svelte';
-  import { categoryTypeState } from '#lib/state/category-edit/category-type-state.svelte';
-  import { doubleBronzeState } from '#lib/state/category-edit/double-bronze-state.svelte';
+  import { athletesState } from '#state/category-edit/athletes-state.svelte';
+  import { categoryTypeState } from '#state/category-edit/category-type-state.svelte';
+  import { doubleBronzeState } from '#state/category-edit/double-bronze-state.svelte';
 
   const athletesCount = $derived(athletesState.athletes.length);
   const canConfigureDoubleBronze = $derived(

@@ -1,9 +1,10 @@
-import type { DoublePoolCategory } from '../../../types/category.type';
-import type { Judoka } from '../../../types/judoka.type';
-import type { Match } from '../../../types/match.type';
+import type { DoublePoolCategory } from '#types/category.type';
+import type { Judoka } from '#types/judoka.type';
+import type { Match } from '#types/match.type';
 
-import { createMatch } from '../../match';
-import { shuffleArray } from '../../ranking/category';
+import { createMatch } from '#models/match';
+import { shuffleArray } from '#models/ranking/category';
+
 import { createMatchesPool } from '../singlePool/create-single-pool';
 
 function createPools(athletes: Judoka[]) {

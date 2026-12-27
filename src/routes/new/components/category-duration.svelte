@@ -1,10 +1,10 @@
 <script lang='ts'>
   import { Slider } from '@skeletonlabs/skeleton-svelte';
 
-  import Add from '#lib/icons/add.svelte';
-  import Subtract from '#lib/icons/subtract.svelte';
-  import { durationState } from '#lib/state/category-edit/duration-state.svelte';
-  import { formatTimeString } from '#lib/utils/timer-utils';
+  import Add from '#icons/add.svelte';
+  import Subtract from '#icons/subtract.svelte';
+  import { durationState } from '#state/category-edit/duration-state.svelte';
+  import { formatTimeString } from '#utils/timer-utils';
 
   const step = 30 * 10;
   const min = 1 * 60 * 10;

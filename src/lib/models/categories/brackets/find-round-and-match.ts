@@ -1,6 +1,6 @@
-import type { BracketsCategory } from '#lib/types/category.type';
-import type { Match } from '#lib/types/match.type';
-import type { BracketRound, Rounds } from '#lib/types/rounds.type';
+import type { BracketsCategory } from '#types/category.type';
+import type { Match } from '#types/match.type';
+import type { BracketRound, Rounds } from '#types/rounds.type';
 
 export function getRoundByMatch(
   rounds: Rounds,

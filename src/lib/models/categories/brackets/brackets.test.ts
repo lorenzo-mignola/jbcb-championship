@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { BracketsCategory } from '../../../types/category.type';
-import type { Judoka } from '../../../types/judoka.type';
-import type { Match } from '../../../types/match.type';
+import type { BracketsCategory } from '#types/category.type';
+import type { Judoka } from '#types/judoka.type';
+import type { Match } from '#types/match.type';
 
-import { getRanking } from '../../ranking/category';
-import { getClubRaking } from '../../ranking/club-ranking';
+import { getRanking } from '#models/ranking/category';
+import { getClubRaking } from '#models/ranking/club-ranking';
+
 import { getByeWinner, needSkipMatch } from './auto-update-next-match';
 import { createBrackets, updateBrackets } from './brackets';
 import { getCurrentMatch } from './get-current-match';

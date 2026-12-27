@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import Login from '#lib/auth/login.svelte';
+  import Login from '#auth/login.svelte';
 </script>
 
 <div

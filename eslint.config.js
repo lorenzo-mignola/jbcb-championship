@@ -6,11 +6,26 @@ export default antfu(
     formatters: true,
     rules: {
       'eslint-comments/require-description': 'error',
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              message: 'Use subpath aliases (#*/*) instead of deep relative imports.',
+              regex: '^(\\.\\./){2,}',
+            },
+            {
+              message: 'Use subpath aliases (#*/*) instead of relative imports into src/lib.',
+              regex: '^\\.\\./lib(/|$)',
+            },
+          ],
+        },
+      ],
       'perfectionist/sort-enums': ['error'],
       'perfectionist/sort-imports': [
         'error',
         {
-          internalPattern: ['^#lib(/.*)?$', '^#tests(/.*)?$', '^#routes(/.*)?$'],
+          internalPattern: ['^#[a-z]+(/.*)?$'],
           newlinesBetween: 1,
           type: 'alphabetical',
         },

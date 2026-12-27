@@ -2,19 +2,19 @@
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
 
-  import { editCategoryCommand } from '#lib/remote/categories.remote';
-  import { athletesState } from '#lib/state/category-edit/athletes-state.svelte.js';
-  import { categoryNameState } from '#lib/state/category-edit/category-name-state.svelte.js';
-  import { categoryTypeState } from '#lib/state/category-edit/category-type-state.svelte.js';
-  import { doubleBronzeState } from '#lib/state/category-edit/double-bronze-state.svelte.js';
-  import { durationState } from '#lib/state/category-edit/duration-state.svelte.js';
-  import { tournamentState } from '#lib/state/settings/tournament-state.js';
+  import { editCategoryCommand } from '#remote/categories.remote';
+  import CategoryEdit from '#routes/new/components/category-edit.svelte';
+  import { athletesState } from '#state/category-edit/athletes-state.svelte';
+  import { categoryNameState } from '#state/category-edit/category-name-state.svelte';
+  import { categoryTypeState } from '#state/category-edit/category-type-state.svelte';
+  import { doubleBronzeState } from '#state/category-edit/double-bronze-state.svelte';
+  import { durationState } from '#state/category-edit/duration-state.svelte';
+  import { tournamentState } from '#state/settings/tournament-state';
   import {
     categoriesNotStartedState,
-  } from '#lib/state/utils/categories-not-started-state.svelte.js';
-  import { toaster } from '#lib/state/utils/toaster-state.js';
+  } from '#state/utils/categories-not-started-state.svelte';
+  import { toaster } from '#state/utils/toaster-state';
 
-  import CategoryEdit from '../../../new/components/category-edit.svelte';
   import { initializeCategory } from './initialize-category';
   import { reset } from './reset';
 

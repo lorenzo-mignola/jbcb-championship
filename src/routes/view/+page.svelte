@@ -1,17 +1,17 @@
 <script lang='ts'>
-  import FullScreen from '#lib/components/full-screen.svelte';
-  import { getPoints } from '#lib/state/match/judoka-points-state.svelte';
+  import FullScreen from '#components/full-screen.svelte';
+  import JudokaNameAndPoints from
+    // eslint-disable-next-line style/max-len -- long route component import path
+    '#routes/categories/[category_id]/match/[match_id]/components/judoka/judoka-name-and-points.svelte';
+  import NextMatch from
+    '#routes/categories/[category_id]/match/[match_id]/components/next-match.svelte';
+  import TimerView from
+    '#routes/categories/[category_id]/match/[match_id]/components/timer-view.svelte';
+  import { getPoints } from '#state/match/judoka-points-state.svelte';
   import {
     localStorageMatchState,
-  } from '#lib/state/match/local-storage-match-state.svelte';
-  import { getMinutes, getSeconds } from '#lib/utils/timer-utils';
-
-  import JudokaNameAndPoints from
-    '../categories/[category_id]/match/[match_id]/components/judoka/judoka-name-and-points.svelte';
-  import NextMatch from
-    '../categories/[category_id]/match/[match_id]/components/next-match.svelte';
-  import TimerView from
-    '../categories/[category_id]/match/[match_id]/components/timer-view.svelte';
+  } from '#state/match/local-storage-match-state.svelte';
+  import { getMinutes, getSeconds } from '#utils/timer-utils';
 
   const white = $derived(localStorageMatchState.match.white);
   const blue = $derived(localStorageMatchState.match.blue);

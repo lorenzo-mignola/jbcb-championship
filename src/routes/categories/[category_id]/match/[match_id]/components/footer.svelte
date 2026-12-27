@@ -1,9 +1,9 @@
 <script lang='ts'>
   import { resolve } from '$app/paths';
 
-  import type { Match } from '#lib/types/match.type';
+  import type { Match } from '#types/match.type';
 
-  import Back from '#lib/icons/back.svelte';
+  import Back from '#icons/back.svelte';
 
   import NextMatchDrawer from './next-match-drawer.svelte';
   import NextMatch from './next-match.svelte';

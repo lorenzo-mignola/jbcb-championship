@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
+import type { Category, PoolCategory } from '#types/category.type';
+import type { Judoka } from '#types/judoka.type';
+
 import ko from '#tests/mock/2ko.json';
 import double from '#tests/mock/double-pool.json';
 import single from '#tests/mock/single-pool.json';
-
-import type { Category, PoolCategory } from '../../types/category.type';
-import type { Judoka } from '../../types/judoka.type';
 
 import { createSinglePool } from '../categories/singlePool/create-single-pool';
 import { updateSinglePool } from '../categories/singlePool/update-single-pool';

@@ -1,7 +1,7 @@
 import { complement } from 'ramda';
 
-import type { Category, RankingAthlete } from '../../types/category.type';
-import type { Match } from '../../types/match.type';
+import type { Category, RankingAthlete } from '#types/category.type';
+import type { Match } from '#types/match.type';
 
 import { getRankingBrackets } from './ranking-brackets';
 import { getRankingDoublePool } from './ranking-double-pool';

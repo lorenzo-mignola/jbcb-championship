@@ -1,9 +1,10 @@
 import { produce, setAutoFreeze } from 'immer';
 import { untrack } from 'svelte';
 
-import type { JudokaType, Match } from '../../types/match.type';
+import type { JudokaType, Match } from '#types/match.type';
 
-import { getOpponentType } from '../../utils/judoka-utils';
+import { getOpponentType } from '#utils/judoka-utils';
+
 import { judokaPointsState } from './judoka-points-state.svelte';
 import { osaekomiState } from './osaekomi-state.svelte';
 import { timerState } from './timer-state.svelte';

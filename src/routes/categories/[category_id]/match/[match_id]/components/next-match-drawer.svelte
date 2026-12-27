@@ -1,10 +1,10 @@
 <script lang='ts'>
   import { Dialog, Portal } from '@skeletonlabs/skeleton-svelte';
 
-  import type { Match } from '#lib/types/match.type';
+  import type { Match } from '#types/match.type';
 
-  import LoadingSpinner from '#lib/components/loading-spinner.svelte';
-  import { getNextMatchesQuery } from '#lib/remote/categories.remote';
+  import LoadingSpinner from '#components/loading-spinner.svelte';
+  import { getNextMatchesQuery } from '#remote/categories.remote';
 
   interface Props {
     categoryId: string;

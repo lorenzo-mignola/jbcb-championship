@@ -1,7 +1,7 @@
 <script lang='ts'>
-  import type { Match } from '../types/match.type';
+  import type { Match } from '#types/match.type';
 
-  import { isJudokaWinner } from '../utils/judoka-utils';
+  import { isJudokaWinner } from '#utils/judoka-utils';
 
   type BracketMatch = Match & { offset?: boolean };
 

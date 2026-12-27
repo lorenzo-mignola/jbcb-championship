@@ -2,12 +2,12 @@ import { error } from '@sveltejs/kit';
 import { command } from '$app/server';
 import { z } from 'zod';
 
-import type { Category } from '#lib/types/category.type';
+import type { Category } from '#types/category.type';
 
-import { categoriesCollection } from '#lib/db/categories-collection';
-import { generateCategory } from '#lib/db/create-cateogry';
-import { db } from '#lib/db/firebase';
-import { isNotByeMatch } from '#lib/models/ranking/category';
+import { categoriesCollection } from '#db/categories-collection';
+import { generateCategory } from '#db/create-cateogry';
+import { db } from '#db/firebase';
+import { isNotByeMatch } from '#models/ranking/category';
 
 const MoveJudokaInputSchema = z.object({
   judokaId: z.string(),

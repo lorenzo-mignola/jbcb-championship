@@ -1,10 +1,10 @@
 import { ascend, descend, eqBy, groupWith, sort } from 'ramda';
 
-import type { RankingAthlete } from '../../types/category.type';
-import type { Judoka } from '../../types/judoka.type';
-import type { JudokaType, Match, MatchJudoka, WinReason } from '../../types/match.type';
+import type { RankingAthlete } from '#types/category.type';
+import type { Judoka } from '#types/judoka.type';
+import type { JudokaType, Match, MatchJudoka, WinReason } from '#types/match.type';
 
-import { getOpponentType, isJudokaWinner } from '../../utils/judoka-utils';
+import { getOpponentType, isJudokaWinner } from '#utils/judoka-utils';
 
 interface AthleteStanding {
   evaluationPoint: number;

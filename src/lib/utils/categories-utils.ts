@@ -12,11 +12,9 @@ import {
   when,
 } from 'ramda';
 
-import type { PoolCategory } from '#lib/types/category.type';
-import type { Judoka } from '#lib/types/judoka.type';
-import type { Match } from '#lib/types/match.type';
-
-import type { Category } from '../types/category.type';
+import type { Category, PoolCategory } from '#types/category.type';
+import type { Judoka } from '#types/judoka.type';
+import type { Match } from '#types/match.type';
 
 type Sex = 'F' | 'M';
 

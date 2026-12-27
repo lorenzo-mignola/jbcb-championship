@@ -2,10 +2,9 @@
   import { Dialog, Portal } from '@skeletonlabs/skeleton-svelte';
   import { resolve } from '$app/paths';
 
-  import Delete from '#lib/icons/delete.svelte';
-
-  import { settingsState } from '../../lib/state/settings/settings-state.svelte';
-  import { tournamentState } from '../../lib/state/settings/tournament-state';
+  import Delete from '#icons/delete.svelte';
+  import { settingsState } from '#state/settings/settings-state.svelte';
+  import { tournamentState } from '#state/settings/tournament-state';
 
   let club = $state('');
 

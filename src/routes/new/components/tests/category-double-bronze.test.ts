@@ -2,9 +2,9 @@ import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { athletesState } from '#lib/state/category-edit/athletes-state.svelte';
-import { categoryTypeState } from '#lib/state/category-edit/category-type-state.svelte';
-import { doubleBronzeState } from '#lib/state/category-edit/double-bronze-state.svelte';
+import { athletesState } from '#state/category-edit/athletes-state.svelte';
+import { categoryTypeState } from '#state/category-edit/category-type-state.svelte';
+import { doubleBronzeState } from '#state/category-edit/double-bronze-state.svelte';
 
 import CategoryDoubleBronze from '../category-double-bronze.svelte';
 

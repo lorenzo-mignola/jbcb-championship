@@ -1,8 +1,8 @@
 <script lang='ts'>
   import { Switch } from '@skeletonlabs/skeleton-svelte';
 
-  import Moon from '../icons/moon.svelte';
-  import Sun from '../icons/sun.svelte';
+  import Moon from '#icons/moon.svelte';
+  import Sun from '#icons/sun.svelte';
 
   let checked = $state(false);
 

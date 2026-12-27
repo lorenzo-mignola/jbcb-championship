@@ -1,6 +1,6 @@
 import { toString } from 'ramda';
 
-import type { MatchJudoka, Points } from '../../types/match.type';
+import type { MatchJudoka, Points } from '#types/match.type';
 
 import { matchState } from './match-state.svelte';
 

@@ -2,7 +2,7 @@
   import { Avatar, Dialog, Portal } from '@skeletonlabs/skeleton-svelte';
   import { refreshAll } from '$app/navigation';
 
-  import { signOut, useSession } from '#lib/auth/auth-client';
+  import { signOut, useSession } from '#auth/auth-client';
 
   const session = useSession();
 </script>

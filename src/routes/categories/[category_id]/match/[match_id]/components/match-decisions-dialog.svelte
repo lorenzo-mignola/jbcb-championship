@@ -1,11 +1,11 @@
 <script lang='ts'>
   import { Dialog, Portal } from '@skeletonlabs/skeleton-svelte';
 
-  import type { JudokaType } from '#lib/types/match.type';
+  import type { JudokaType } from '#types/match.type';
 
-  import { matchState } from '#lib/state/match/match-state.svelte';
+  import X from '#icons/x.svelte';
+  import { matchState } from '#state/match/match-state.svelte';
 
-  import X from '../../../../../../lib/icons/x.svelte';
   import DoubleHansokuMake from './double-hansoku-make.svelte';
   import MatchDecisionButtons from './match-decision-buttons.svelte';
   import UndoMatchDecision from './undo-match-decision.svelte';

@@ -1,4 +1,4 @@
-import type { Judoka } from '../../../types/judoka.type';
+import type { Judoka } from '#types/judoka.type';
 
 export function removeAthlete<T extends Judoka | undefined>(notPicket: T[]) {
   return (whiteOrBlue: Judoka | undefined) => {

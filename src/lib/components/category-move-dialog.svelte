@@ -8,14 +8,13 @@
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
 
-  import { moveJudokaCommand } from '#lib/remote/judoka.remote';
-
+  import { moveJudokaCommand } from '#remote/judoka.remote';
   import {
     originalCategoryIdState,
-  } from '../state/category-edit/original-cateogry-id-state.svelte';
-  import { tournamentState } from '../state/settings/tournament-state';
-  import { categoriesNotStartedState } from '../state/utils/categories-not-started-state.svelte';
-  import { toaster } from '../state/utils/toaster-state';
+  } from '#state/category-edit/original-cateogry-id-state.svelte';
+  import { tournamentState } from '#state/settings/tournament-state';
+  import { categoriesNotStartedState } from '#state/utils/categories-not-started-state.svelte';
+  import { toaster } from '#state/utils/toaster-state';
 
   interface Props {
     athleteId: string;

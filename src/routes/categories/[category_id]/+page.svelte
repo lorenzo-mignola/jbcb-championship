@@ -1,15 +1,15 @@
 <script lang='ts'>
   import { resolve } from '$app/paths';
 
-  import AthleteList from '#lib/components/athlete-list.svelte';
-  import Back from '#lib/icons/back.svelte';
-  import Edit from '#lib/icons/edit.svelte';
-  import Next from '#lib/icons/next.svelte';
-  import Print from '#lib/icons/print.svelte';
-  import { isNotByeMatch } from '#lib/models/ranking/category';
-  import { formatTimeString } from '#lib/utils/timer-utils';
+  import AthleteList from '#components/athlete-list.svelte';
+  import Back from '#icons/back.svelte';
+  import Edit from '#icons/edit.svelte';
+  import Next from '#icons/next.svelte';
+  import Print from '#icons/print.svelte';
+  import { isNotByeMatch } from '#models/ranking/category';
+  import { tournamentState } from '#state/settings/tournament-state';
+  import { formatTimeString } from '#utils/timer-utils';
 
-  import { tournamentState } from '../../../lib/state/settings/tournament-state.js';
   import Loading from './components/loading.svelte';
   import Stats from './components/stats.svelte';
 

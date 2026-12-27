@@ -1,4 +1,4 @@
-import type { DoublePoolCategory, RankingAthlete } from '../../types/category.type';
+import type { DoublePoolCategory, RankingAthlete } from '#types/category.type';
 
 import { getMatchRanking } from './match-ranking';
 

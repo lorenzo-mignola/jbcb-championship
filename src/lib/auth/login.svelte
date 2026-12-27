@@ -1,5 +1,6 @@
 <script lang='ts'>
-  import GoogleIcon from '../icons/google-icon.svelte';
+  import GoogleIcon from '#icons/google-icon.svelte';
+
   import { signInWithGoogle } from './sign-in';
 </script>
 

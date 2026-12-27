@@ -2,10 +2,9 @@
   import { browser } from '$app/env';
   import { onMount } from 'svelte';
 
-  import PrintButton from '#lib/components/print-button.svelte';
-  import { isMobile } from '#lib/utils/mobile';
-
-  import PrintCategory from '../../print/components/print-category.svelte';
+  import PrintButton from '#components/print-button.svelte';
+  import PrintCategory from '#routes/categories/print/components/print-category.svelte';
+  import { isMobile } from '#utils/mobile';
 
   const { data } = $props();
   const category = $derived(data.category);

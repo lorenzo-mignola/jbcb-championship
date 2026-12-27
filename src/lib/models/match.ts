@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
 
-import type { Judoka } from '../types/judoka.type';
-import type { Match, MatchJudoka } from '../types/match.type';
+import type { Judoka } from '#types/judoka.type';
+import type { Match, MatchJudoka } from '#types/match.type';
 
 function createMatchJudoka(athlete: Judoka): NonNullable<MatchJudoka> {
   const matchJudoka: NonNullable<MatchJudoka> = {

@@ -1,8 +1,8 @@
 <script lang='ts'>
-  import type { Match } from '#lib/types/match.type';
+  import type { Match } from '#types/match.type';
 
-  import { isNotByeMatch } from '../../models/ranking/category';
-  import { formatTime } from '../../utils/timer-utils';
+  import { isNotByeMatch } from '#models/ranking/category';
+  import { formatTime } from '#utils/timer-utils';
 
   interface Props {
     categoryDuration: number;

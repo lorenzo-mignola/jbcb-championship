@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/svelte';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { matchState } from '#lib/state/match/match-state.svelte';
+import { matchState } from '#state/match/match-state.svelte';
 import matchMock from '#tests/mock/match.json';
 
 import Judoka from '../judoka/judoka.svelte';

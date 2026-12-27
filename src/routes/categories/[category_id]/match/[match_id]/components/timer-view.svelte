@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import type { JudokaType } from '../../../../../../lib/types/match.type';
+  import type { JudokaType } from '#types/match.type';
 
   import OsaekomiTimer from './osaekomi-timer.svelte';
 

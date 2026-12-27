@@ -1,7 +1,7 @@
 <script lang='ts'>
-  import type { MatchJudoka, Points } from '#lib/types/match.type';
+  import type { MatchJudoka, Points } from '#types/match.type';
 
-  import { pointsToString } from '#lib/state/match/judoka-points-state.svelte';
+  import { pointsToString } from '#state/match/judoka-points-state.svelte';
 
   interface Props {
     athlete: MatchJudoka | undefined;

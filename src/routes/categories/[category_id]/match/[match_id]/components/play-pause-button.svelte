@@ -1,14 +1,13 @@
 <script lang='ts'>
   import { onDestroy } from 'svelte';
 
-  import TimerShortcut from '#lib/components/shortcuts/timer-shortcut.svelte';
-  import Stop from '#lib/icons/pause.svelte';
-  import Play from '#lib/icons/play.svelte';
-  import { matchState } from '#lib/state/match/match-state.svelte';
-  import { osaekomiState } from '#lib/state/match/osaekomi-state.svelte';
-  import { timerState } from '#lib/state/match/timer-state.svelte';
-
-  import { reset } from '../../../edit/reset';
+  import TimerShortcut from '#components/shortcuts/timer-shortcut.svelte';
+  import Stop from '#icons/pause.svelte';
+  import Play from '#icons/play.svelte';
+  import { reset } from '#routes/categories/[category_id]/edit/reset';
+  import { matchState } from '#state/match/match-state.svelte';
+  import { osaekomiState } from '#state/match/osaekomi-state.svelte';
+  import { timerState } from '#state/match/timer-state.svelte';
 
   const isFrozenExtraTime = $derived(
     osaekomiState.isExtraTime && Boolean(osaekomiState.type) && !osaekomiState.isPlaying,

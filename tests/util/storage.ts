@@ -1,6 +1,6 @@
-import type { Category } from '../../src/lib/types/category.type';
+import type { Category } from '#types/category.type';
 
-import mockStorage from '../storage/category.json' with { type: 'json' };
+import mockStorage from '#tests/storage/category.json' with { type: 'json' };
 
 export function getCategoryMock(): Category | null {
   const storage = JSON.parse(

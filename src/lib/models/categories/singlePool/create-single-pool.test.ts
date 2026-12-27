@@ -1,10 +1,11 @@
 import { produce } from 'immer';
 import { describe, expect, it } from 'vitest';
 
-import type { PoolCategory } from '../../../types/category.type';
-import type { Judoka } from '../../../types/judoka.type';
+import type { PoolCategory } from '#types/category.type';
+import type { Judoka } from '#types/judoka.type';
 
-import { getRanking } from '../../ranking/category';
+import { getRanking } from '#models/ranking/category';
+
 import { createSinglePool } from './create-single-pool';
 import { updateSinglePool } from './update-single-pool';
 

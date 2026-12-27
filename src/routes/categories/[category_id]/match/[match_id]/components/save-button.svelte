@@ -2,17 +2,16 @@
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
 
-  import type { Match } from '#lib/types/match.type';
+  import type { Match } from '#types/match.type';
 
-  import LoadingSpinner from '#lib/components/loading-spinner.svelte';
-  import { getByeWinner } from '#lib/models/categories/brackets/auto-update-next-match';
-  import { isByeMatch } from '#lib/models/ranking/category';
-  import { saveMatchCommand } from '#lib/remote/categories.remote';
-  import { localStorageMatchState } from '#lib/state/match/local-storage-match-state.svelte';
-  import { matchState } from '#lib/state/match/match-state.svelte';
-  import { toaster } from '#lib/state/utils/toaster-state';
-
-  import { reset } from '../../../edit/reset';
+  import LoadingSpinner from '#components/loading-spinner.svelte';
+  import { getByeWinner } from '#models/categories/brackets/auto-update-next-match';
+  import { isByeMatch } from '#models/ranking/category';
+  import { saveMatchCommand } from '#remote/categories.remote';
+  import { reset } from '#routes/categories/[category_id]/edit/reset';
+  import { localStorageMatchState } from '#state/match/local-storage-match-state.svelte';
+  import { matchState } from '#state/match/match-state.svelte';
+  import { toaster } from '#state/utils/toaster-state';
 
   interface Props {
     categoryId: string;

@@ -1,7 +1,7 @@
 import { produce } from 'immer';
 import { describe, expect, it } from 'vitest';
 
-import type { Match } from '../../types/match.type';
+import type { Match } from '#types/match.type';
 
 import { judokaPointsState, pointsToString } from '../match/judoka-points-state.svelte';
 import { matchState } from '../match/match-state.svelte';

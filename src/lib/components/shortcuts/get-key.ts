@@ -1,4 +1,4 @@
-import type { JudokaType } from '../../types/match.type';
+import type { JudokaType } from '#types/match.type';
 
 type ShortcutJudokaType = 'ippon' | 'wazari' | 'yuko' | 'shido' | 'osaekomi';
 type ShortcutType = 'play' | ShortcutJudokaType;

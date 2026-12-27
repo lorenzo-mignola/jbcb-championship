@@ -1,7 +1,7 @@
-import type { RankingAthlete } from '../../types/category.type';
-import type { Match } from '../../types/match.type';
+import type { RankingAthlete } from '#types/category.type';
+import type { Match } from '#types/match.type';
 
-import { getOpponentType, isJudokaWinner } from '../../utils/judoka-utils';
+import { getOpponentType, isJudokaWinner } from '#utils/judoka-utils';
 
 export interface MatchRankConfig {
   bothDisqualifiedRank: number;

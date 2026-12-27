@@ -2,12 +2,13 @@ import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { matchState } from '#lib/state/match/match-state.svelte';
+import { matchState } from '#state/match/match-state.svelte';
 import categoryMock from '#tests/mock/category.json';
 import matchMock from '#tests/mock/match.json';
 import matc2hMock from '#tests/mock/match2.json';
 import { ONE_SECOND_TIMER, TIME_CLOCK_MULTIPLIER } from '#tests/util/constants';
 
+// eslint-disable-next-line no-restricted-imports -- test imports route page
 import Match from '../../+page.svelte';
 
 const data = {

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { Judoka } from '#lib/types/judoka.type';
+import type { Judoka } from '#types/judoka.type';
 
 import { generateCategory, validateCategoryAthletes } from '../create-cateogry';
 

@@ -1,5 +1,5 @@
-import type { RankingAthlete } from '../../types/category.type';
-import type { Match } from '../../types/match.type';
+import type { RankingAthlete } from '#types/category.type';
+import type { Match } from '#types/match.type';
 
 import { getMatchRanking } from './match-ranking';
 

@@ -1,5 +1,5 @@
-import { getAllCategories } from '#lib/db';
-import { sortCategories } from '#lib/utils/categories-utils';
+import { getAllCategories } from '#db';
+import { sortCategories } from '#utils/categories-utils';
 
 import type { PageServerLoad } from './$types';
 

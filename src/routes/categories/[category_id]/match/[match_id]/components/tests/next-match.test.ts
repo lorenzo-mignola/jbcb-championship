@@ -2,16 +2,17 @@ import { render, screen, waitFor, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { saveMatchCommand } from '#lib/remote/categories.remote';
-import { formatTimeString } from '#lib/utils/timer-utils';
+import { saveMatchCommand } from '#remote/categories.remote';
 import categoryMock from '#tests/mock/category.json';
 import matchMock from '#tests/mock/match.json';
 import match2Mock from '#tests/mock/match2.json';
 import { ONE_SECOND_TIMER } from '#tests/util/constants';
+import { formatTimeString } from '#utils/timer-utils';
 
+// eslint-disable-next-line no-restricted-imports -- test imports route page
 import Match from '../../+page.svelte';
 
-vi.mock('#lib/remote/categories.remote', () => ({
+vi.mock('#remote/categories.remote', () => ({
   saveMatchCommand: vi.fn(),
 }));
 vi.mock('$app/navigation', () => ({

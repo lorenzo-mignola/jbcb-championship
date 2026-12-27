@@ -1,10 +1,10 @@
 import { error } from '@sveltejs/kit';
 import { equals, filter, map, not, pick, pipe, prop } from 'ramda';
 
-import type { Category } from '#lib/types/category.type';
+import type { Category } from '#types/category.type';
 
-import { getCategory, getNotStartedCategory } from '#lib/db';
-import { sortCategories } from '#lib/utils/categories-utils';
+import { getCategory, getNotStartedCategory } from '#db';
+import { sortCategories } from '#utils/categories-utils';
 
 import type { PageServerLoad } from './$types';
 

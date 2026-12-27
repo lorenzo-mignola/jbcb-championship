@@ -1,14 +1,15 @@
-import type { Category } from '../types/category.type';
-import type { Match } from '../types/match.type';
+import type { Category } from '#types/category.type';
+import type { Match } from '#types/match.type';
 
 import {
   getByeWinner,
   needSkipMatch,
-} from '../models/categories/brackets/auto-update-next-match';
-import { updateBrackets } from '../models/categories/brackets/update-brackets';
-import { updateDoublePool } from '../models/categories/doublePool/update-double-pool';
-import { updateSinglePool } from '../models/categories/singlePool/update-single-pool';
-import { isNotByeMatch } from '../models/ranking/category';
+} from '#models/categories/brackets/auto-update-next-match';
+import { updateBrackets } from '#models/categories/brackets/update-brackets';
+import { updateDoublePool } from '#models/categories/doublePool/update-double-pool';
+import { updateSinglePool } from '#models/categories/singlePool/update-single-pool';
+import { isNotByeMatch } from '#models/ranking/category';
+
 import { categoriesCollection } from './categories-collection';
 import { generateCategory } from './create-cateogry';
 import { db } from './firebase';

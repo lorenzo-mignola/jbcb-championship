@@ -2,7 +2,7 @@ import { BETTER_AUTH_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET } from '$app/en
 import { betterAuth } from 'better-auth';
 import { firestoreAdapter } from 'better-auth-firestore';
 
-import { db } from '../db/firebase';
+import { db } from '#db/firebase';
 
 export const auth = betterAuth({
   baseURL: BETTER_AUTH_URL,

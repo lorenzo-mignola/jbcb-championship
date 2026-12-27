@@ -1,9 +1,9 @@
 import { command, query } from '$app/server';
 import { z } from 'zod';
 
-import { createCategory, editCategory, getCategory, saveMatch } from '#lib/db';
-import { CategoryBaseSchema } from '#lib/types/category.type';
-import { MatchSchema } from '#lib/types/match.type';
+import { createCategory, editCategory, getCategory, saveMatch } from '#db';
+import { CategoryBaseSchema } from '#types/category.type';
+import { MatchSchema } from '#types/match.type';
 
 const CategoryInputSchema = CategoryBaseSchema.pick({
   athletes: true,

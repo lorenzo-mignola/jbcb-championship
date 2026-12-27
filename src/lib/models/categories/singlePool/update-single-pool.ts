@@ -1,7 +1,7 @@
-import type { Category } from '../../../types/category.type';
-import type { Match } from '../../../types/match.type';
+import type { Category } from '#types/category.type';
+import type { Match } from '#types/match.type';
 
-import { getOpponentType, isJudokaWinner } from '../../../utils/judoka-utils';
+import { getOpponentType, isJudokaWinner } from '#utils/judoka-utils';
 
 export function getExcludedLoserId(match: Match): string | undefined {
   if (!match.excludeLoser || !isJudokaWinner(match.winner)) {

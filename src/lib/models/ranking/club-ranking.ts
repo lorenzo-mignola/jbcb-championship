@@ -1,7 +1,8 @@
 import { produce } from 'immer';
 import { descend, prop, sortWith } from 'ramda';
 
-import type { Category, RankingAthlete } from '../../types/category.type';
+import type { Category, RankingAthlete } from '#types/category.type';
+
 import type { MedalType } from './category';
 
 import { getMedalType, getRanking } from './category';

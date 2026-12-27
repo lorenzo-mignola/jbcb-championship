@@ -1,7 +1,8 @@
 <script lang='ts'>
   import { Dialog } from '@skeletonlabs/skeleton-svelte';
 
-  import MoveIcon from '../icons/move-icon.svelte';
+  import MoveIcon from '#icons/move-icon.svelte';
+
   import CategoryMoveDialog from './category-move-dialog.svelte';
 
   interface Props {

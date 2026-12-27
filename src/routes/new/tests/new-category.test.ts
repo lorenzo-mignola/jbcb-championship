@@ -3,16 +3,16 @@ import userEvent from '@testing-library/user-event';
 import { goto } from '$app/navigation';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createCategoryCommand } from '#lib/remote/categories.remote';
-import { athletesState } from '#lib/state/category-edit/athletes-state.svelte';
-import { categoryNameState } from '#lib/state/category-edit/category-name-state.svelte';
-import { categoryTypeState } from '#lib/state/category-edit/category-type-state.svelte';
-import { doubleBronzeState } from '#lib/state/category-edit/double-bronze-state.svelte';
-import { durationState } from '#lib/state/category-edit/duration-state.svelte';
+import { createCategoryCommand } from '#remote/categories.remote';
+import { athletesState } from '#state/category-edit/athletes-state.svelte';
+import { categoryNameState } from '#state/category-edit/category-name-state.svelte';
+import { categoryTypeState } from '#state/category-edit/category-type-state.svelte';
+import { doubleBronzeState } from '#state/category-edit/double-bronze-state.svelte';
+import { durationState } from '#state/category-edit/duration-state.svelte';
 
 import NewCategoryPage from '../+page.svelte';
 
-vi.mock('#lib/remote/categories.remote', () => ({
+vi.mock('#remote/categories.remote', () => ({
   createCategoryCommand: vi.fn(),
 }));
 vi.mock('$app/navigation', () => ({

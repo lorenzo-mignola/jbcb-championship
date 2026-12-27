@@ -3,16 +3,16 @@
   import { resolve } from '$app/paths';
   import { onDestroy } from 'svelte';
 
-  import { createCategoryCommand } from '#lib/remote/categories.remote';
-  import { athletesState } from '#lib/state/category-edit/athletes-state.svelte';
-  import { categoryNameState } from '#lib/state/category-edit/category-name-state.svelte';
-  import { categoryTypeState } from '#lib/state/category-edit/category-type-state.svelte';
-  import { doubleBronzeState } from '#lib/state/category-edit/double-bronze-state.svelte';
-  import { durationState } from '#lib/state/category-edit/duration-state.svelte';
-  import { tournamentState } from '#lib/state/settings/tournament-state';
-  import { toaster } from '#lib/state/utils/toaster-state';
+  import { createCategoryCommand } from '#remote/categories.remote';
+  import { reset } from '#routes/categories/[category_id]/edit/reset';
+  import { athletesState } from '#state/category-edit/athletes-state.svelte';
+  import { categoryNameState } from '#state/category-edit/category-name-state.svelte';
+  import { categoryTypeState } from '#state/category-edit/category-type-state.svelte';
+  import { doubleBronzeState } from '#state/category-edit/double-bronze-state.svelte';
+  import { durationState } from '#state/category-edit/duration-state.svelte';
+  import { tournamentState } from '#state/settings/tournament-state';
+  import { toaster } from '#state/utils/toaster-state';
 
-  import { reset } from '../categories/[category_id]/edit/reset';
   import CategoryEdit from './components/category-edit.svelte';
 
   onDestroy(() => {

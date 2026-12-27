@@ -4,8 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import PlayPauseButton from
   '#routes/categories/[category_id]/match/[match_id]/components/play-pause-button.svelte';
-
-import { osaekomiState } from '../../../state/match/osaekomi-state.svelte';
+import { osaekomiState } from '#state/match/osaekomi-state.svelte';
 
 describe('timer shortcut', () => {
   it('should play/stop the button', async () => {

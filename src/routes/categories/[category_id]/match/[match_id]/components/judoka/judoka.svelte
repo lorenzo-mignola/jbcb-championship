@@ -1,7 +1,7 @@
 <script lang='ts'>
-  import Edit from '#lib/icons/edit.svelte';
-  import { judokaPointsState } from '#lib/state/match/judoka-points-state.svelte';
-  import { matchState } from '#lib/state/match/match-state.svelte';
+  import Edit from '#icons/edit.svelte';
+  import { judokaPointsState } from '#state/match/judoka-points-state.svelte';
+  import { matchState } from '#state/match/match-state.svelte';
 
   import JudokaButtonEdit from './judoka-button-edit.svelte';
   import JudokaButton from './judoka-button.svelte';

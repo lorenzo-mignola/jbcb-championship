@@ -1,7 +1,7 @@
 <script lang='ts'>
-  import type { Category } from '#lib/types/category.type';
+  import type { Category } from '#types/category.type';
 
-  import { getMedalType, getRanking } from '#lib/models/ranking/category';
+  import { getMedalType, getRanking } from '#models/ranking/category';
 
   import Rank from './rank.svelte';
 

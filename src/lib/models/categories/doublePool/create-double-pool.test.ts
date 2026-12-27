@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import type { DoublePoolCategory } from '../../../types/category.type';
-import type { Judoka } from '../../../types/judoka.type';
+import type { DoublePoolCategory } from '#types/category.type';
+import type { Judoka } from '#types/judoka.type';
 
-import { getRanking } from '../../ranking/category';
+import { getRanking } from '#models/ranking/category';
+
 import { resetAthlete } from '../brackets/reset-athlete';
 import { createDoublePool } from './create-double-pool';
 import { updateDoublePool } from './update-double-pool';

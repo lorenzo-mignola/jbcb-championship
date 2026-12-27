@@ -1,6 +1,7 @@
 <script lang='ts'>
-  import { athletesState } from '../../../lib/state/category-edit/athletes-state.svelte';
-  import { categoryTypeState } from '../../../lib/state/category-edit/category-type-state.svelte';
+  import { athletesState } from '#state/category-edit/athletes-state.svelte';
+  import { categoryTypeState } from '#state/category-edit/category-type-state.svelte';
+
   import CategoryTypeButton from './category-type-button.svelte';
 
   const athletesCount = $derived(athletesState.athletes.length);

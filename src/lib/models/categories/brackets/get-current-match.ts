@@ -1,4 +1,4 @@
-import type { Match } from '../../../types/match.type';
+import type { Match } from '#types/match.type';
 
 export function getCurrentMatch(matches: Match[], currentMatchId: string) {
   const currentIndex = matches.findIndex(

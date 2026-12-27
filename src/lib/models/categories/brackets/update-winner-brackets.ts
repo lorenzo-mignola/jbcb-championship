@@ -1,10 +1,11 @@
 import { produce } from 'immer';
 
-import type { BracketsCategory } from '#lib/types/category.type';
-import type { JudokaType, Match } from '#lib/types/match.type';
-import type { BracketRound } from '#lib/types/rounds.type';
+import type { BracketsCategory } from '#types/category.type';
+import type { JudokaType, Match } from '#types/match.type';
+import type { BracketRound } from '#types/rounds.type';
 
-import { getOpponentType, isJudokaWinner } from '../../../utils/judoka-utils';
+import { getOpponentType, isJudokaWinner } from '#utils/judoka-utils';
+
 import { getMatchIndex, isWhiteOrBlueNext } from './find-round-and-match';
 import { resetAthlete } from './reset-athlete';
 

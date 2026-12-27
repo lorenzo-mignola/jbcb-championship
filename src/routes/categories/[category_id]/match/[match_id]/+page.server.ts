@@ -1,11 +1,11 @@
 import { error } from '@sveltejs/kit';
 
-import type { Category } from '#lib/types/category.type';
-import type { Match, MatchJudoka } from '#lib/types/match.type';
+import type { Category } from '#types/category.type';
+import type { Match, MatchJudoka } from '#types/match.type';
 
-import { getCategory } from '#lib/db';
-import { isNotByeMatch } from '#lib/models/ranking/category';
-import { getMatchPhase } from '#lib/utils/match-phase';
+import { getCategory } from '#db';
+import { isNotByeMatch } from '#models/ranking/category';
+import { getMatchPhase } from '#utils/match-phase';
 
 import type { PageServerLoad } from './$types';
 

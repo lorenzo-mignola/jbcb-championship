@@ -1,9 +1,9 @@
 <script>
   import { resolve } from '$app/paths';
 
-  import Card from '#lib/components/card.svelte';
-  import Settings from '#lib/icons/settings.svelte';
-  import { tournamentState } from '#lib/state/settings/tournament-state';
+  import Card from '#components/card.svelte';
+  import Settings from '#icons/settings.svelte';
+  import { tournamentState } from '#state/settings/tournament-state';
 </script>
 
 <div class='local-home-container'>

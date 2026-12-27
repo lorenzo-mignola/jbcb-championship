@@ -5,9 +5,18 @@
   "private": true,
   "packageManager": "pnpm@12.16.1",
   "imports": {
-    "#lib/*": "./src/lib/*",
+    "#auth/*": "./src/lib/auth/*",
+    "#components/*": "./src/lib/components/*",
+    "#db": "./src/lib/db/index.ts",
+    "#db/*": "./src/lib/db/*",
+    "#icons/*": "./src/lib/icons/*",
+    "#models/*": "./src/lib/models/*",
+    "#remote/*": "./src/lib/remote/*",
     "#routes/*": "./src/routes/*",
-    "#tests/*": "./tests/*"
+    "#state/*": "./src/lib/state/*",
+    "#tests/*": "./tests/*",
+    "#types/*": "./src/lib/types/*",
+    "#utils/*": "./src/lib/utils/*"
   },
   "engines": {
     "node": "26",

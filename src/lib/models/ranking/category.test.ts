@@ -3,12 +3,12 @@ import { describe, expect, it } from 'vitest';
 import type {
   DoublePoolCategory,
   PoolCategory,
-} from '#lib/types/category.type';
-import type { Judoka } from '#lib/types/judoka.type';
-import type { Match } from '#lib/types/match.type';
+} from '#types/category.type';
+import type { Judoka } from '#types/judoka.type';
+import type { Match } from '#types/match.type';
 
-import { createSinglePool } from '#lib/models/categories/singlePool/create-single-pool';
-import { updateSinglePool } from '#lib/models/categories/singlePool/update-single-pool';
+import { createSinglePool } from '#models/categories/singlePool/create-single-pool';
+import { updateSinglePool } from '#models/categories/singlePool/update-single-pool';
 import brackets from '#tests/mock/2ko.json';
 import doublePool from '#tests/mock/double-pool.json';
 import poolCategoryMock from '#tests/mock/pool-category.json';
