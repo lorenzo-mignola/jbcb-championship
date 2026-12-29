@@ -9,6 +9,8 @@ import { generateCategory } from '#db/create-cateogry';
 import { db } from '#db/firebase';
 import { isNotByeMatch } from '#models/ranking/category';
 
+import { getCategory } from '../db';
+
 const MoveJudokaInputSchema = z.object({
   judokaId: z.string(),
   newCategoryId: z.string(),
@@ -92,5 +94,35 @@ export const moveJudokaCommand = command(
       newCategoryId,
       originalCategoryId,
     };
+  },
+);
+
+export const markWeightCheckedCommand = command(
+  z.object({
+    categoryId: z.string(),
+    judokaId: z.string(),
+  }),
+  async ({ categoryId, judokaId }) => {
+    const category = await getCategory(categoryId);
+    if (!category) {
+      error(404, 'Category not found');
+    }
+
+    const judoka = category.athletes.find(j => j.id === judokaId);
+    if (!judoka) {
+      error(404, 'Judoka not found in category');
+    }
+
+    await db.collection('categories').doc(categoryId).update({
+      athletes: category.athletes.map((j) => {
+        if (j.id === judokaId) {
+          return {
+            ...j,
+            weightChecked: true,
+          };
+        }
+        return j;
+      }),
+    });
   },
 );

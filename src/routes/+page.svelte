@@ -16,12 +16,18 @@
     text='💪 Visualizza categorie 💪'
   />
   <Card
+    link={`${resolve('/weights')}?tournament=${tournamentState.tournament}`}
+    text='⚖️ Controllo peso ⚖️'
+  />
+  <Card
     disabled={!tournamentState.tournament}
     link={resolve('/print')}
     text='🖨️ Stampa 🖨'
   />
+</div>
 
-  <a class='local-settings btn preset-outlined-primary-500' href={resolve('/settings')}>
+<div class='mt-4 flex'>
+  <a class='btn size-full preset-outlined-primary-500 py-8' href={resolve('/settings')}>
     <span><Settings /></span>
     <span>Impostazioni</span>
   </a>
@@ -33,10 +39,7 @@
 
   .local-home-container {
     @apply flex flex-col gap-4;
-    @apply lg:grid lg:h-[80vh] lg:grid-cols-3 lg:grid-rows-[6fr_1fr];
+    @apply lg:grid lg:h-[70vh] lg:grid-cols-2 lg:grid-rows-[0.8fr_0.8fr];
   }
 
-  .local-settings {
-    grid-area: 2 / 1 / 3 / 4;
-  }
 </style>

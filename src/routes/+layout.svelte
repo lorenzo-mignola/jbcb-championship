@@ -52,7 +52,7 @@
   </AppBar.Toolbar>
 </AppBar>
 
-<div class='container mx-auto size-full p-8'>
+<div class='container mx-auto px-8 py-4'>
   {@render children()}
 
   <Toast.Group {toaster}>
