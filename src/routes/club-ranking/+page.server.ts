@@ -1,4 +1,4 @@
-import { getAllEndedCategories } from '#db';
+import { getAllEndedCategories } from '#db/categories';
 import { getClubRaking } from '#models/ranking/club-ranking';
 
 import type { PageServerLoad } from './$types';

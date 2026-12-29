@@ -2,7 +2,7 @@ import { map, pipe } from 'ramda';
 
 import type { Category } from '#types/category.type';
 
-import { getAllCategories } from '#db';
+import { getAllCategories } from '#db/categories';
 import { sortCategories } from '#utils/categories-utils';
 
 import type { PageServerLoad } from './$types';

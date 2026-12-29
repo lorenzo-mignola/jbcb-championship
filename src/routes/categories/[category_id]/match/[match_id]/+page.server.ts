@@ -3,7 +3,7 @@ import { error } from '@sveltejs/kit';
 import type { Category } from '#types/category.type';
 import type { Match, MatchJudoka } from '#types/match.type';
 
-import { getCategory } from '#db';
+import { getCategory } from '#db/categories';
 import { isNotByeMatch } from '#models/ranking/category';
 import { getMatchPhase } from '#utils/match-phase';
 

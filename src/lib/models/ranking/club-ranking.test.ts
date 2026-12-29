@@ -3,12 +3,11 @@ import { describe, expect, it } from 'vitest';
 import type { Category, PoolCategory } from '#types/category.type';
 import type { Judoka } from '#types/judoka.type';
 
+import { createSinglePool, updateSinglePool } from '#server/categories/single-pool/index';
 import ko from '#tests/mock/2ko.json';
 import double from '#tests/mock/double-pool.json';
 import single from '#tests/mock/single-pool.json';
 
-import { createSinglePool } from '../categories/singlePool/create-single-pool';
-import { updateSinglePool } from '../categories/singlePool/update-single-pool';
 import { getMedalType, getRankingIcon } from './category';
 import { getClubRaking } from './club-ranking';
 

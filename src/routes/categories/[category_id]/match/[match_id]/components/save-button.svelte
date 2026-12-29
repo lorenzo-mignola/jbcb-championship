@@ -5,9 +5,7 @@
   import type { Match } from '#types/match.type';
 
   import LoadingSpinner from '#components/loading-spinner.svelte';
-  import { getByeWinner } from '#models/categories/brackets/auto-update-next-match';
-  import { isByeMatch } from '#models/ranking/category';
-  import { saveMatchCommand } from '#remote/categories.remote';
+  import { saveMatchCommand } from '#remote/matches.remote';
   import { reset } from '#routes/categories/[category_id]/edit/reset';
   import { localStorageMatchState } from '#state/match/local-storage-match-state.svelte';
   import { matchState } from '#state/match/match-state.svelte';
@@ -64,18 +62,6 @@
     }
     loading = false;
   };
-
-  $effect(() => {
-    const match = matchState.match;
-    if (!match) {
-      return;
-    }
-    const isBye = isByeMatch(match);
-    if (isBye) {
-      const byeWinner = getByeWinner(match);
-      save({ ...match, winner: byeWinner });
-    }
-  });
 
   const handleClick = () => {
     const match = matchState.match;

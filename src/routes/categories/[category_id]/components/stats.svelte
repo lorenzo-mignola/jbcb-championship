@@ -7,7 +7,7 @@
   import Matches from '#components/stats/matches.svelte';
   import RankingDoublePool from '#components/stats/ranking-double-pool.svelte';
   import Ranking from '#components/stats/ranking.svelte';
-  import { mapFinalsToRounds } from '#models/categories/doublePool/map-finals-to-rounds';
+  import { mapFinalsToRounds } from '#utils/map-finals-to-rounds';
 
   interface Props {
     category: Category;

@@ -1,0 +1,50 @@
+import { produce } from 'immer';
+
+import type { BracketsCategory } from '#types/category.type';
+import type { Match } from '#types/match.type';
+import type { BracketRound } from '#types/rounds.type';
+
+import { isJudokaWinner } from '#utils/judoka-utils';
+
+import { resetMatchJudoka } from '../shared/match';
+import { getMatchIndex, isWhiteOrBlueNext } from './find-round-and-match';
+
+export function updateLoserBrackets(
+  brackets: BracketsCategory,
+  round: BracketRound,
+  roundIndex: number,
+  match: Match,
+  type: 'loser' | 'repechage',
+) {
+  if (!match.winner) {
+    return brackets.rounds;
+  }
+
+  const matchIndex = getMatchIndex(round, match, type);
+  if (matchIndex === null) {
+    return brackets.rounds;
+  }
+
+  const winner = isJudokaWinner(match.winner)
+    ? match[match.winner]
+    : undefined;
+  const nextMatchIndex = type === 'loser'
+    ? matchIndex
+    : Math.floor(matchIndex / 2);
+  const nextRoundIndex = roundIndex + 1;
+
+  return produce(brackets.rounds, (rounds) => {
+    rounds[roundIndex][type][matchIndex] = match;
+
+    if (type === 'loser') {
+      rounds[roundIndex].repechage[nextMatchIndex].blue = resetMatchJudoka(winner);
+      return;
+    }
+
+    const isLastRound = nextRoundIndex === brackets.rounds.length - 1;
+    if (!isLastRound) {
+      const whiteOrBlue = isWhiteOrBlueNext(matchIndex);
+      rounds[nextRoundIndex].loser[nextMatchIndex][whiteOrBlue] = resetMatchJudoka(winner);
+    }
+  });
+}

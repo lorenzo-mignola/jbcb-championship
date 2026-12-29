@@ -6,9 +6,9 @@ import type {
   PoolCategory,
 } from '#types/category.type';
 
-import { createBrackets } from '#models/categories/brackets/create-brackets';
-import { createDoublePool } from '#models/categories/doublePool/create-double-pool';
-import { createSinglePool } from '#models/categories/singlePool/create-single-pool';
+import { createBrackets } from '#server/categories/brackets/create-brackets';
+import { createDoublePool } from '#server/categories/double-pool/create-double-pool';
+import { createSinglePool } from '#server/categories/single-pool/create-single-pool';
 
 import { getMatchPhase } from '../match-phase';
 

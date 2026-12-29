@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 
-import { getCategory } from '#db';
+import { getCategory } from '#db/categories';
 
 import type { PageServerLoad } from './$types';
 

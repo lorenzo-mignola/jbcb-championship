@@ -1,6 +1,6 @@
 import { PUBLIC_AUTO_PRINT } from '$app/env/public';
 
-import { getCategory } from '#db';
+import { getCategory } from '#db/categories';
 
 import type { PageServerLoad } from './$types';
 

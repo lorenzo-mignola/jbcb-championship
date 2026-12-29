@@ -7,8 +7,7 @@ import type {
 import type { Judoka } from '#types/judoka.type';
 import type { Match } from '#types/match.type';
 
-import { createSinglePool } from '#models/categories/singlePool/create-single-pool';
-import { updateSinglePool } from '#models/categories/singlePool/update-single-pool';
+import { createSinglePool, updateSinglePool } from '#server/categories/single-pool/index';
 import brackets from '#tests/mock/2ko.json';
 import doublePool from '#tests/mock/double-pool.json';
 import poolCategoryMock from '#tests/mock/pool-category.json';

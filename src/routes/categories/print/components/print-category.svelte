@@ -5,8 +5,8 @@
   import Brackets from '#components/brackets.svelte';
   import RankingDoublePool from '#components/stats/ranking-double-pool.svelte';
   import Ranking from '#components/stats/ranking.svelte';
-  import { mapFinalsToRounds } from '#models/categories/doublePool/map-finals-to-rounds';
   import { isNotByeMatch } from '#models/ranking/category';
+  import { mapFinalsToRounds } from '#utils/map-finals-to-rounds';
   import { formatTimeString } from '#utils/timer-utils';
 
   import PrintMatches from './print-matches.svelte';

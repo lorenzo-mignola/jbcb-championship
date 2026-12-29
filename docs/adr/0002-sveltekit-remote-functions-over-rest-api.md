@@ -19,8 +19,9 @@ SvelteKit 2.27+ introduces experimental **Remote Functions** (`query` and `comma
 
 1. **Adopt SvelteKit Remote Functions**: Enable `experimental: { remoteFunctions: true }` in `vite.config.ts`.
 2. **Domain-Aligned Remote Modules**:
-   - `src/lib/remote/categories.remote.ts`: Encapsulates `createCategoryCommand`, `editCategoryCommand`, `saveMatchCommand`, and `getNextMatchesQuery`.
-   - `src/lib/remote/judoka.remote.ts`: Encapsulates `moveJudokaCommand` adhering to the domain term **Judoka** from [GLOSSARY.md](../../GLOSSARY.md).
+   - `src/lib/remote/categories.remote.ts`: Encapsulates `createCategoryCommand` and `editCategoryCommand`.
+   - `src/lib/remote/matches.remote.ts`: Encapsulates `saveMatchCommand` and `getNextMatchesQuery`.
+   - `src/lib/remote/judoka.remote.ts`: Encapsulates `moveJudokaCommand` and `markWeightCheckedCommand` adhering to the domain terms **Judoka** and **Weigh-in** from [GLOSSARY.md](../../GLOSSARY.md).
 3. **Eliminate REST API & `ky`**: Delete `src/routes/api/**` entirely and uninstall `ky`.
 4. **Security Enforcement**: Guard `event.isRemoteRequest` in `hooks.server.ts` alongside existing route protections to ensure all remote calls require authenticated, whitelisted sessions.
 

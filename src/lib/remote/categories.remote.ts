@@ -1,9 +1,11 @@
-import { command, query } from '$app/server';
+import { command } from '$app/server';
 import { z } from 'zod';
 
-import { createCategory, editCategory, getCategory, saveMatch } from '#db';
+import { createCategory, editCategory } from '#db/categories';
+import { hasEnoughJudoka } from '#server/categories';
 import { CategoryBaseSchema } from '#types/category.type';
-import { MatchSchema } from '#types/match.type';
+
+import { withRemoteErrorHandling } from './handle-db-error';
 
 const CategoryInputSchema = CategoryBaseSchema.pick({
   athletes: true,
@@ -13,18 +15,7 @@ const CategoryInputSchema = CategoryBaseSchema.pick({
   tournament: true,
   type: true,
 }).refine(
-  (data) => {
-    if (data.type === 'pool') {
-      return data.athletes.length >= 2;
-    }
-    if (data.type === 'double_pool') {
-      return data.athletes.length >= 4;
-    }
-    if (data.type === 'brackets') {
-      return data.athletes.length >= 6;
-    }
-    return true;
-  },
+  data => hasEnoughJudoka(data.type, data.athletes.length),
   {
     message: 'Numero insufficiente di atleti per la categoria',
   },
@@ -35,39 +26,13 @@ const EditCategoryInputSchema = z.object({
   categoryId: z.string(),
 });
 
-const SaveMatchInputSchema = z.object({
-  categoryId: z.string(),
-  match: MatchSchema,
-});
-
 export const createCategoryCommand = command(
   CategoryInputSchema,
-  async (category) => {
-    return await createCategory(category);
-  },
+  async category => withRemoteErrorHandling(() => createCategory(category)),
 );
 
 export const editCategoryCommand = command(
   EditCategoryInputSchema,
-  async ({ category, categoryId }) => {
-    return await editCategory(categoryId, category);
-  },
-);
-
-export const saveMatchCommand = command(
-  SaveMatchInputSchema,
-  async ({ categoryId, match }) => {
-    return await saveMatch(categoryId, match);
-  },
-);
-
-export const getNextMatchesQuery = query(
-  z.string(),
-  async (categoryId) => {
-    const category = await getCategory(categoryId);
-    if (!category) {
-      return [];
-    }
-    return category.matches.filter(match => !match.winner);
-  },
+  async ({ category, categoryId }) =>
+    withRemoteErrorHandling(() => editCategory(categoryId, category)),
 );

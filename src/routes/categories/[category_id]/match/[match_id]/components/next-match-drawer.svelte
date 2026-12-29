@@ -4,7 +4,7 @@
   import type { Match } from '#types/match.type';
 
   import LoadingSpinner from '#components/loading-spinner.svelte';
-  import { getNextMatchesQuery } from '#remote/categories.remote';
+  import { getNextMatchesQuery } from '#remote/matches.remote';
 
   interface Props {
     categoryId: string;
