@@ -32,5 +32,10 @@
   "exclude": [
     "coverage",
     "node_modules"
+  ],
+  "contentMappers": [
+    {
+      "package": "@sveltejs/ts-content-mapper"
+    }
   ]
 }

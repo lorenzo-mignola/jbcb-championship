@@ -1,66 +1,62 @@
 import adapter from '@sveltejs/adapter-vercel';
-import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
-import { SvelteKitPWA } from '@vite-pwa/sveltekit';
+import { withPwa } from '@vite-pwa/sveltekit';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import { defineConfig } from 'vitest/config';
-
-const pwa = SvelteKitPWA({
-  base: '/',
-  devOptions: {
-    enabled: true,
-  },
-  manifest: {
-    background_color: '#7f2f3b',
-    display: 'standalone',
-    icons: [
-      {
-        sizes: '192x192',
-        src: '/android-chrome-192x192.png',
-        type: 'image/png',
-      },
-      {
-        sizes: '512x512',
-        src: '/android-chrome-512x512.png',
-        type: 'image/png',
-      },
-      {
-        purpose: 'any maskable',
-        sizes: '512x512',
-        src: '/android-chrome-512x512.png',
-        type: 'image/png',
-      },
-    ],
-    name: 'JBCB Championship',
-    scope: '/',
-    short_name: 'JBCB Championship',
-    start_url: '/',
-    theme_color: '#7f2f3b',
-  },
-  registerType: 'autoUpdate',
-  scope: '/',
-});
-
-for (const p of (pwa as any[])) {
-  if (p && 'transformIndexHtml' in p) {
-    delete p.transformIndexHtml;
-  }
-}
 
 export default defineConfig({
   plugins: [
     tailwindcss(),
-    sveltekit({
-      adapter: adapter({
-        runtime: 'nodejs26.x',
-      }),
-      experimental: {
-        remoteFunctions: true,
+    withPwa(
+      {
+        adapter: adapter({
+          runtime: 'nodejs26.x',
+        }),
+        experimental: {
+          remoteFunctions: true,
+        },
+        preprocess: vitePreprocess(),
       },
-      preprocess: vitePreprocess(),
-    }),
-    pwa,
+      {
+        base: '/',
+        devOptions: {
+          enabled: true,
+        },
+        generateSW: {
+          globStrict: false,
+        },
+        manifest: {
+          background_color: '#7f2f3b',
+          display: 'standalone',
+          icons: [
+            {
+              sizes: '192x192',
+              src: '/android-chrome-192x192.png',
+              type: 'image/png',
+            },
+            {
+              sizes: '512x512',
+              src: '/android-chrome-512x512.png',
+              type: 'image/png',
+            },
+            {
+              purpose: 'any maskable',
+              sizes: '512x512',
+              src: '/android-chrome-512x512.png',
+              type: 'image/png',
+            },
+          ],
+          name: 'JBCB Championship',
+          scope: '/',
+          short_name: 'JBCB Championship',
+          start_url: '/',
+          theme_color: '#7f2f3b',
+        },
+        registerType: 'autoUpdate',
+        scope: '/',
+      },
+    ),
     devtoolsJson(),
   ],
   resolve: {
