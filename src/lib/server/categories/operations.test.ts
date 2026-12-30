@@ -2,11 +2,17 @@ import { describe, expect, it } from 'vitest';
 
 import type { Judoka } from '#types/judoka.type';
 
-import { createCategoriesDb } from '#db/categories';
-import { InvalidOperationError, NotFoundError } from '#db/errors';
-import { createMatchesDb } from '#db/matches';
-
-import { createInMemoryCategoryStore } from './in-memory-store';
+import {
+  createCategory,
+  editCategory,
+  getAllCategories,
+  getAllEndedCategories,
+  getCategory,
+  getNotStartedCategories,
+} from '#server/categories';
+import { createInMemoryCategoryStore } from '#server/db/in-memory-store';
+import { InvalidOperationError, NotFoundError } from '#server/errors';
+import { saveMatch } from '#server/matches';
 
 function makeJudoka(count: number, prefix = 'j'): Judoka[] {
   return Array.from({ length: count }, (_, i) => ({
@@ -16,106 +22,97 @@ function makeJudoka(count: number, prefix = 'j'): Judoka[] {
   }));
 }
 
-describe('db/categories', () => {
+describe('server/categories operations', () => {
   it('creates, fetches, and filters categories by tournament and status', async () => {
     const store = createInMemoryCategoryStore();
-    const categoriesDb = createCategoriesDb(store);
-    const matchesDb = createMatchesDb(store);
 
-    const poolId = await categoriesDb.createCategory({
+    const poolId = await createCategory({
       athletes: makeJudoka(2, 'a'),
       duration: 1800,
       name: 'U13 M -40',
       tournament: 'T1',
       type: 'pool',
-    });
-    const otherId = await categoriesDb.createCategory({
+    }, store);
+    const otherId = await createCategory({
       athletes: makeJudoka(3, 'b'),
       duration: 1800,
       name: 'U13 F -40',
       tournament: 'T1',
       type: 'pool',
-    });
-    await categoriesDb.createCategory({
+    }, store);
+    await createCategory({
       athletes: makeJudoka(2, 'c'),
       duration: 1800,
       name: 'Other Tournament',
       tournament: 'T2',
       type: 'pool',
-    });
+    }, store);
 
-    const fetched = await categoriesDb.getCategory(poolId);
+    const fetched = await getCategory(poolId, store);
     expect(fetched?.name).toBe('U13 M -40');
-    expect(await categoriesDb.getAllCategories('T1')).toHaveLength(2);
-    expect(await categoriesDb.getNotStartedCategories('T1')).toHaveLength(2);
-    expect(await categoriesDb.getAllEndedCategories('T1')).toHaveLength(0);
-    expect(await categoriesDb.getAllEndedCategories('')).toEqual([]);
+    expect(await getAllCategories('T1', store)).toHaveLength(2);
+    expect(await getNotStartedCategories('T1', store)).toHaveLength(2);
+    expect(await getAllEndedCategories('T1', store)).toHaveLength(0);
+    expect(await getAllEndedCategories('', store)).toEqual([]);
 
-    // Complete the sole match in poolId so it becomes both started and ended
     const soleMatch = fetched!.matches[0];
-    await matchesDb.saveMatch(poolId, { ...soleMatch, winner: 'white' });
+    await saveMatch(poolId, { ...soleMatch, winner: 'white' }, store);
 
-    const notStarted = await categoriesDb.getNotStartedCategories('T1');
+    const notStarted = await getNotStartedCategories('T1', store);
     expect(notStarted.map(c => c.id)).toEqual([otherId]);
 
-    const ended = await categoriesDb.getAllEndedCategories('T1');
+    const ended = await getAllEndedCategories('T1', store);
     expect(ended.map(c => c.id)).toEqual([poolId]);
   });
 
   it('regenerates unstarted categories and blocks structural edits once started', async () => {
     const store = createInMemoryCategoryStore();
-    const categoriesDb = createCategoriesDb(store);
-    const matchesDb = createMatchesDb(store);
 
     const athletes4 = makeJudoka(4, 'e');
-    const categoryId = await categoriesDb.createCategory({
+    const categoryId = await createCategory({
       athletes: athletes4,
       doubleBronze: false,
       duration: 1800,
       name: 'U15 M -50',
       tournament: 'T1',
       type: 'pool',
-    });
+    }, store);
 
-    // Unstarted structural edit regenerates the category
-    await categoriesDb.editCategory(categoryId, {
+    await editCategory(categoryId, {
       athletes: athletes4,
       doubleBronze: true,
       duration: 2400,
       name: 'U15 M -50 Updated',
       tournament: 'T1',
       type: 'double_pool',
-    });
+    }, store);
 
-    const regenerated = await categoriesDb.getCategory(categoryId);
+    const regenerated = await getCategory(categoryId, store);
     expect(regenerated?.type).toBe('double_pool');
     expect(regenerated?.duration).toBe(2400);
 
-    // Complete one match so the category is now started
     const firstMatch = regenerated!.matches[0];
-    await matchesDb.saveMatch(categoryId, { ...firstMatch, winner: 'white' });
+    await saveMatch(categoryId, { ...firstMatch, winner: 'white' }, store);
 
-    // Structural change must be rejected with InvalidOperationError
     await expect(
-      categoriesDb.editCategory(categoryId, {
+      editCategory(categoryId, {
         athletes: athletes4.slice(0, 3),
         duration: 2400,
         name: 'U15 M -50 Updated',
         tournament: 'T1',
         type: 'pool',
-      }),
+      }, store),
     ).rejects.toBeInstanceOf(InvalidOperationError);
 
-    // Metadata-only edit is allowed on started category
-    await categoriesDb.editCategory(categoryId, {
+    await editCategory(categoryId, {
       athletes: athletes4,
       duration: 2000,
       name: 'U15 M -50 Renamed',
       tournament: 'T1',
       type: 'double_pool',
-    });
+    }, store);
 
-    const updated = await categoriesDb.getCategory(categoryId);
+    const updated = await getCategory(categoryId, store);
     expect(updated?.name).toBe('U15 M -50 Renamed');
     expect(updated?.duration).toBe(2000);
     expect(updated?.type).toBe('double_pool');
@@ -123,16 +120,33 @@ describe('db/categories', () => {
 
   it('throws NotFoundError when editing a missing category', async () => {
     const store = createInMemoryCategoryStore();
-    const categoriesDb = createCategoriesDb(store);
 
     await expect(
-      categoriesDb.editCategory('missing-id', {
+      editCategory('missing-id', {
         athletes: makeJudoka(2),
         duration: 1800,
         name: 'Missing',
         tournament: 'T1',
         type: 'pool',
-      }),
+      }, store),
     ).rejects.toBeInstanceOf(NotFoundError);
+  });
+
+  it('enforces Firestore read-before-write transaction invariant in in-memory store', async () => {
+    const store = createInMemoryCategoryStore();
+    const categoryId = await createCategory({
+      athletes: makeJudoka(2, 'tx'),
+      duration: 1800,
+      name: 'TX Test',
+      tournament: 'T1',
+      type: 'pool',
+    }, store);
+
+    await expect(
+      store.runTransaction(async (tx) => {
+        tx.update(categoryId, { name: 'Updated' });
+        await tx.get(categoryId);
+      }),
+    ).rejects.toThrow(/reads.*before.*writes/i);
   });
 });

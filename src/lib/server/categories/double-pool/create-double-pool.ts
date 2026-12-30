@@ -2,10 +2,9 @@ import type { DoublePoolCategory } from '#types/category.type';
 import type { Judoka } from '#types/judoka.type';
 import type { Match } from '#types/match.type';
 
-import { shuffleArray } from '#models/ranking/category';
-
 import { createMatch } from '../shared/match';
 import { createMatchesPool } from '../shared/pool-matches';
+import { shuffleArray } from '../shared/random';
 
 function createPools(athletes: Judoka[]) {
   const aAthletes: Judoka[] = [];

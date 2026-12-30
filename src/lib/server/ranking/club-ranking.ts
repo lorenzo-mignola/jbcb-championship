@@ -1,9 +1,7 @@
 import { produce } from 'immer';
 import { descend, prop, sortWith } from 'ramda';
 
-import type { Category, RankingAthlete } from '#types/category.type';
-
-import type { MedalType } from './category';
+import type { Category, MedalType, RankingAthlete } from '#types/category.type';
 
 import { getMedalType, getRanking } from './category';
 
@@ -13,12 +11,12 @@ type RankingWithClub = RankingAthlete & {
   doubleBronze: boolean;
 };
 
-type ClubRanking = Record<string, MedalType[]>;
+type ClubMedals = Record<string, MedalType[]>;
 
-type ClubRankingSum = Record<'gold' | 'silver' | 'bronze', number>;
+type ClubRankingSum = Record<'bronze' | 'gold' | 'silver', number>;
 
 function addClub(category: Category) {
-  return (rankingAthlete: RankingAthlete) => ({
+  return (rankingAthlete: RankingAthlete): RankingWithClub => ({
     ...rankingAthlete,
     athletesCount: category.athletes.length,
     club: category.athletes.find(athlete => athlete.id === rankingAthlete.id)
@@ -27,8 +25,8 @@ function addClub(category: Category) {
   });
 }
 
-function getClubRanking(ranking: RankingWithClub[]) {
-  return ranking.reduce<ClubRanking>((rankByClub, rankAthlete) => {
+function groupMedalsByClub(ranking: RankingWithClub[]): ClubMedals {
+  return ranking.reduce<ClubMedals>((rankByClub, rankAthlete) => {
     const { athletesCount, club, doubleBronze, rank } = rankAthlete;
     if (!club) {
       return rankByClub;
@@ -51,7 +49,7 @@ function getClubRanking(ranking: RankingWithClub[]) {
   }, {});
 }
 
-function sumMedalByClub(medals: MedalType[]) {
+function sumMedalsByClub(medals: MedalType[]): ClubRankingSum {
   return medals.reduce<ClubRankingSum>(
     (sumRank, medal) => {
       return produce(sumRank, (ranking) => {
@@ -62,17 +60,16 @@ function sumMedalByClub(medals: MedalType[]) {
   );
 }
 
-export function getClubRaking(categories: Category[]) {
+export function getClubRanking(categories: Category[]) {
   const ranking = categories.flatMap(category =>
     getRanking(category).map(addClub(category)),
   );
-  const clubRanking = getClubRanking(ranking);
-  const clubRankingSum = Object.entries(clubRanking).map(
+  const clubMedals = groupMedalsByClub(ranking);
+  const clubRankingSum = Object.entries(clubMedals).map(
     ([name, medals]) => ({
       name,
-      ...sumMedalByClub(medals),
+      ...sumMedalsByClub(medals),
     }),
-    {},
   );
   return sortWith<(typeof clubRankingSum)[number]>([
     descend(prop('gold')),

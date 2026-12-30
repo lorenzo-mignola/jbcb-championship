@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { PoolCategory } from '#types/category.type';
 import type { Judoka } from '#types/judoka.type';
 
-import { getRanking } from '#models/ranking/category';
+import { getRanking } from '#server/ranking';
 
 import { createSinglePool } from './create-single-pool';
 import { updateSinglePool } from './update-single-pool';

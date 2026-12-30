@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { DoublePoolCategory } from '#types/category.type';
 import type { Judoka } from '#types/judoka.type';
 
-import { getRanking } from '#models/ranking/category';
+import { getRanking } from '#server/ranking';
 
 import { resetMatchJudoka as resetAthlete } from '../shared/match';
 import { createDoublePool } from './create-double-pool';

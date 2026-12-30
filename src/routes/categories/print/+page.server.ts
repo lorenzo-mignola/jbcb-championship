@@ -1,5 +1,8 @@
-import { getAllCategories } from '#db/categories';
-import { sortCategories } from '#utils/categories-utils';
+import {
+  buildCategoryView,
+  getAllCategories,
+  sortCategories,
+} from '#server/categories';
 
 import type { PageServerLoad } from './$types';
 
@@ -8,6 +11,6 @@ export const load: PageServerLoad = async ({ url }) => {
   const categories = await getAllCategories(tournament ?? '');
 
   return {
-    categories: sortCategories(categories),
+    categories: sortCategories(categories).map(buildCategoryView),
   };
 };

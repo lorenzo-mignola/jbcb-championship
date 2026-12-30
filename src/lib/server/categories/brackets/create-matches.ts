@@ -4,9 +4,8 @@ import type { Judoka } from '#types/judoka.type';
 import type { Match } from '#types/match.type';
 import type { Rounds } from '#types/rounds.type';
 
-import { getRandomElement } from '#utils/match-utils';
-
 import { createMatch } from '../shared/match';
+import { getRandomElement } from '../shared/random';
 import { removeJudoka } from './remove-judoka';
 
 function pickJudoka(

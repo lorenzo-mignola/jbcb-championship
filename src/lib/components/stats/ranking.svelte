@@ -1,43 +1,38 @@
 <script lang='ts'>
-  import type { Category } from '#types/category.type';
-
-  import { getMedalType, getRanking } from '#models/ranking/category';
+  import type { RankingEntry } from '#types/category.type';
 
   import Rank from './rank.svelte';
 
   interface Props {
-    category: Category;
     compact?: boolean;
+    ranking: RankingEntry[];
   }
 
-  const { category, compact = false }: Props = $props();
-  const athletesCount = $derived(category.athletes.length);
-  const doubleBronze = $derived(Boolean(category.doubleBronze));
-  const ranking = $derived.by(() => getRanking(category).filter((rank) => {
-    if (!compact) {
-      return true;
-    }
-    return Boolean(getMedalType({ athletesCount, doubleBronze, rank: rank.rank }));
-  }));
+  const { compact = false, ranking }: Props = $props();
+
+  const visibleRanking = $derived(
+    compact
+      ? ranking.filter(entry => entry.medal !== null)
+      : ranking,
+  );
 </script>
 
-{#if ranking.length === 0}
+{#if visibleRanking.length === 0}
   <p class='italic'>La categoria non è ancora terminata</p>
 {:else}
   <ul>
-    {#each ranking as rankingAthlete (rankingAthlete.id)}
+    {#each visibleRanking as entry (entry.id)}
       <li class='flex justify-between py-1'>
         <Rank
-          {athletesCount}
-          {doubleBronze}
-          name={category.athletes.find(athlete => athlete.id === rankingAthlete.id)?.name}
-          club={category.athletes.find(athlete => athlete.id === rankingAthlete.id)?.club}
-          rank={rankingAthlete.rank}
+          club={entry.club}
+          medal={entry.medal}
+          name={entry.name}
+          rank={entry.rank}
         />
         {#if !compact && (
-          rankingAthlete.matchPoint !== undefined || rankingAthlete.evaluationPoint !== undefined
+          entry.matchPoint !== undefined || entry.evaluationPoint !== undefined
         )}
-          <span>{rankingAthlete.matchPoint}/{rankingAthlete.evaluationPoint}</span>
+          <span>{entry.matchPoint}/{entry.evaluationPoint}</span>
         {/if}
       </li>
       <hr />

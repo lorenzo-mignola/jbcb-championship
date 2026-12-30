@@ -1,9 +1,15 @@
+import type { CategoryStore } from '#server/db/store';
 import type {
   BracketsCategory,
   Category,
+  CategoryDraft,
   DoublePoolCategory,
 } from '#types/category.type';
 import type { Match } from '#types/match.type';
+
+import { advanceCategory, getPendingMatches } from '#server/categories';
+import { firestoreCategoryStore } from '#server/db/firestore-store';
+import { NotFoundError } from '#server/errors';
 
 export interface MatchPhase {
   isMedalMatch: boolean;
@@ -20,10 +26,6 @@ const WINNER_ROUND_LABELS: Record<number, string> = {
 
 function hasMatch(matches: Match[], matchId: string): boolean {
   return matches.some(match => match.id === matchId);
-}
-
-function getPoolMatchPhase(): MatchPhase {
-  return { isMedalMatch: false, label: 'Girone Unico' };
 }
 
 function getDoublePoolMatchPhase(
@@ -92,10 +94,40 @@ function getBracketsMatchPhase(
 export function getMatchPhase(category: Category, matchId: string): MatchPhase {
   switch (category.type) {
     case 'pool':
-      return getPoolMatchPhase();
+      return { isMedalMatch: false, label: 'Girone Unico' };
     case 'double_pool':
       return getDoublePoolMatchPhase(category, matchId);
     case 'brackets':
       return getBracketsMatchPhase(category, matchId);
   }
+}
+
+export async function saveMatch(
+  categoryId: string,
+  matchUpdated: Match,
+  store: CategoryStore = firestoreCategoryStore,
+): Promise<Category> {
+  return store.runTransaction(async (tx) => {
+    const category = await tx.get(categoryId);
+    if (!category) {
+      throw new NotFoundError(`Category ${categoryId} not found`);
+    }
+
+    const categoryUpdated = advanceCategory(category, matchUpdated);
+    const { id, ...categoryDraft } = categoryUpdated;
+    tx.set(id, categoryDraft as CategoryDraft);
+
+    return categoryUpdated;
+  });
+}
+
+export async function getNextMatches(
+  categoryId: string,
+  store: CategoryStore = firestoreCategoryStore,
+): Promise<Match[]> {
+  const category = await store.getById(categoryId);
+  if (!category) {
+    return [];
+  }
+  return getPendingMatches(category);
 }

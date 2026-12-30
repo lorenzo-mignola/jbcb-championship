@@ -1,7 +1,6 @@
-import type { CategoryDraft } from '#server/categories';
-import type { Category } from '#types/category.type';
+import type { Category, CategoryDraft } from '#types/category.type';
 
-import type { AccountStore, CategoryPatch, CategoryStore } from '../store';
+import type { AccountStore, CategoryPatch, CategoryStore } from './store';
 
 function cloneValue<T>(value: T): T {
   return structuredClone(value);
@@ -68,6 +67,11 @@ export function createInMemoryCategoryStore(
 
       const result = await fn({
         async get(id: string) {
+          if (pendingOps.length > 0) {
+            throw new Error(
+              'Firestore transactions require all reads to be executed before all writes',
+            );
+          }
           const found = docs.get(id);
           return found
             ? cloneValue(found)

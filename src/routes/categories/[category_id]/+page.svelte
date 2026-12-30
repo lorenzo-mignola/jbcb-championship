@@ -6,7 +6,6 @@
   import Edit from '#icons/edit.svelte';
   import Next from '#icons/next.svelte';
   import Print from '#icons/print.svelte';
-  import { isNotByeMatch } from '#models/ranking/category';
   import { tournamentState } from '#state/settings/tournament-state';
   import { formatTimeString } from '#utils/timer-utils';
 
@@ -14,19 +13,12 @@
   import Stats from './components/stats.svelte';
 
   const { data } = $props();
-  const category = $derived(data.category);
-  const matches = $derived(category?.matches.filter(isNotByeMatch) || []);
-  const started = $derived(matches.some(match => Boolean(match.winner)));
-  const hasDoubleBronze = $derived.by(() => {
-    if (category?.type !== 'pool' || !category.doubleBronze) {
-      return false;
-    }
-    return category.athletes.length >= 4 && category.athletes.length <= 5;
-  });
+  const view = $derived(data.view);
+  const category = $derived(view?.category);
 </script>
 
 <div>
-  {#if !category}
+  {#if !category || !view}
     <Loading />
   {:else}
     <div class='
@@ -39,7 +31,7 @@
         flex items-center justify-end gap-1
         md:justify-between md:gap-3
       '>
-        {#if !started}
+        {#if !view.started}
           <a
             class='btn btn-icon preset-tonal-surface'
             href={`${resolve('/categories/[category_id]/edit', {
@@ -81,7 +73,7 @@
         class='badge border border-surface-500 preset-tonal-surface'>
         {formatTimeString(category.duration)}
       </span>
-      {#if hasDoubleBronze}
+      {#if view.hasDoubleBronze}
         <span
           class='badge border border-surface-500 preset-tonal-surface'
           data-testid='double-bronze-badge'
@@ -90,7 +82,7 @@
         </span>
       {/if}
     </div>
-    <Stats {category} />
+    <Stats {view} />
   {/if}
 </div>
 

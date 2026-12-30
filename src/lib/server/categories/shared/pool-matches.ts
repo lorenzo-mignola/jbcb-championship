@@ -3,7 +3,7 @@ import { clone, reverse } from 'ramda';
 import type { Judoka } from '#types/judoka.type';
 import type { Match } from '#types/match.type';
 
-import { isNotByeMatch } from '#models/ranking/category';
+import { isNotByeMatch } from '#types/match.type';
 import { getOpponentType, isJudokaWinner } from '#utils/judoka-utils';
 
 import { createMatch } from './match';

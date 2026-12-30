@@ -1,7 +1,7 @@
 <script lang='ts'>
   import { Accordion } from '@skeletonlabs/skeleton-svelte';
 
-  import type { Category } from '#types/category.type';
+  import type { CategoryView } from '#types/category.type';
 
   import Brackets from '#components/brackets.svelte';
   import Matches from '#components/stats/matches.svelte';
@@ -10,10 +10,11 @@
   import { mapFinalsToRounds } from '#utils/map-finals-to-rounds';
 
   interface Props {
-    category: Category;
+    view: CategoryView;
   }
 
-  const { category }: Props = $props();
+  const { view }: Props = $props();
+  const category = $derived(view.category);
 
   let value = $state<string[]>([]);
 </script>
@@ -28,7 +29,7 @@
         </Accordion.ItemTrigger>
       </h3>
       <Accordion.ItemContent>
-        <Ranking {category} />
+        <Ranking ranking={view.ranking} />
       </Accordion.ItemContent>
     </Accordion.Item>
 
@@ -40,22 +41,24 @@
         </Accordion.ItemTrigger>
       </h3>
       <Accordion.ItemContent>
-        <Matches categoryDuration={category.duration} matches={category.matches} />
+        <Matches categoryDuration={category.duration} matches={view.playableMatches} />
       </Accordion.ItemContent>
     </Accordion.Item>
 
     {#if category.type === 'double_pool'}
-      <Accordion.Item value='double_pool_pool'>
-        <h3>
-          <Accordion.ItemTrigger class='flex items-center gap-2'>
-            <span>📈</span>
-            Classifica pool
-          </Accordion.ItemTrigger>
-        </h3>
-        <Accordion.ItemContent>
-          <RankingDoublePool {category} />
-        </Accordion.ItemContent>
-      </Accordion.Item>
+      {#if view.poolRankings}
+        <Accordion.Item value='double_pool_pool'>
+          <h3>
+            <Accordion.ItemTrigger class='flex items-center gap-2'>
+              <span>📈</span>
+              Classifica pool
+            </Accordion.ItemTrigger>
+          </h3>
+          <Accordion.ItemContent>
+            <RankingDoublePool poolRankings={view.poolRankings} />
+          </Accordion.ItemContent>
+        </Accordion.Item>
+      {/if}
 
       <Accordion.Item value='double_pool_finals'>
         <h3>

@@ -4,10 +4,11 @@
   import { athletesState } from '#state/category-edit/athletes-state.svelte';
   import { categoryTypeState } from '#state/category-edit/category-type-state.svelte';
   import { doubleBronzeState } from '#state/category-edit/double-bronze-state.svelte';
+  import { canEnableDoubleBronze } from '#types/category-rules';
 
   const athletesCount = $derived(athletesState.athletes.length);
   const canConfigureDoubleBronze = $derived(
-    categoryTypeState.type === 'pool' && athletesCount >= 4 && athletesCount <= 5,
+    canEnableDoubleBronze(categoryTypeState.type, athletesCount),
   );
 
   $effect(() => {

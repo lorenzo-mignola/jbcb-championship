@@ -1,7 +1,6 @@
 <script lang='ts'>
   import type { Match } from '#types/match.type';
 
-  import { isNotByeMatch } from '#models/ranking/category';
   import { formatTime } from '#utils/timer-utils';
 
   interface Props {
@@ -44,7 +43,7 @@
       </tr>
     </thead>
     <tbody>
-      {#each matches.filter(isNotByeMatch) as match (match.id)}
+      {#each matches as match (match.id)}
         <tr
           class='hover:brightness-95'
           data-match-id={match.id}

@@ -12,9 +12,7 @@ import {
   when,
 } from 'ramda';
 
-import type { Category, PoolCategory } from '#types/category.type';
-import type { Judoka } from '#types/judoka.type';
-import type { Match } from '#types/match.type';
+import type { Category } from '#types/category.type';
 
 type Sex = 'F' | 'M';
 
@@ -30,7 +28,7 @@ function getFromRegex(regex: RegExp, value: string) {
   return (regex.exec(value) ?? [null])[0];
 }
 
-const getCategory = (name: string) => getFromRegex(/U\d{1,2}/, name);
+const getCategoryToken = (name: string) => getFromRegex(/U\d{1,2}/, name);
 
 function getSex(name: string): Sex | undefined {
   return getFromRegex(/F|M/, name)?.trim() as Sex | undefined;
@@ -54,7 +52,7 @@ function mapCategoryNameToValues(category: Category): CategoryWithValues {
 
   return {
     ...category,
-    category: getCategory(name) ?? 'OTHER CATEGORY',
+    category: getCategoryToken(name) ?? 'OTHER CATEGORY',
     sex: getSex(name) ?? 'NO SEX',
     weight: getWeight(name),
   };
@@ -83,21 +81,4 @@ export function sortCategories(categories: Category[]): Category[] {
   return map<CategoryWithValues, Category>(
     category => omit(['category', 'sex', 'weight'], category) as Category,
   )(sorted);
-}
-
-export function poolToCategory(
-  pool: Match[],
-  poolAthletes: Judoka[],
-  name: string,
-): PoolCategory {
-  return {
-    athletes: poolAthletes,
-    currentMatch: null,
-    duration: 0,
-    id: '',
-    matches: pool,
-    name,
-    tournament: '',
-    type: 'pool',
-  };
 }

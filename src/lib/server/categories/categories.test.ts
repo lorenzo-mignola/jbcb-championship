@@ -3,8 +3,11 @@ import { describe, expect, it } from 'vitest';
 import type { Category } from '#types/category.type';
 import type { Judoka } from '#types/judoka.type';
 
+import { InvalidOperationError } from '#server/errors';
+
 import {
   advanceCategory,
+  buildCategoryView,
   generateCategory,
   getPendingMatches,
   hasCategoryStarted,
@@ -33,9 +36,9 @@ describe('category lifecycle model', () => {
     expect(hasEnoughJudoka('double_pool', 4)).toBe(true);
     expect(hasEnoughJudoka('brackets', 6)).toBe(true);
 
-    expect(() => validateCategoryJudoka('pool', 1)).toThrow();
-    expect(() => validateCategoryJudoka('double_pool', 3)).toThrow();
-    expect(() => validateCategoryJudoka('brackets', 5)).toThrow();
+    expect(() => validateCategoryJudoka('pool', 1)).toThrow(InvalidOperationError);
+    expect(() => validateCategoryJudoka('double_pool', 3)).toThrow(InvalidOperationError);
+    expect(() => validateCategoryJudoka('brackets', 5)).toThrow(InvalidOperationError);
 
     expect(() => validateCategoryJudoka('pool', 2)).not.toThrow();
     expect(() => validateCategoryJudoka('double_pool', 4)).not.toThrow();
@@ -201,5 +204,34 @@ describe('category lifecycle model', () => {
     });
 
     expect(pending.map(match => match.id)).toEqual([open.id]);
+  });
+
+  it('builds server category views with hydrated ranking, medals, and playable matches', () => {
+    const draft = generateCategory({
+      athletes: makeJudoka(2),
+      duration: 1800,
+      name: 'Pool 2',
+      tournament: 'T1',
+      type: 'pool',
+    });
+    const initial = { id: 'cat-view', ...draft } as Category;
+
+    const beforeView = buildCategoryView(initial);
+    expect(beforeView.started).toBe(false);
+    expect(beforeView.hasDoubleBronze).toBe(false);
+    expect(beforeView.playableMatches).toHaveLength(1);
+    expect(beforeView.ranking).toEqual([]);
+
+    const finished = advanceCategory(initial, {
+      ...initial.matches[0],
+      winner: 'white',
+    });
+
+    const afterView = buildCategoryView(finished);
+    expect(afterView.started).toBe(true);
+    expect(afterView.ranking).toHaveLength(2);
+    expect(afterView.ranking[0].medal).toBe('gold');
+    expect(afterView.ranking[0].name).toBe('Judoka 1');
+    expect(afterView.ranking[1].medal).toBe('silver');
   });
 });

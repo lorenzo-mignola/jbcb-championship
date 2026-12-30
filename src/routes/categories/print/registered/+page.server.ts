@@ -1,8 +1,7 @@
 import { PUBLIC_AUTO_PRINT } from '$app/env/public';
 import { map, pick, pipe } from 'ramda';
 
-import { getAllCategories } from '#db/categories';
-import { sortCategories } from '#utils/categories-utils';
+import { getAllCategories, sortCategories } from '#server/categories';
 
 import type { PageServerLoad } from './$types';
 

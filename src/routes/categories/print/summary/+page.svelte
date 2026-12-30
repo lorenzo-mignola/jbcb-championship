@@ -34,12 +34,12 @@
   <PrintButton />
 </div>
 
-{#each categories as category (category.id)}
+{#each categories as view (view.category.id)}
   {#if fullReport}
     <div class='break-after-page'>
-      <PrintCategory {category} />
+      <PrintCategory {view} />
     </div>
   {:else}
-    <PrintCategoryRankingOnly {category} />
+    <PrintCategoryRankingOnly {view} />
   {/if}
 {/each}

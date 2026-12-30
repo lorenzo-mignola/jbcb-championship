@@ -23,7 +23,7 @@ SvelteKit 2.27+ introduces experimental **Remote Functions** (`query` and `comma
    - `src/lib/remote/matches.remote.ts`: Encapsulates `saveMatchCommand` and `getNextMatchesQuery`.
    - `src/lib/remote/judoka.remote.ts`: Encapsulates `moveJudokaCommand` and `markWeightCheckedCommand` adhering to the domain terms **Judoka** and **Weigh-in** from [GLOSSARY.md](../../GLOSSARY.md).
 3. **Eliminate REST API & `ky`**: Delete `src/routes/api/**` entirely and uninstall `ky`.
-4. **Security Enforcement**: Guard `event.isRemoteRequest` in `hooks.server.ts` alongside existing route protections to ensure all remote calls require authenticated, whitelisted sessions.
+4. **Security Enforcement**: Guard `event.isRemoteRequest` in `hooks.server.ts` alongside existing route protections AND enforce defense-in-depth authorization (`assertAdmin`) plus domain-to-HTTP error mapping via `adminCommand` / `adminQuery` (`src/lib/server/rpc.ts`) across all remote functions.
 
 ## Consequences
 

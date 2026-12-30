@@ -8,13 +8,13 @@ import ko from '#tests/mock/2ko.json';
 import double from '#tests/mock/double-pool.json';
 import single from '#tests/mock/single-pool.json';
 
-import { getMedalType, getRankingIcon } from './category';
-import { getClubRaking } from './club-ranking';
+import { getMedalType } from './category';
+import { getClubRanking } from './club-ranking';
 
-describe('getClubRaking', () => {
+describe('getClubRanking', () => {
   it('should return an array with clubs', () => {
     const categories = [ko, double, single] as Category[];
-    const rank = getClubRaking(categories);
+    const rank = getClubRanking(categories);
 
     const clubs = rank.map(r => r.name);
 
@@ -25,7 +25,7 @@ describe('getClubRaking', () => {
 
   it('should sum ranking', () => {
     const categories = [ko, double, single] as Category[];
-    const rank = getClubRaking(categories);
+    const rank = getClubRanking(categories);
 
     const club1 = rank.find(r => r.name === 'Club 1');
 
@@ -36,7 +36,7 @@ describe('getClubRaking', () => {
 
   it('should sum ranking gold for Club 2', () => {
     const categories = [ko, double, single] as Category[];
-    const rank = getClubRaking(categories);
+    const rank = getClubRanking(categories);
 
     const club1 = rank.find(r => r.name === 'Club 2');
 
@@ -45,7 +45,7 @@ describe('getClubRaking', () => {
 
   it('should sum ranking silver for Club 3', () => {
     const categories = [ko, double, single] as Category[];
-    const rank = getClubRaking(categories);
+    const rank = getClubRanking(categories);
 
     const club3 = rank.find(r => r.name === 'Club 3');
 
@@ -54,7 +54,7 @@ describe('getClubRaking', () => {
 
   it('should sum ranking bronze for Club 1 (no 4th-place bronze in 5-athlete pool)', () => {
     const categories = [ko, double, single] as Category[];
-    const rank = getClubRaking(categories);
+    const rank = getClubRanking(categories);
 
     const club1 = rank.find(r => r.name === 'Club 1');
 
@@ -64,7 +64,7 @@ describe('getClubRaking', () => {
   it('should count 4th-place bronze in 5-athlete pool when doubleBronze is enabled', () => {
     const singleWithDoubleBronze = { ...single, doubleBronze: true };
     const categories = [ko, double, singleWithDoubleBronze] as Category[];
-    const rank = getClubRaking(categories);
+    const rank = getClubRanking(categories);
 
     const club1 = rank.find(r => r.name === 'Club 1');
 
@@ -73,7 +73,7 @@ describe('getClubRaking', () => {
 
   it('should sort club', () => {
     const categories = [ko, double, single] as Category[];
-    const rank = getClubRaking(categories);
+    const rank = getClubRanking(categories);
 
     expect(rank[0].name).toBe('Club 2');
     expect(rank[1].name).toBe('Club 3');
@@ -119,7 +119,7 @@ describe('getClubRaking', () => {
     }
 
     const countMedals = (cat: Category) =>
-      getClubRaking([cat]).reduce(
+      getClubRanking([cat]).reduce(
         (acc, c) => ({
           bronze: acc.bronze + c.bronze,
           gold: acc.gold + c.gold,
@@ -135,11 +135,11 @@ describe('getClubRaking', () => {
 
     expect(countMedals(completeDominantPool(5, false)))
       .toStrictEqual({ bronze: 1, gold: 1, silver: 1 });
-    expect(getRankingIcon({ athletesCount: 5, doubleBronze: false, rank: 4 })).toBe('#4');
+    expect(getMedalType({ athletesCount: 5, doubleBronze: false, rank: 4 })).toBeNull();
 
     expect(countMedals(completeDominantPool(5, true)))
       .toStrictEqual({ bronze: 2, gold: 1, silver: 1 });
-    expect(getRankingIcon({ athletesCount: 5, doubleBronze: true, rank: 4 })).toBe('🥉');
+    expect(getMedalType({ athletesCount: 5, doubleBronze: true, rank: 4 })).toBe('bronze');
 
     expect(countMedals(completeDominantPool(6, false)))
       .toStrictEqual({ bronze: 2, gold: 1, silver: 1 });

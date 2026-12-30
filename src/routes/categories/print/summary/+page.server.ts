@@ -1,8 +1,10 @@
 import { PUBLIC_AUTO_PRINT } from '$app/env/public';
-import { pipe } from 'ramda';
 
-import { getAllCategories } from '#db/categories';
-import { sortCategories } from '#utils/categories-utils';
+import {
+  buildCategoryView,
+  getAllCategories,
+  sortCategories,
+} from '#server/categories';
 
 import type { PageServerLoad } from './$types';
 
@@ -12,6 +14,6 @@ export const load: PageServerLoad = async ({ url }) => {
 
   return {
     autoPrint: PUBLIC_AUTO_PRINT !== 'false',
-    categories: pipe(sortCategories)(categories),
+    categories: sortCategories(categories).map(buildCategoryView),
   };
 };

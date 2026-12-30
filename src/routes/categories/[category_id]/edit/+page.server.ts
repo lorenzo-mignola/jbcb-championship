@@ -3,8 +3,11 @@ import { equals, filter, map, not, pick, pipe, prop } from 'ramda';
 
 import type { Category } from '#types/category.type';
 
-import { getCategory, getNotStartedCategories } from '#db/categories';
-import { sortCategories } from '#utils/categories-utils';
+import {
+  getCategory,
+  getNotStartedCategories,
+  sortCategories,
+} from '#server/categories';
 
 import type { PageServerLoad } from './$types';
 

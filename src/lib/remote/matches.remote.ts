@@ -1,23 +1,15 @@
-import { command, query } from '$app/server';
 import { z } from 'zod';
 
-import { getNextMatches, saveMatch } from '#db/matches';
-import { MatchSchema } from '#types/match.type';
+import { getNextMatches, saveMatch } from '#server/matches';
+import { adminCommand, adminQuery } from '#server/rpc';
+import { SaveMatchInputSchema } from '#types/remote-inputs';
 
-import { withRemoteErrorHandling } from './handle-db-error';
-
-const SaveMatchInputSchema = z.object({
-  categoryId: z.string(),
-  match: MatchSchema,
-});
-
-export const saveMatchCommand = command(
+export const saveMatchCommand = adminCommand(
   SaveMatchInputSchema,
-  async ({ categoryId, match }) =>
-    withRemoteErrorHandling(() => saveMatch(categoryId, match)),
+  async ({ categoryId, match }) => saveMatch(categoryId, match),
 );
 
-export const getNextMatchesQuery = query(
+export const getNextMatchesQuery = adminQuery(
   z.string(),
-  async categoryId => withRemoteErrorHandling(() => getNextMatches(categoryId)),
+  async categoryId => getNextMatches(categoryId),
 );

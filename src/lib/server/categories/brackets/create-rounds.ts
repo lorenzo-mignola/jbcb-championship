@@ -1,8 +1,7 @@
 import type { Judoka } from '#types/judoka.type';
 import type { Rounds } from '#types/rounds.type';
 
-import { getRandomElement } from '#utils/match-utils';
-
+import { getRandomElement } from '../shared/random';
 import { createRoundMatches } from './create-matches';
 import { removeJudoka } from './remove-judoka';
 

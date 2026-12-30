@@ -1,19 +1,20 @@
 <script lang='ts'>
-  import type { DoublePoolCategory } from '#types/category.type';
-
-  import { poolToCategory } from '#utils/categories-utils';
+  import type { RankingEntry } from '#types/category.type';
 
   import Ranking from './ranking.svelte';
 
   interface Props {
-    category: DoublePoolCategory;
+    poolRankings: {
+      A: RankingEntry[];
+      B: RankingEntry[];
+    };
   }
 
-  const { category }: Props = $props();
+  const { poolRankings }: Props = $props();
 </script>
 
 <div class='font-bold'>Pool A</div>
-<Ranking category={poolToCategory(category.pools.A, category.pools.aAthletes, 'A')} />
+<Ranking ranking={poolRankings.A} />
 
 <div class='font-bold'>Pool B</div>
-<Ranking category={poolToCategory(category.pools.B, category.pools.bAthletes, 'B')} />
+<Ranking ranking={poolRankings.B} />

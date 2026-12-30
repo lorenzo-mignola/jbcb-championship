@@ -1,28 +1,13 @@
-import { command } from '$app/server';
-import { z } from 'zod';
+import { markWeightChecked, moveJudoka } from '#server/judoka';
+import { adminCommand } from '#server/rpc';
+import { MarkWeightCheckedInputSchema, MoveJudokaInputSchema } from '#types/remote-inputs';
 
-import { markWeightChecked, moveJudoka } from '#db/judoka';
-
-import { withRemoteErrorHandling } from './handle-db-error';
-
-const MoveJudokaInputSchema = z.object({
-  judokaId: z.string(),
-  newCategoryId: z.string(),
-  originalCategoryId: z.string(),
-});
-
-const MarkWeightCheckedInputSchema = z.object({
-  categoryId: z.string(),
-  judokaId: z.string(),
-  weightOk: z.boolean().optional(),
-});
-
-export const moveJudokaCommand = command(
+export const moveJudokaCommand = adminCommand(
   MoveJudokaInputSchema,
-  async input => withRemoteErrorHandling(() => moveJudoka(input)),
+  async input => moveJudoka(input),
 );
 
-export const markWeightCheckedCommand = command(
+export const markWeightCheckedCommand = adminCommand(
   MarkWeightCheckedInputSchema,
-  async input => withRemoteErrorHandling(() => markWeightChecked(input)),
+  async input => markWeightChecked(input),
 );

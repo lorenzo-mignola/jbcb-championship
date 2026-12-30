@@ -1,6 +1,6 @@
 import { PUBLIC_AUTO_PRINT } from '$app/env/public';
 
-import { getCategory } from '#db/categories';
+import { buildCategoryView, getCategory } from '#server/categories';
 
 import type { PageServerLoad } from './$types';
 
@@ -10,6 +10,8 @@ export const load: PageServerLoad = async ({ params }) => {
 
   return {
     autoPrint: PUBLIC_AUTO_PRINT !== 'false',
-    category,
+    view: category
+      ? buildCategoryView(category)
+      : undefined,
   };
 };

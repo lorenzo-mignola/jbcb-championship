@@ -26,10 +26,6 @@
         match: matchToUpdate,
       });
 
-      if (!categoryUpdated) {
-        loading = false;
-        return;
-      }
       if (categoryUpdated.currentMatch) {
         reset();
         goto(

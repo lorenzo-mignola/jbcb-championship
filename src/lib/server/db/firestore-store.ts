@@ -1,11 +1,12 @@
-import type { CategoryDraft } from '#server/categories';
-import type { Category } from '#types/category.type';
+import type { Category, CategoryDraft } from '#types/category.type';
 
 import type { AccountStore, CategoryPatch, CategoryStore } from './store';
 
-async function loadFirebase() {
-  return import('./firebase');
-}
+import {
+  getAllowedAccountsCollection,
+  getCategoriesCollection,
+  getFirestoreDb,
+} from './firebase';
 
 function hydrateCategory(
   id: string,
@@ -22,14 +23,12 @@ function hydrateCategory(
 
 export const firestoreCategoryStore: CategoryStore = {
   async create(data) {
-    const { categoriesCollection } = await loadFirebase();
-    const doc = await categoriesCollection.add(data);
+    const doc = await getCategoriesCollection().add(data);
     return doc.id;
   },
 
   async findByTournament(tournament) {
-    const { categoriesCollection } = await loadFirebase();
-    const snapshot = await categoriesCollection
+    const snapshot = await getCategoriesCollection()
       .where('tournament', '==', tournament)
       .get();
 
@@ -37,17 +36,13 @@ export const firestoreCategoryStore: CategoryStore = {
       return [];
     }
 
-    return snapshot.docs.map(
-      doc => ({
-        id: doc.id,
-        ...doc.data(),
-      }) as Category,
-    );
+    return snapshot.docs
+      .map(doc => hydrateCategory(doc.id, doc.data()))
+      .filter((category): category is Category => category !== undefined);
   },
 
   async findEndedByTournament(tournament) {
-    const { categoriesCollection } = await loadFirebase();
-    const snapshot = await categoriesCollection
+    const snapshot = await getCategoriesCollection()
       .where('tournament', '==', tournament)
       .where('currentMatch', '==', null)
       .get();
@@ -56,17 +51,13 @@ export const firestoreCategoryStore: CategoryStore = {
       return [];
     }
 
-    return snapshot.docs.map(
-      doc => ({
-        id: doc.id,
-        ...doc.data(),
-      }) as Category,
-    );
+    return snapshot.docs
+      .map(doc => hydrateCategory(doc.id, doc.data()))
+      .filter((category): category is Category => category !== undefined);
   },
 
   async getById(id) {
-    const { categoriesCollection } = await loadFirebase();
-    const snapshot = await categoriesCollection.doc(id).get();
+    const snapshot = await getCategoriesCollection().doc(id).get();
     if (!snapshot.exists) {
       return undefined;
     }
@@ -74,7 +65,9 @@ export const firestoreCategoryStore: CategoryStore = {
   },
 
   async runTransaction(fn) {
-    const { categoriesCollection, db } = await loadFirebase();
+    const categoriesCollection = getCategoriesCollection();
+    const db = getFirestoreDb();
+
     return db.runTransaction(async (transaction) => {
       return fn({
         async get(id) {
@@ -100,8 +93,7 @@ export const firestoreCategoryStore: CategoryStore = {
 
 export const firestoreAccountStore: AccountStore = {
   async isEmailEnabled(email) {
-    const { allowedAccountCollection } = await loadFirebase();
-    const snapshot = await allowedAccountCollection
+    const snapshot = await getAllowedAccountsCollection()
       .where('email', '==', email)
       .where('enabled', '==', true)
       .get();

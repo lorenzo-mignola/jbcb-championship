@@ -4,8 +4,7 @@ import type { BracketsCategory } from '#types/category.type';
 import type { Judoka } from '#types/judoka.type';
 import type { Match } from '#types/match.type';
 
-import { getRanking } from '#models/ranking/category';
-import { getClubRaking } from '#models/ranking/club-ranking';
+import { getClubRanking, getRanking } from '#server/ranking';
 
 import { getByeWinner, needSkipMatch } from '../shared/bye';
 import { createBrackets, updateBrackets } from './index';
@@ -1017,7 +1016,7 @@ describe('full tournament lifecycle', () => {
     expect(ranking.filter(r => r.rank === 3)).toHaveLength(2);
     expect(ranking.filter(r => r.rank === 5)).toHaveLength(2);
 
-    const totals = getClubRaking([category]).reduce(
+    const totals = getClubRanking([category]).reduce(
       (acc, c) => ({
         bronze: acc.bronze + c.bronze,
         gold: acc.gold + c.gold,
@@ -1119,7 +1118,7 @@ describe('full tournament lifecycle', () => {
     expect(ranking.filter(r => r.rank === 3)).toHaveLength(1);
     expect(ranking.filter(r => r.rank === 5)).toHaveLength(3);
 
-    const totals = getClubRaking([category]).reduce(
+    const totals = getClubRanking([category]).reduce(
       (acc, c) => ({
         bronze: acc.bronze + c.bronze,
         gold: acc.gold + c.gold,

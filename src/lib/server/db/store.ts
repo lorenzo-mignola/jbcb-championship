@@ -1,7 +1,7 @@
-import type { CategoryDraft } from '#server/categories';
 import type {
   BracketsCategory,
   Category,
+  CategoryDraft,
   DoublePoolCategory,
   PoolCategory,
 } from '#types/category.type';

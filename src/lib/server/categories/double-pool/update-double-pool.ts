@@ -3,7 +3,7 @@ import { produce } from 'immer';
 import type { DoublePoolCategory } from '#types/category.type';
 import type { Match } from '#types/match.type';
 
-import { getRankingPool } from '#models/ranking/category';
+import { getRankingPool } from '#server/ranking';
 import { isJudokaWinner } from '#utils/judoka-utils';
 
 import { resetMatchJudoka } from '../shared/match';

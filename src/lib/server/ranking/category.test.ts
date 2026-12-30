@@ -18,58 +18,54 @@ import single from '#tests/mock/single-pool.json';
 
 import {
   getEvaluationPoint,
+  getMedalType,
   getRanking,
   getRankingBrackets,
   getRankingDoublePool,
-  getRankingIcon,
   getRankingPool,
-} from './category';
+} from './index';
 
 const idPrimo = 'zspTr-9UcYWCASeuWWi50';
 const idSecondo = 'QGHoPIhp6kJX4UQl1AxaX';
 const idTerzo = 'wiHhvaGexwR9R4ED3HcJI';
 
-describe('getRankingIcon', () => {
-  it('should return the correct icon for rank 1', () => {
-    const actual = getRankingIcon({ rank: 1 });
-    expect(actual).toBe('🥇');
+describe('getMedalType', () => {
+  it('should return gold for rank 1', () => {
+    expect(getMedalType({ rank: 1 })).toBe('gold');
   });
 
-  it('should return the correct icon for rank 2', () => {
-    const actual = getRankingIcon({ rank: 2 });
-    expect(actual).toBe('🥈');
+  it('should return silver for rank 2', () => {
+    expect(getMedalType({ rank: 2 })).toBe('silver');
   });
 
-  it('should return the correct icon for rank 3', () => {
-    const actual = getRankingIcon({ rank: 3 });
-    expect(actual).toBe('🥉');
+  it('should return bronze for rank 3', () => {
+    expect(getMedalType({ rank: 3 })).toBe('bronze');
   });
 
-  it('should return #4 for rank 4 when athletes count is under 6', () => {
-    expect(getRankingIcon({ rank: 4 })).toBe('#4');
-    expect(getRankingIcon({ athletesCount: 5, rank: 4 })).toBe('#4');
+  it('should return null for rank 4 when athletes count is under 6', () => {
+    expect(getMedalType({ rank: 4 })).toBeNull();
+    expect(getMedalType({ athletesCount: 5, rank: 4 })).toBeNull();
   });
 
   it('should return bronze for rank 4 when athletes count is 6 or more', () => {
-    expect(getRankingIcon({ athletesCount: 6, rank: 4 })).toBe('🥉');
+    expect(getMedalType({ athletesCount: 6, rank: 4 })).toBe('bronze');
   });
 
   it('should return bronze for rank 4 with 4-5 athletes only when doubleBronze is enabled', () => {
-    expect(getRankingIcon({ athletesCount: 4, doubleBronze: true, rank: 4 })).toBe('🥉');
-    expect(getRankingIcon({ athletesCount: 5, doubleBronze: true, rank: 4 })).toBe('🥉');
-    expect(getRankingIcon({ athletesCount: 4, doubleBronze: false, rank: 4 })).toBe('#4');
-    expect(getRankingIcon({ athletesCount: 3, doubleBronze: true, rank: 4 })).toBe('#4');
+    expect(getMedalType({ athletesCount: 4, doubleBronze: true, rank: 4 })).toBe('bronze');
+    expect(getMedalType({ athletesCount: 5, doubleBronze: true, rank: 4 })).toBe('bronze');
+    expect(getMedalType({ athletesCount: 4, doubleBronze: false, rank: 4 })).toBeNull();
+    expect(getMedalType({ athletesCount: 3, doubleBronze: true, rank: 4 })).toBeNull();
   });
 
   it('should return no bronze for 2-athlete categories', () => {
-    expect(getRankingIcon({ athletesCount: 2, rank: 1 })).toBe('🥇');
-    expect(getRankingIcon({ athletesCount: 2, rank: 2 })).toBe('🥈');
-    expect(getRankingIcon({ athletesCount: 2, rank: 3 })).toBe('#3');
+    expect(getMedalType({ athletesCount: 2, rank: 1 })).toBe('gold');
+    expect(getMedalType({ athletesCount: 2, rank: 2 })).toBe('silver');
+    expect(getMedalType({ athletesCount: 2, rank: 3 })).toBeNull();
   });
 
-  it('should return the correct icon for a non-medal rank', () => {
-    const actual = getRankingIcon({ rank: 5 });
-    expect(actual).toBe('#5');
+  it('should return null for a non-medal rank', () => {
+    expect(getMedalType({ rank: 5 })).toBeNull();
   });
 });
 

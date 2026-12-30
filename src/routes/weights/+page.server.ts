@@ -1,6 +1,6 @@
 import type { Judoka } from '#types/judoka.type';
 
-import { getAllCategories } from '#db/categories';
+import { getAllCategories } from '#server/categories';
 
 import type { PageServerLoad } from './$types';
 
