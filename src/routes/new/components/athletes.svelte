@@ -6,7 +6,11 @@
   const iconAction = (id: string) => athletesState.removeAthlete(id);
 </script>
 
-<AthleteList athletes={athletesState.athletes} {iconAction} iconActionTitle='Elimina'>
+<AthleteList
+  athletes={athletesState.athletes}
+  {iconAction}
+  iconActionTitle='Elimina'
+>
   {#snippet icon()}
     <Delete />
   {/snippet}

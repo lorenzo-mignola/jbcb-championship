@@ -66,7 +66,11 @@
         {/if}
       </div>
     </div>
-    <AthleteList athletes={category.athletes}></AthleteList>
+    <AthleteList
+      allowWeightCheck={!view.started}
+      athletes={category.athletes}
+      categoryId={category.id}
+    />
     <div class='my-2 flex flex-wrap items-center gap-2'>
       <p>Durata incontri:</p>
       <span

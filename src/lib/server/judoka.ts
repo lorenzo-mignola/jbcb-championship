@@ -104,6 +104,11 @@ export async function markWeightChecked(
     if (!category) {
       throw new NotFoundError('Category not found');
     }
+    if (hasCategoryStarted(category)) {
+      throw new InvalidOperationError(
+        'Cannot check weight for a category with completed matches',
+      );
+    }
 
     const judokaExists = category.athletes.some(
       judoka => judoka.id === judokaId,

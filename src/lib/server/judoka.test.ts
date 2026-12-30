@@ -145,5 +145,11 @@ describe('server/judoka', () => {
     await expect(
       markWeightChecked({ categoryId, judokaId: 'missing' }, store),
     ).rejects.toBeInstanceOf(NotFoundError);
+
+    await saveMatch(categoryId, { ...updated.matches[0], winner: 'white' }, store);
+
+    await expect(
+      markWeightChecked({ categoryId, judokaId: 'w-1', weightOk: true }, store),
+    ).rejects.toBeInstanceOf(InvalidOperationError);
   });
 });
