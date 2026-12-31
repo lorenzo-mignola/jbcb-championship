@@ -1,7 +1,6 @@
 <script lang='ts'>
   import type { Match } from '#types/match.type';
 
-  import { isNotByeMatch } from '#models/ranking/category';
   import { formatTime } from '#utils/timer-utils';
 
   interface Props {
@@ -44,7 +43,7 @@
       </tr>
     </thead>
     <tbody>
-      {#each matches.filter(isNotByeMatch) as match (match.id)}
+      {#each matches as match (match.id)}
         <tr
           class='hover:brightness-95'
           data-match-id={match.id}
@@ -54,7 +53,11 @@
             openMatch(event, match.id);
           }}
         >
-          <td class='judoka-white' class:font-extrabold={match.winner === 'white'}
+          <td
+            class={[
+              'judoka-white',
+              { 'font-extrabold': match.winner === 'white' },
+            ]}
           >{match.white?.name ?? '-'}</td
           >
           <td class='judoka-white'>{match.white?.ippon || ''}</td>
@@ -65,7 +68,11 @@
           <td class='judoka-blue'>{match.blue?.wazari || ''}</td>
           <td class='judoka-blue'>{match.blue?.yuko || ''}</td>
           <td class='judoka-blue'>{match.blue?.shido || ''}</td>
-          <td class='judoka-blue' class:font-extrabold={match.winner === 'blue'}
+          <td
+            class={[
+              'judoka-blue',
+              { 'font-extrabold': match.winner === 'blue' },
+            ]}
           >{match.blue?.name ?? ''}</td
           >
           <td class='

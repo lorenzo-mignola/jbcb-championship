@@ -4,9 +4,8 @@ import { redirect } from '@sveltejs/kit';
 import { building } from '$app/env';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 
-import { auth } from '#auth/auth.server';
-
-import { isEmailAllowed } from './lib/db/allowed-account';
+import { isEmailAllowed } from '#server/accounts';
+import { auth } from '#server/auth';
 
 const publicRoutes = [
   '/login',

@@ -11,13 +11,18 @@
 </script>
 
 <a
-  class='
-    flex items-center justify-center card bg-primary-500 p-8 text-xl text-white
-    xl:text-2xl
-    dark:bg-primary-600
-  '
-  class:local-disabled={disabled}
-  class:local-enabled={!disabled}
+  class={[
+    `
+      flex items-center justify-center card bg-primary-500 p-8 text-xl
+      text-white
+      xl:text-2xl
+      dark:bg-primary-600
+    `,
+    {
+      'local-disabled': disabled,
+      'local-enabled': !disabled,
+    },
+  ]}
   href={!disabled
     ? link
     : resolve('/')}>{text}</a

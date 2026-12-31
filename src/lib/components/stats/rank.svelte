@@ -1,21 +1,30 @@
 <script lang='ts'>
-  import { getRankingIcon } from '#models/ranking/category';
+  import type { MedalType } from '#types/category.type';
 
   interface Props {
-    athletesCount?: number;
     club: string | undefined;
-    doubleBronze?: boolean;
+    medal: MedalType | null;
     name?: string | undefined;
     rank: number;
   }
 
-  const { athletesCount, club, doubleBronze = false, name = '-', rank }: Props = $props();
+  const { club, medal, name = '-', rank }: Props = $props();
 
-  const rankIcon = $derived(getRankingIcon({ athletesCount, doubleBronze, rank }));
+  const rankIcon = $derived.by(() => {
+    switch (medal) {
+      case 'gold':
+        return '🥇';
+      case 'silver':
+        return '🥈';
+      case 'bronze':
+        return '🥉';
+      default:
+        return `#${rank.toString()}`;
+    }
+  });
 </script>
 
-<span
->{rankIcon}
+<span>{rankIcon}
   {name}
   {#if club}
     <span class='text-sm italic'>({club})</span>

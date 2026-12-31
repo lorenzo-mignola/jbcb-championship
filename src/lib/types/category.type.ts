@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import type { Match } from './match.type';
+
 import { JudokaSchema } from './judoka.type';
 import { MatchSchema } from './match.type';
 import { RoundsSchema } from './rounds.type';
@@ -53,9 +55,38 @@ export type DoublePoolCategory = z.infer<typeof DoublePoolCategorySchema>;
 
 export type Category = PoolCategory | BracketsCategory | DoublePoolCategory;
 
+export type CategoryDraft
+  = | Omit<PoolCategory, 'id'>
+    | Omit<BracketsCategory, 'id'>
+    | Omit<DoublePoolCategory, 'id'>;
+
+export type MedalType = 'bronze' | 'gold' | 'silver';
+
 export interface RankingAthlete {
   evaluationPoint?: number;
   id?: string;
   matchPoint?: number;
   rank: number;
+}
+
+export interface RankingEntry {
+  club?: string;
+  evaluationPoint?: number;
+  id: string;
+  matchPoint?: number;
+  medal: MedalType | null;
+  name?: string;
+  rank: number;
+}
+
+export interface CategoryView {
+  category: Category;
+  hasDoubleBronze: boolean;
+  playableMatches: Match[];
+  poolRankings?: {
+    A: RankingEntry[];
+    B: RankingEntry[];
+  };
+  ranking: RankingEntry[];
+  started: boolean;
 }

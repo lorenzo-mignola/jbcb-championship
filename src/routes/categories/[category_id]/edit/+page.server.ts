@@ -3,8 +3,11 @@ import { equals, filter, map, not, pick, pipe, prop } from 'ramda';
 
 import type { Category } from '#types/category.type';
 
-import { getCategory, getNotStartedCategory } from '#db';
-import { sortCategories } from '#utils/categories-utils';
+import {
+  getCategory,
+  getNotStartedCategories,
+  sortCategories,
+} from '#server/categories';
 
 import type { PageServerLoad } from './$types';
 
@@ -17,7 +20,7 @@ export const load: PageServerLoad = async ({ params, url }) => {
   }
 
   const tournament = url.searchParams.get('tournament') || category.tournament || '';
-  const notStartedCategories = await getNotStartedCategory(tournament);
+  const notStartedCategories = await getNotStartedCategories(tournament);
 
   return {
     category,

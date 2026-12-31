@@ -38,6 +38,10 @@ _Avoid_: Walkover, free pass
 A judo athlete registered in a **Category** representing a **Club**.
 _Avoid_: Athlete, competitor, fighter, player
 
+**Weigh-in**:
+The pre-competition weight verification confirming that a **Judoka** meets the weight limit for their registered **Category**.
+_Avoid_: Weight check, weight ok, weigh check
+
 **Club**:
 A judo sports organization or dojo to which one or more **Judoka** belong.
 _Avoid_: Team, school, association

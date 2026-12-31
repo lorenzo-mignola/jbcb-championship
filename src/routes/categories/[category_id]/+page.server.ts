@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 
-import { getCategory } from '#db';
+import { buildCategoryView, getCategory } from '#server/categories';
 
 import type { PageServerLoad } from './$types';
 
@@ -11,6 +11,6 @@ export const load: PageServerLoad = async ({ params }) => {
   }
 
   return {
-    category,
+    view: buildCategoryView(category),
   };
 };

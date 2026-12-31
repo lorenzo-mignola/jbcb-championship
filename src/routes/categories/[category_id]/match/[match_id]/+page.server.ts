@@ -3,9 +3,9 @@ import { error } from '@sveltejs/kit';
 import type { Category } from '#types/category.type';
 import type { Match, MatchJudoka } from '#types/match.type';
 
-import { getCategory } from '#db';
-import { isNotByeMatch } from '#models/ranking/category';
-import { getMatchPhase } from '#utils/match-phase';
+import { getCategory } from '#server/categories';
+import { getMatchPhase } from '#server/matches';
+import { isNotByeMatch } from '#types/match.type';
 
 import type { PageServerLoad } from './$types';
 

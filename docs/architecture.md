@@ -71,7 +71,7 @@ flowchart TD
 
 ## 3. Data Architecture & Firestore Schema
 
-All tournament data resides in Firestore under root collections managed via typed converters (`src/lib/db/firebase.ts`):
+All tournament data resides in Firestore under root collections managed via typed converters (`src/lib/server/db/firebase.ts`) behind repository interfaces (`src/lib/server/db/store.ts`, `src/lib/server/db/firestore-store.ts`):
 
 ### Collection: `categories`
 
@@ -191,15 +191,13 @@ The match engine targets the **IJF Sport and Organisation Rules (August 2026)**.
 
 ### 6.1 Category Creation, Editing & Atomic Judoka Transfer
 
-- **Creation (`createCategoryCommand`)**: Generates matches deterministically via `generateCategory`. Minimum judoka counts currently enforced:
-  - UI (`src/routes/new/components/category-type.svelte`): `pool >= 2`, `double_pool >= 4`, `brackets >= 6`.
-  - Server/DB (`src/lib/remote/categories.remote.ts`, `src/lib/db/create-cateogry.ts`): `pool >= 2`, `double_pool >= 4`, `brackets >= 3`.
-- **Editing (`editCategoryCommand`)**: Runs inside a Firestore transaction (`src/lib/db/edit-category.ts`). If no non-bye match has been completed, the entire category grid is regenerated. Once any match has a winner, structural changes (modifying `athletes` or `type`) are rejected, and only metadata (`name`, `duration`, `tournament`) can be updated.
-- **Judoka Transfer (`moveJudokaCommand`)**: Moves a judoka atomically between two **not-started** categories in a single Firestore transaction (`src/lib/remote/judoka.remote.ts`), regenerating both categories' grids.
+- **Creation (`createCategoryCommand`)**: Generates matches deterministically via `generateCategory` (`src/lib/server/categories/`). Minimum judoka counts are shared from `src/lib/types/category-rules.ts` across UI and server (`pool >= 2`, `double_pool >= 4`, `brackets >= 6`).
+- **Editing (`editCategoryCommand`)**: Runs inside a Firestore transaction (`src/lib/server/categories/operations.ts`). If no non-bye match has been completed, the entire category grid is regenerated. Once any match has a winner, structural changes (modifying `athletes` or `type`) are rejected, and only metadata (`name`, `duration`, `tournament`) can be updated.
+- **Judoka Transfer (`moveJudokaCommand`)**: Moves a judoka atomically between two **not-started** categories in a single Firestore transaction (`src/lib/server/judoka.ts`), regenerating both categories' grids.
 
 ### 6.2 Category Naming & Automatic Sorting (`sortCategories`)
 
-Category lists and print views automatically sort categories using `src/lib/utils/categories-utils.ts` by parsing tokens from each category's `name`:
+Category lists and print views automatically sort categories server-side using `src/lib/server/categories/sort.ts` by parsing tokens from each category's `name`:
 
 1. **Age group**: Regex `/U\d{1,2}/` (sorted numerically ascending, e.g., `U11` → `U13` → `U15`; unmatched names sort last).
 2. **Gender**: Regex `/F|M/` (`F` before `M`, unmatched last).

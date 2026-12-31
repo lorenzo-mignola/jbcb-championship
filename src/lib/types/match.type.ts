@@ -49,3 +49,11 @@ export const MatchSchema = z.object({
 export type Match = z.infer<typeof MatchSchema>;
 
 export type MatchWithWinner = Match & { winner: JudokaType };
+
+export function isByeMatch({ blue, white }: Pick<Match, 'blue' | 'white'>): boolean {
+  return !white || !blue;
+}
+
+export function isNotByeMatch(match: Pick<Match, 'blue' | 'white'>): boolean {
+  return !isByeMatch(match);
+}

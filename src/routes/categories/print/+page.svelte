@@ -25,9 +25,9 @@
 </div>
 
 <div class='space-y-16'>
-  {#each data.categories as category (category.id)}
+  {#each data.categories as view (view.category.id)}
     <div class='break-after-page'>
-      <PrintCategory {category} />
+      <PrintCategory {view} />
     </div>
   {/each}
 </div>

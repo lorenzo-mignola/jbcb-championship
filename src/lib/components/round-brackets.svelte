@@ -23,15 +23,19 @@
 >
   {#each matches as match (match.id)}
     <div
-      class='
-        my-2 flex h-20 flex-col justify-between border border-l-0 border-black
-        dark:border-white
-      '
-      class:mb-16={match.offset}
+      class={[
+        `
+          my-2 flex h-20 flex-col justify-between border border-l-0 border-black
+          dark:border-white
+        `,
+        { 'mb-16': match.offset },
+      ]}
     >
       <div
-        class='mt-1 px-3 text-end'
-        class:font-extrabold={match.winner === 'white'}
+        class={[
+          'mt-1 px-3 text-end',
+          { 'font-extrabold': match.winner === 'white' },
+        ]}
       >
         {#if goldMatch && isJudokaWinner(match.winner)}
           {match.winner === 'white'
@@ -44,8 +48,10 @@
         {match.white?.name ?? ''}
       </div>
       <div
-        class='mb-1 px-3 text-end'
-        class:font-extrabold={match.winner === 'blue'}
+        class={[
+          'mb-1 px-3 text-end',
+          { 'font-extrabold': match.winner === 'blue' },
+        ]}
       >
         {#if goldMatch && isJudokaWinner(match.winner)}
           {match.winner === 'blue'

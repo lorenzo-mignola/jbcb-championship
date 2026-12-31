@@ -43,11 +43,15 @@
 </script>
 
 <div
-  class:judoka-blue-card={type === 'blue'}
-  class:judoka-white-card={type === 'white'}
-  class:border-transparent={winner !== type}
-  class:local-winner={winner === type}
-  class='border-2'
+  class={[
+    'border-2',
+    {
+      'border-transparent': winner !== type,
+      'judoka-blue-card': type === 'blue',
+      'judoka-white-card': type === 'white',
+      'local-winner': winner === type,
+    },
+  ]}
   data-testid={`judoka-card-${athlete?.id ?? 'null'}`}
 >
   <JudokaNameAndPoints {athlete} points={points} />
@@ -64,12 +68,16 @@
       {#if athlete}
         {#if showEdit}
           <button
-            class='
-              btn-icon text-inherit btn-icon-sm
-              md:btn-icon
-            '
-            class:active={edit}
-            class:preset-outlined-surface-500={!edit}
+            class={[
+              `
+                btn-icon text-inherit btn-icon-sm
+                md:btn-icon
+              `,
+              {
+                'active': edit,
+                'preset-outlined-surface-500': !edit,
+              },
+            ]}
             data-testId='edit-point'
             type='button'
             onclick={toggleEdit}><Edit /></button

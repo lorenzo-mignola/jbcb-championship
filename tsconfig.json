@@ -4,12 +4,12 @@
     "paths": {
       "#auth/*": ["./src/lib/auth/*"],
       "#components/*": ["./src/lib/components/*"],
-      "#db": ["./src/lib/db/index.ts"],
-      "#db/*": ["./src/lib/db/*"],
       "#icons/*": ["./src/lib/icons/*"],
-      "#models/*": ["./src/lib/models/*"],
       "#remote/*": ["./src/lib/remote/*"],
       "#routes/*": ["./src/routes/*"],
+      "#server/categories": ["./src/lib/server/categories/index.ts"],
+      "#server/ranking": ["./src/lib/server/ranking/index.ts"],
+      "#server/*": ["./src/lib/server/*"],
       "#state/*": ["./src/lib/state/*"],
       "#tests/*": ["./tests/*"],
       "#types/*": ["./src/lib/types/*"],
@@ -27,5 +27,10 @@
   "exclude": [
     "coverage",
     "node_modules"
+  ],
+  "contentMappers": [
+    {
+      "package": "@sveltejs/ts-content-mapper"
+    }
   ]
 }

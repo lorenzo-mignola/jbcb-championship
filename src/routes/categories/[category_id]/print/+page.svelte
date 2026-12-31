@@ -7,7 +7,7 @@
   import { isMobile } from '#utils/mobile';
 
   const { data } = $props();
-  const category = $derived(data.category);
+  const view = $derived(data.view);
 
   onMount(() => {
     if (browser && !isMobile()) {
@@ -23,6 +23,6 @@
   <PrintButton />
 </div>
 
-{#if category}
-  <PrintCategory {category} />
+{#if view}
+  <PrintCategory {view} />
 {/if}

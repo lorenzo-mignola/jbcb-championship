@@ -1,27 +1,31 @@
 <script lang='ts'>
-  import type { Category } from '#types/category.type';
+  import type { CategoryView } from '#types/category.type';
 
-  import AthleteList from '#components/athlete-list.svelte';
+  import AthleteList from '#components/athlete-list/athlete-list.svelte';
   import Brackets from '#components/brackets.svelte';
   import RankingDoublePool from '#components/stats/ranking-double-pool.svelte';
   import Ranking from '#components/stats/ranking.svelte';
-  import { mapFinalsToRounds } from '#models/categories/doublePool/map-finals-to-rounds';
-  import { isNotByeMatch } from '#models/ranking/category';
+  import { mapFinalsToRounds } from '#utils/map-finals-to-rounds';
   import { formatTimeString } from '#utils/timer-utils';
 
   import PrintMatches from './print-matches.svelte';
 
   interface Props {
-    category: Category;
+    view: CategoryView;
   }
 
-  const { category }: Props = $props();
+  const { view }: Props = $props();
+  const category = $derived(view.category);
 </script>
 
 <div>
   <h1 class='mb-4 h1 font-bold'>{category.name}</h1>
 
-  <AthleteList athletes={category.athletes} />
+  <AthleteList athletes={category.athletes}>
+    {#snippet title()}
+      Judoka
+    {/snippet}
+  </AthleteList>
 
   <div class='my-2 mt-4 flex break-inside-avoid-page gap-2'>
     <p>Durata incontri:</p>
@@ -30,14 +34,16 @@
 
   <div class='break-inside-avoid-page'>
     <h2 class='mt-4 h3'>Classifica</h2>
-    <Ranking {category} />
+    <Ranking ranking={view.ranking} />
   </div>
 
   {#if category.type === 'double_pool'}
-    <div class='break-inside-avoid-page'>
-      <h2 class='mt-4 h3'>Classifica pool</h2>
-      <RankingDoublePool {category} />
-    </div>
+    {#if view.poolRankings}
+      <div class='break-inside-avoid-page'>
+        <h2 class='mt-4 h3'>Classifica pool</h2>
+        <RankingDoublePool poolRankings={view.poolRankings} />
+      </div>
+    {/if}
 
     <div class='break-inside-avoid-page'>
       <h2 class='mt-4 h3'>Tabellone finale</h2>
@@ -49,7 +55,7 @@
     <h2 class='mt-4 h3'>Incontri</h2>
     <PrintMatches
       categoryDuration={category.duration}
-      matches={category.matches.filter(isNotByeMatch)}
+      matches={view.playableMatches}
     />
   </div>
 

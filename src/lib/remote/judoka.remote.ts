@@ -1,96 +1,13 @@
-import { error } from '@sveltejs/kit';
-import { command } from '$app/server';
-import { z } from 'zod';
+import { markWeightChecked, moveJudoka } from '#server/judoka';
+import { adminCommand } from '#server/rpc';
+import { MarkWeightCheckedInputSchema, MoveJudokaInputSchema } from '#types/remote-inputs';
 
-import type { Category } from '#types/category.type';
-
-import { categoriesCollection } from '#db/categories-collection';
-import { generateCategory } from '#db/create-cateogry';
-import { db } from '#db/firebase';
-import { isNotByeMatch } from '#models/ranking/category';
-
-const MoveJudokaInputSchema = z.object({
-  judokaId: z.string(),
-  newCategoryId: z.string(),
-  originalCategoryId: z.string(),
-});
-
-async function getCategoryWithId(
-  transaction: FirebaseFirestore.Transaction,
-  categoryRef: FirebaseFirestore.DocumentReference,
-) {
-  const categorySnapshot = await transaction.get(categoryRef);
-
-  if (!categorySnapshot.exists) {
-    error(404, 'Category not found');
-  }
-
-  const categoryData = categorySnapshot.data();
-  const category = {
-    id: categorySnapshot.id,
-    ...categoryData,
-  } as Category;
-
-  const origHasStarted = category.matches
-    .filter(isNotByeMatch)
-    .some(match => Boolean(match.winner));
-
-  if (origHasStarted) {
-    error(400, 'Cannot move judoka from a category with completed matches');
-  }
-
-  return category;
-}
-
-export const moveJudokaCommand = command(
+export const moveJudokaCommand = adminCommand(
   MoveJudokaInputSchema,
-  async ({ judokaId, newCategoryId, originalCategoryId }) => {
-    if (originalCategoryId === newCategoryId) {
-      error(400, 'Original and new categories cannot be the same');
-    }
+  async input => moveJudoka(input),
+);
 
-    const originalCategoryRef = categoriesCollection.doc(originalCategoryId);
-    const newCategoryRef = categoriesCollection.doc(newCategoryId);
-
-    await db.runTransaction(async (transaction) => {
-      const [originalCategory, targetCategory] = await Promise.all([
-        getCategoryWithId(transaction, originalCategoryRef),
-        getCategoryWithId(transaction, newCategoryRef),
-      ]);
-
-      const judokaToMove = originalCategory.athletes.find(j => j.id === judokaId);
-      if (!judokaToMove) {
-        error(404, 'Judoka not found in original category');
-      }
-
-      const origAthletes = originalCategory.athletes.filter(j => j.id !== judokaId);
-      const targetAthletes = [...targetCategory.athletes, judokaToMove];
-
-      const regeneratedOrig = generateCategory({
-        athletes: origAthletes,
-        doubleBronze: originalCategory.doubleBronze,
-        duration: originalCategory.duration,
-        name: originalCategory.name,
-        tournament: originalCategory.tournament,
-        type: originalCategory.type,
-      });
-
-      const regeneratedTarget = generateCategory({
-        athletes: targetAthletes,
-        doubleBronze: targetCategory.doubleBronze,
-        duration: targetCategory.duration,
-        name: targetCategory.name,
-        tournament: targetCategory.tournament,
-        type: targetCategory.type,
-      });
-
-      transaction.set(originalCategoryRef, regeneratedOrig);
-      transaction.set(newCategoryRef, regeneratedTarget);
-    });
-
-    return {
-      newCategoryId,
-      originalCategoryId,
-    };
-  },
+export const markWeightCheckedCommand = adminCommand(
+  MarkWeightCheckedInputSchema,
+  async input => markWeightChecked(input),
 );

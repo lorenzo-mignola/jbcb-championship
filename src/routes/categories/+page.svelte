@@ -32,9 +32,13 @@
       href={resolve('/categories/[category_id]', { category_id: category.id })}
     >
       <button
-        class='btn w-full card p-4 text-xl'
-        class:preset-filled-primary-500={category.currentMatch}
-        class:local-notCurrentMatch={!category.currentMatch}
+        class={[
+          'btn w-full card p-4 text-xl',
+          {
+            'local-notCurrentMatch': !category.currentMatch,
+            'preset-filled-primary-500': category.currentMatch,
+          },
+        ]}
         type='button'
       >
         {category.name}

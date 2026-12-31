@@ -58,16 +58,24 @@
     </div>
   </div>
   <div
-    class='judoka-white-card border-2 text-7xl!'
-    class:border-transparent={winner !== 'white'}
-    class:local-winner={winner === 'white'}
+    class={[
+      'judoka-white-card border-2 text-7xl!',
+      {
+        'border-transparent': winner !== 'white',
+        'local-winner': winner === 'white',
+      },
+    ]}
   >
     <JudokaNameAndPoints athlete={white} points={whitePoints} />
   </div>
   <div
-    class='judoka-blue-card border-2 text-7xl!'
-    class:border-transparent={winner !== 'blue'}
-    class:local-winner={winner === 'blue'}
+    class={[
+      'judoka-blue-card border-2 text-7xl!',
+      {
+        'border-transparent': winner !== 'blue',
+        'local-winner': winner === 'blue',
+      },
+    ]}
   >
     <JudokaNameAndPoints athlete={blue} points={bluePoints} />
   </div>

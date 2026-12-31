@@ -12,6 +12,14 @@ shellEmulator: true
 packages:
   - .
 
+# shortcut: typescript-eslint does not support TS 7 yet, remove once typescript-eslint#10940 lands
+packageExtensions:
+  '@antfu/eslint-config':
+    dependencies:
+      '@typescript-eslint/typescript-estree': ^8.72.0
+      '@typescript-eslint/utils': ^8.72.0
+      typescript: ^6.0.3
+
 allowBuilds:
   '@firebase/util': true
   esbuild: true

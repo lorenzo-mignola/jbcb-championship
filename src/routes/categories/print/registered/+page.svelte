@@ -2,7 +2,7 @@
   import { browser } from '$app/env';
   import { onMount } from 'svelte';
 
-  import AthleteList from '#components/athlete-list.svelte';
+  import AthleteList from '#components/athlete-list/athlete-list.svelte';
   import PrintButton from '#components/print-button.svelte';
   import { typeToLabel } from '#state/category-edit/category-type-state.svelte';
   import { isMobile } from '#utils/mobile';
@@ -27,6 +27,6 @@
     <p>Judoka iscritti: {category.athletes.length}</p>
     <p>Durata incontro: {formatTimeString(category.duration)}</p>
     <p>Tipologia di categoria: {typeToLabel[category.type]}</p>
-    <AthleteList athletes={category.athletes} showTitle={false} />
+    <AthleteList athletes={category.athletes} />
   </div>
 {/each}
