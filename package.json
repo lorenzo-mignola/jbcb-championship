@@ -27,7 +27,7 @@
     "dev:env": "envsec -c jbcb-championship run -i 'vite dev'",
     "build": "vite build",
     "preview": "vite preview",
-    "prepare": "husky",
+    "prepare": "svelte-kit sync || echo '' && husky",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --incremental",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch --incremental",
     "lint": "eslint .",
