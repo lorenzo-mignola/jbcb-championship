@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import Previous from '~icons/ooui/previous-ltr';
+  import Previous from '~icons/fluent/arrow-left-24-regular';
   import { resolve } from '$app/paths';
   import { onDestroy } from 'svelte';
 
@@ -83,7 +83,7 @@
         class='back-link shrink-0'
         href={resolve('/categories/[category_id]', { category_id: category.id })}
       >
-        <Previous aria-hidden='true' class='size-3.5' />
+        <Previous aria-hidden='true' class='size-4' />
         <span>Categoria</span>
       </a>
     {/if}
@@ -113,7 +113,7 @@
   </div>
 
   {#if matchData}
-    <div class='space-y-2.5'>
+    <div class='space-y-3'>
       {#each athleteType as type (type)}
         <Judoka {type} />
       {/each}

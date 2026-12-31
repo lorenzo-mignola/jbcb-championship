@@ -28,15 +28,14 @@
       class={[
         `
           my-2 flex h-20 flex-col justify-between border border-l-0
-          border-surface-400
-          dark:border-surface-600
+          border-surface-400-600
         `,
         { 'mb-16': match.offset },
       ]}
     >
       <div
         class={[
-          'mt-1 flex items-center justify-end gap-1.5 px-3 text-end',
+          'mt-1 flex items-center justify-end gap-2 px-3 text-end',
           { 'font-bold': match.winner === 'white' },
         ]}
       >
@@ -57,7 +56,7 @@
       </div>
       <div
         class={[
-          'mb-1 flex items-center justify-end gap-1.5 px-3 text-end',
+          'mb-1 flex items-center justify-end gap-2 px-3 text-end',
           { 'font-bold': match.winner === 'blue' },
         ]}
       >

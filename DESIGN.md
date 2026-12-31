@@ -40,45 +40,45 @@ colors:
 typography:
   page-title:
     fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "1.5rem"
+    fontSize: "2rem"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.02em"
   section-heading:
     fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "1.125rem"
+    fontSize: "1.25rem"
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "-0.01em"
   card-title:
     fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "1rem"
+    fontSize: "1.125rem"
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: "0em"
   appbar-title:
     fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "1.25rem"
+    fontSize: "1.5rem"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.015em"
   body:
     fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "1rem"
+    fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "0em"
   metadata:
     fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "0.875rem"
+    fontSize: "0.9375rem"
     fontWeight: 500
     lineHeight: 1.4
     letterSpacing: "0em"
   micro:
     fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "0.75rem"
+    fontSize: "0.8125rem"
     fontWeight: 600
-    lineHeight: 1.2
+    lineHeight: 1.25
     letterSpacing: "0em"
   match-timer:
     fontFamily: "'Azeret Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace"
@@ -89,7 +89,7 @@ typography:
     fontFeature: "\"tnum\""
   score-digits:
     fontFamily: "'Azeret Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace"
-    fontSize: "2.25rem"
+    fontSize: "2.5rem"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "0.25em"
@@ -100,7 +100,7 @@ rounded:
   pill: "9999px"
 spacing:
   unit: "4px"
-  xs: "6px"
+  xs: "4px"
   sm: "8px"
   md: "16px"
   lg: "24px"
@@ -110,7 +110,7 @@ components:
     backgroundColor: "{colors.burgundy-anchor}"
     textColor: "{colors.card-light}"
     rounded: "{rounded.base}"
-    padding: "0 16px"
+    padding: "0 18px"
     height: "44px"
   button-primary-hover:
     backgroundColor: "{colors.burgundy-hover-light}"
@@ -118,7 +118,7 @@ components:
     backgroundColor: "{colors.burgundy-dark}"
     textColor: "{colors.card-light}"
     rounded: "{rounded.base}"
-    padding: "0 16px"
+    padding: "0 18px"
     height: "44px"
   button-primary-dark-hover:
     backgroundColor: "{colors.burgundy-hover-dark}"
@@ -126,32 +126,32 @@ components:
     backgroundColor: "{colors.card-light}"
     textColor: "{colors.canvas-dark}"
     rounded: "{rounded.base}"
-    padding: "0 16px"
+    padding: "0 18px"
     height: "44px"
   button-compact:
     rounded: "{rounded.base}"
-    padding: "0 12px"
-    height: "36px"
+    padding: "0 14px"
+    height: "40px"
   button-prominent:
     rounded: "{rounded.base}"
-    padding: "0 20px"
-    height: "48px"
+    padding: "0 24px"
+    height: "52px"
   button-play-pause:
     backgroundColor: "{colors.burgundy-anchor}"
     textColor: "{colors.card-light}"
     rounded: "{rounded.container}"
-    height: "68px"
+    height: "64px"
   button-destructive-confirm:
     backgroundColor: "{colors.penalty-crimson}"
     textColor: "{colors.card-light}"
     rounded: "{rounded.base}"
-    padding: "0 16px"
+    padding: "0 18px"
     height: "44px"
   button-confirm-positive:
     backgroundColor: "{colors.weigh-in-emerald}"
     textColor: "{colors.card-light}"
     rounded: "{rounded.base}"
-    padding: "0 16px"
+    padding: "0 18px"
     height: "44px"
   input:
     backgroundColor: "{colors.card-light}"
@@ -163,37 +163,37 @@ components:
     backgroundColor: "{colors.card-light}"
     textColor: "{colors.canvas-dark}"
     rounded: "{rounded.container}"
-    padding: "18px 20px"
+    padding: "24px"
   app-bar:
     backgroundColor: "{colors.card-light}"
     textColor: "{colors.canvas-dark}"
-    height: "56px"
+    height: "64px"
     padding: "0 16px"
   judoka-white-card:
     backgroundColor: "{colors.judoka-white-light}"
     textColor: "{colors.judoka-white-ink}"
     rounded: "{rounded.container}"
-    padding: "14px 16px"
+    padding: "16px"
   judoka-blue-card:
     backgroundColor: "{colors.judoka-blue}"
     textColor: "{colors.card-light}"
     rounded: "{rounded.container}"
-    padding: "14px 16px"
+    padding: "16px"
   badge-medal-gold:
     backgroundColor: "{colors.medal-gold-bg}"
     textColor: "{colors.medal-gold-ink}"
     rounded: "{rounded.pill}"
-    padding: "3px 8px"
+    padding: "4px 8px"
   badge-medal-bronze:
     backgroundColor: "{colors.medal-bronze-bg}"
     textColor: "{colors.medal-bronze-ink}"
     rounded: "{rounded.pill}"
-    padding: "3px 8px"
+    padding: "4px 8px"
   badge-golden-score:
     backgroundColor: "{colors.shido-amber}"
     textColor: "{colors.shido-amber-ink}"
     rounded: "{rounded.pill}"
-    padding: "4px 10px"
+    padding: "4px 12px"
 ---
 
 # Design System: JBCB Championship
@@ -261,8 +261,8 @@ Used exclusively for operational status feedback and official judo officiating s
 - **Weigh-in Emerald** (`oklch(48% 0.125 150deg)` / `#117034`, `--color-success-500`, 6.17:1 with white text; `50: oklch(96.5% 0.02 150deg)`, `300: oklch(73% 0.115 150deg)`, `600: oklch(42% 0.11 150deg)`, `950: oklch(19% 0.04 150deg)`): **Weigh-in** OK confirmation, **Administrator** `Approva` / `Attivo` status, and success `Toast`.
 - **Penalty Crimson** (`oklch(51% 0.19 25deg)` / `#ba1d27`, `--color-error-500`, 6.35:1 with white text, clearly distinct from club burgundy; `50: oklch(96.5% 0.012 25deg)`, `100: oklch(91.5% 0.036 25deg)`, `300: oklch(71% 0.14 25deg)`, `600: oklch(45% 0.17 25deg)`, `950: oklch(20% 0.06 25deg)`): **Weigh-in** KO rejection, **Hansoku-make** red penalty card, destructive triggers (`Revoca`, `Rifiuta`, `Elimina`, club delete) and confirmation buttons, and error `Toast`.
 - **Shido Amber** (`oklch(76% 0.145 76deg)` / `#e5a330`, `--color-warning-500`, paired with **Shido Amber Ink** `oklch(24% 0.05 58deg)` `--color-warning-950` at 7.59:1 AAA; `50: oklch(97.5% 0.025 84deg)`, `300: oklch(84% 0.125 80deg)`, `600: oklch(66% 0.135 72deg)`): **Shido** yellow penalty card, **Golden Score** pill, solid winner frame border, pending **Administrator** badge, and warning `Toast`.
-- **White Judoka**: Crisp near-white surface (`oklch(99% 0 0)` in Light mode; glare-reduced `oklch(95.5% 0 0)` in Dark mode) with near-black ink (`oklch(16% 0 0)`, 18.9:1 / 17.0:1 AAA) and mandatory `1.5px solid` border (`--color-surface-300` Light / `--color-surface-700` Dark). Active toggle state inverts to charcoal (`oklch(22% 0 0)`) with white ink; active `Toketa` hover lifts to `oklch(32% 0 0)` with white ink (>13:1).
-- **Blue Judoka**: Authoritative IJF royal blue (`oklch(36% 0.14 260deg)` / `#043785`) across Light mode, Dark mode, and `/view` with pure white ink (11.13:1 AAA) and `1.5px solid oklch(30% 0.12 260deg)` framing. Active toggle state inverts to pale ice-blue (`oklch(96% 0.01 260deg)`) with deep blue ink (`oklch(30% 0.12 260deg)`, 12.37:1 AAA); active `Toketa` hover shifts to `oklch(88% 0.035 260deg)` with deep navy ink (`oklch(24% 0.12 260deg)`, >10:1).
+- **White Judoka**: Crisp near-white surface (`oklch(99% 0 0)` in Light mode; glare-reduced `oklch(95.5% 0 0)` in Dark mode) with near-black ink (`oklch(16% 0 0)`, 18.9:1 / 17.0:1 AAA) and mandatory `2px solid` border (`--color-surface-300` Light / `--color-surface-700` Dark). Active toggle state inverts to charcoal (`oklch(22% 0 0)`) with white ink; active `Toketa` hover lifts to `oklch(32% 0 0)` with white ink (>13:1).
+- **Blue Judoka**: Authoritative IJF royal blue (`oklch(36% 0.14 260deg)` / `#043785`) across Light mode, Dark mode, and `/view` with pure white ink (11.13:1 AAA) and `2px solid oklch(30% 0.12 260deg)` framing. Active toggle state inverts to pale ice-blue (`oklch(96% 0.01 260deg)`) with deep blue ink (`oklch(30% 0.12 260deg)`, 12.37:1 AAA); active `Toketa` hover shifts to `oklch(88% 0.035 260deg)` with deep navy ink (`oklch(24% 0.12 260deg)`, >10:1).
 - **Medal Tiers (`MedalBadge`)**: OS-independent tonal pills for **Podium** ranks (`1°`, `2°`, `3°`) and final indicators (`Finale Oro`, `Finale Bronzo`):
   - **Gold**: Light bg `oklch(94% 0.06 84deg)`, ink `oklch(34% 0.08 65deg)`, border `oklch(76% 0.13 78deg)` · Dark bg `oklch(31% 0.06 72deg)`, ink `oklch(88% 0.1 82deg)`, border `oklch(54% 0.11 72deg)`.
   - **Silver**: Light bg `oklch(93% 0.005 240deg)`, ink `oklch(32% 0.01 240deg)`, border `oklch(78% 0.01 240deg)` · Dark bg `oklch(29% 0.006 240deg)`, ink `oklch(85% 0.008 240deg)`, border `oklch(46% 0.01 240deg)`.
@@ -272,7 +272,7 @@ Used exclusively for operational status feedback and official judo officiating s
 
 **The Rarity-Equals-Hierarchy Rule.** Omit `--color-secondary-*` and `--color-tertiary-*` completely from `[data-theme='jbcb']`. Solid burgundy appears at most once per decision point (the primary CTA, active status dot, or live `Play` control); navigation cards on Home (`/`), `/print`, `/categories`, and `/login` sit on calm neutral surfaces so real actions stand out immediately. _Audit test:_ No page may display a wall of solid burgundy links or any `secondary`/`tertiary` utility class.
 
-**The Tatami Polarity Rule.** **White Judoka** and **Blue Judoka** cards, **Osae-komi** indicators, and `NextMatch` swatches always remain unmistakably white and royal blue across Light mode, Dark mode, and `/view`, and every **White Judoka** surface carries an explicit `1.5px solid` border so it never bleeds into a Light canvas. _Audit test:_ Inspect `/view` and live **Match** in Light mode and verify all four edges of `.judoka-white-card` remain sharply bounded.
+**The Tatami Polarity Rule.** **White Judoka** and **Blue Judoka** cards, **Osae-komi** indicators, and `NextMatch` swatches always remain unmistakably white and royal blue across Light mode, Dark mode, and `/view`, and every **White Judoka** surface carries an explicit `2px solid` border so it never bleeds into a Light canvas. _Audit test:_ Inspect `/view` and live **Match** in Light mode and verify all four edges of `.judoka-white-card` remain sharply bounded.
 
 **The Oklab Mixing Rule.** Declare `<meta name="color-scheme" content="light dark">` in `src/app.html` and pair `color-scheme: light | dark` on `:root` with `light-dark()` tokens and `color-mix(in oklab, ...)` for translucent dividers and hover tints. Never mix in `oklch` with achromatic neutrals (preventing hue-interpolation artifacts) and never wrap OKLCH variables in legacy `rgba(var(--color-*), alpha)`.
 
@@ -280,32 +280,32 @@ Used exclusively for operational status feedback and official judo officiating s
 
 ## Typography
 
-**UI & Structure Font:** Native system UI stack (`system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`) at `--text-scaling: 1` (`16px` root), guaranteeing zero font-download latency and reliable offline PWA legibility in gymnasiums.
+**UI & Structure Font:** Native system UI stack (`system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`) at `--text-scaling: 1.0625` (`17px` base), guaranteeing zero font-download latency and reliable offline PWA legibility in gymnasiums while keeping all text comfortably readable at ringside distance.
 
 **Live Timer & Score Font:** `Azeret Mono` (fallback `ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace`), trimmed to upright weights `600` and `700` (`display=swap`), reserved strictly for live **Match Timer**, **Osae-komi**, and live score digits (`Ippon / Waza-ari / Yuko`) where wide geometric strokes and crisp zero/digit separation matter from across a hall.
 
 ### Hierarchy
 
-- **Page Title** (Bold `700`, `1.5rem` / `24px`, line-height `1.2`, tracking `-0.02em`, `text-wrap: balance`): Operational screen titles (`/categories`, `/weights`, `/settings`, `/admin`, Category detail); replaces Skeleton's oversized `36–38px` default headings.
-- **Section Heading** (Semibold `600`, `1.125rem` / `18px`, line-height `1.3`, tracking `-0.01em`): Card section titles and dialog headers.
-- **AppBar Title** (Bold `700`, `1.125rem` / `18px` mobile → `1.25rem` / `20px` desktop, line-height `1.2`, tracking `-0.015em`): Application wordmark `JBCB Championship` alongside the circular crest, with `truncate` protection on narrow phones.
-- **Card / Row Title** (Semibold `600`, `1rem` / `16px`, line-height `1.35`): Home action cards, `/categories` list rows, and primary list items.
-- **Body** (Regular `400`, `0.9375rem–1rem` / `15–16px`, line-height `1.5`, `text-wrap: pretty`): Form descriptions, helper copy, and dialog confirmations.
-- **Metadata / Form Label / Table Header** (Medium `500` for labels/headers, Regular `400` for secondary values, `0.875rem` / `14px`, line-height `1.4`): Form field labels, table headers, breadcrumb links, and secondary subtitles.
-- **Badge / Micro** (Semibold `600`, `0.75rem` / `12px`, line-height `1.2`): Status pills, `MedalBadge`, and **Osae-komi** header label (`0.6875rem` on compact live Match strip).
-- **Live Match Identity & Scores**: **Judoka** name (`1.375rem` mobile → `1.75rem` desktop, Bold `700`, `1.15` line-height, single-line ellipsis), **Club** subtitle (`0.8125rem`, `75%` opacity), three-digit score cluster (`Azeret Mono`, `1.75rem` mobile → `2.25rem` desktop, Bold `700`, `0.25em` tracking), **Match Timer** (`Azeret Mono`, `2.5rem` mobile → `3.5rem` desktop, Bold `700`, `1.0` line-height), and **Osae-komi** seconds (`1.375rem`, Bold `700`).
+- **Page Title** (Bold `700`, `1.75rem` / `28px` mobile → `2rem` / `32px` desktop, line-height `1.2`, tracking `-0.02em`, `text-wrap: balance`): Operational screen titles (`/categories`, `/weights`, `/settings`, `/admin`, Category detail).
+- **Section Heading** (Semibold `600`, `1.25rem` / `20px`, line-height `1.3`, tracking `-0.01em`): Card section titles and dialog headers.
+- **AppBar Title** (Bold `700`, `1.25rem` / `20px` mobile → `1.5rem` / `24px` desktop, scaled via `--text-scaling`, line-height `1.2`, tracking `-0.015em`): Application wordmark `JBCB Championship` alongside the circular crest, with `truncate` protection on narrow phones.
+- **Card / Row Title** (Semibold `600`, `text-lg`, line-height `1.35`): Home action cards, `/categories` list rows, and primary list items.
+- **Body** (Regular `400`, `1.0625rem` / `17px`, line-height `1.5`, `text-wrap: pretty`): Form descriptions, helper copy, and dialog confirmations.
+- **Metadata / Form Label / Table Header** (Medium `500` for labels/headers, Regular `400` for secondary values, `0.9375rem` / `15px`, line-height `1.4`): Form field labels, table headers, breadcrumb links, and secondary subtitles.
+- **Badge / Micro** (Semibold `600`, `0.8125rem` / `13px`, line-height `1.25`): Status pills, `MedalBadge`, and **Osae-komi** header label (`text-xs`).
+- **Live Match Identity & Scores**: **Judoka** name (`text-xl` mobile → `text-3xl` desktop, Bold `700`, `leading-tight`, single-line ellipsis), **Club** subtitle (`text-sm`, `75%` opacity), three-digit score cluster (`Azeret Mono`, `2rem` mobile → `2.5rem` desktop, Bold `700`, `0.25em` tracking), **Match Timer** (`Azeret Mono`, `text-4xl` mobile → `text-6xl` desktop, Bold `700`, `leading-none`), and **Osae-komi** seconds (`text-2xl`, Bold `700`).
 - **Spectator Scoreboard (`/view`) Projection Scale**: Fluid `clamp()` sizing tuned for 16:9 projection—Category title `clamp(1.5rem, 3.2vw, 2.75rem)`, phase `clamp(1.05rem, 2vw, 1.75rem)`, **Judoka** name `clamp(2rem, 5.2vw, 4.75rem)`, **Club** `clamp(0.95rem, 1.8vw, 1.65rem)`, score digits `clamp(2.5rem, 6.4vw, 5.75rem)`, **Match Timer** `clamp(3.5rem, 10.5vw, 7.5rem)`, **Osae-komi** seconds `clamp(2rem, 4.8vw, 3.5rem)`, and `NextMatch` matchup `clamp(1.25rem, 2.25vw, 2rem)`.
 
 ### Iconography & App Mark
 
-- **UI Icons (`unplugin-icons` + `@iconify-json/ooui`)**: Build-time inlined SVGs (`compiler: 'svelte'`, tree-shaken, 100% offline-PWA safe) replacing all manual OOUI wrapper files and every decorative UI emoji (`✨`, `💪`, `⚖️`, `🖨️`, `📋`, `🎊`, `🤝`, `🗑️`, `⏭️`, `🏠`, `🤷‍♂️`). Theme toggle uses native OOUI `bright` and `moon`. Only `src/lib/icons/google-icon.svelte` remains as a local brand SVG.
+- **UI Icons (`unplugin-icons` + `@iconify-json/fluent`)**: Build-time inlined SVGs (`compiler: 'svelte'`, tree-shaken, 100% offline-PWA safe) replacing all manual icon wrapper files and every decorative UI emoji (`✨`, `💪`, `⚖️`, `🖨️`, `📋`, `🎊`, `🤝`, `🗑️`, `⏭️`, `🏠`, `🤷‍♂️`). Theme toggle uses Fluent `weather-sunny-24-filled` and `weather-moon-24-filled`. Only `src/lib/icons/google-icon.svelte` remains as a local brand SVG.
 - **IJF Referee-Gesture Icons (`@iconify-json/fluent-emoji-high-contrast`)**: Monochrome `fill="currentColor"` vector gestures guaranteeing maximum contrast on both **White Judoka** and **Blue Judoka** cards:
   - **Ippon**: `~icons/fluent-emoji-high-contrast/raised-hand`
   - **Waza-ari**: `~icons/fluent-emoji-high-contrast/palm-down-hand`
   - **Yuko**: `~icons/fluent-emoji-high-contrast/palm-down-hand` rotated `45deg`
   - **Shido**: `~icons/fluent-emoji-high-contrast/index-pointing-up`
   - **Osae-komi**: `~icons/fluent-emoji-high-contrast/raised-back-of-hand` rotated `180deg`
-- **App Mark**: The circular bordeaux JBCB crest (alpha-cropped transparent PNG with zero white corners) replaces the `🥋` emoji in `AppBar` (`28–32px`, subtle `ring-1 ring-white/15` in Dark mode), anchors `/login` (`72–80px`), and generates all PWA/favicon icons in `static/`.
+- **App Mark**: The circular bordeaux JBCB crest (alpha-cropped transparent PNG with zero white corners) replaces the `🥋` emoji in `AppBar` (`32–40px`, subtle `ring-1 ring-white/15` in Dark mode), anchors `/login` (`72–80px`), and generates all PWA/favicon icons in `static/`.
 
 ### Named Rules
 
@@ -320,18 +320,18 @@ Used exclusively for operational status feedback and official judo officiating s
 Built on a single `4px` base spacing grid (`--spacing: 0.25rem`) with responsive container padding (`16px` mobile `px-4`, `24px` tablet `sm:px-6`, `32px` desktop `md:px-8`; `16px` to `24px` vertical breathing room) and `viewport-fit=cover` with CSS `env(safe-area-inset-*)` support for mobile PWA standalone screens.
 
 - **Context-Bounded Max Widths**:
-  - **Operational Canvas (`1024px` / `max-w-5xl`)**: Home (`/`), `/categories`, Category detail (`/categories/[category_id]`), live **Match**, `/weights`, `/club-ranking`, and `/print`.
-  - **Focused Form & Admin Canvas (`768px` / `max-w-3xl`)**: `/new`, `/edit`, `/settings`, `/admin`, `/login` (centered `max-w-sm` card), and `/access-status`.
+  - **Operational Canvas (`1280px` / `max-w-7xl`)**: Home (`/`), `/categories`, Category detail (`/categories/[category_id]`), live **Match**, `/weights`, `/club-ranking`, and `/print`.
+  - **Focused Form & Admin Canvas (`1024px` / `max-w-5xl`)**: `/new`, `/edit`, `/settings`, `/admin`, `/login` (centered `max-w-sm` card), and `/access-status`.
   - **Full-Bleed (`max-w-none`)**: **Spectator Scoreboard** (`/view`, `100dvh` zero-scroll flex column) and horizontal-scroll **Brackets** trees.
 - **Breakpoints**: Standard Tailwind CSS v4 mobile-first breakpoints (`sm: 640px`, `md: 768px`, `lg: 1024px`, `xl: 1280px`), with an explicit `520px` label switch collapsing `Golden Score` to `GS` on narrow phones so the centered clock never crowds.
 - **Navigation Ergonomics (Zero Sidebar / Zero Bottom Tab Bar)**:
-  - Compact `56px` (`h-14`) sticky `AppBar` spans the shell width, aligned internally to `max-w-5xl`, carrying the JBCB crest + wordmark on the left and evenly spaced trailing icon controls (`Avatar`, **Administrator** button + pending badge, `Reload`, `LightSwitch`) on the right.
-  - Every secondary route opens with a uniform top-of-page upward link (`← Home`, `← Categorie`, or `← [Category Name]`)—eliminating bottom-only back buttons.
+  - Compact `64px` (`h-16`) sticky `AppBar` spans the shell width, aligned internally to `max-w-7xl`, carrying the JBCB crest + wordmark on the left and evenly spaced trailing icon controls (`Avatar`, **Administrator** button + pending badge, `Reload`, `LightSwitch`) on the right.
+  - Every secondary route opens with a uniform top-of-page upward link (`← Home`, `← Categorie`, or `← [Category Name]`) on a dedicated row above the page title—eliminating bottom-only back buttons.
   - The active **Tournament** ID renders as a quiet clickable pill in Home and tournament-scoped headers (linking to `/settings`). When no **Tournament** is active, Home displays an inline hint explaining why `Stampa` is disabled.
 - **Surface Patterns**:
   - **Home (`/`) & Print (`/print`)**: Natural-height responsive 2×2 card grid (`1` col mobile, `2` cols `md+`; `3` cards on `/print`), replacing legacy `70vh` burgundy blocks. Below the Home grid sits a compact secondary strip pairing `Impostazioni` with a direct `Apri schermata pubblico` shortcut to `/view`.
-  - **Categories (`/categories`)**: Clean vertical stack (`8px` gap) of full-bordered clickable `<a>` rows (`54px` min-height) beneath a `44px` search field, clearly distinguishing three lifecycle states: **in progress** categories show a solid `8px` burgundy dot and `In corso` burgundy-tinted pill, **not yet started** categories show an outlined `8px` neutral ring and outlined `Da iniziare` pill, and **completed** categories recede onto canvas fill with an OOUI `check` icon and `Completata` pill.
-  - **Live Match**: Engineered to fit comfortably above the fold on `768–900px` laptop viewports—compact header, balanced **White Judoka** and **Blue Judoka** cards, zero-shift 3-column timer strip, ergonomic `PlayPauseButton`, primary `Termina incontro` CTA, and compact footer (`Squalifiche e ritiri`, `Prossimi incontri`, next-match preview). On mobile (`<640px`), the 5 IJF scoring buttons plus Edit lock into a symmetrical **3×2 grid** with zero horizontal overflow.
+  - **Categories (`/categories`)**: Clean vertical stack (`8px` gap) of full-bordered clickable `<a>` rows (`56px` min-height, `16px` vertical padding) beneath a `44px` search field, clearly distinguishing three lifecycle states: **in progress** categories show a solid `8px` burgundy dot and `In corso` burgundy-tinted pill, **not yet started** categories show an outlined `8px` neutral ring and outlined `Da iniziare` pill, and **completed** categories recede onto canvas fill with a Fluent `checkmark-24-regular` icon and `Completata` pill.
+  - **Live Match**: Engineered to fit comfortably above the fold on `768–900px` laptop viewports—dedicated breadcrumb row above the Category title + phase chip, balanced **White Judoka** and **Blue Judoka** cards, zero-shift 3-column timer strip, ergonomic `PlayPauseButton`, primary `Termina incontro` CTA, and single-row desktop footer (`Squalifiche e ritiri` on the left, `NextMatch` preview + `Prossimi incontri` drawer trigger on the right; stacking cleanly to 2 rows on mobile). On mobile (`<640px`), the 5 IJF scoring buttons plus Edit lock into a symmetrical **3×2 grid** with zero horizontal overflow.
   - **Weigh-in (`/weights`)**: Natural document scrolling with a sticky `44px` search bar and grouped category cards (retiring legacy nested `max-h-[80vh]` scroll traps).
   - **Spectator Scoreboard (`/view`)**: Full-viewport `100dvh` column with `AppBar` hidden—compact header (Category title, phase, `Finale Oro`/`Finale Bronzo` pill, top-right `FullScreen` trigger), two `flex-1` **White Judoka** and **Blue Judoka** bands, zero-shift 3-column timer row, and a compact **right-aligned subordinate `NextMatch` card** visually distinct from the full-width live match bands.
 - **Print Preservation**: All theme and layout utilities preserve `@media print` compatibility for A4 tournament sheets (`/categories/print/*`, `/categories/[category_id]/print`) without ink-wasting dark backgrounds.
@@ -341,6 +341,8 @@ Built on a single `4px` base spacing grid (`--spacing: 0.25rem`) with responsive
 **The Anchored Clock Rule.** Both the live **Match** timer strip and the **Spectator Scoreboard** (`/view`) timer row use a symmetric 3-column CSS Grid (`grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)`) with the **Match Timer** pinned in column 2. **Osae-komi** occupies column 1 (`justify-self: end`) strictly on **2 lines** (label above bold `Azeret Mono` seconds) and **Golden Score** occupies column 3 (`justify-self: start`, abbreviating to `GS` below `520px`). Toggling either indicator never shifts the main clock by even a single pixel.
 
 **The One-Screen Match Rule.** Every primary live **Match** control—both **Judoka** cards, **Match Timer**, `PlayPauseButton`, and `Termina incontro`—must remain accessible without vertical scrolling on a `1440×800` ringside laptop, and operational tables (`/weights`) scroll with the page rather than trapping content inside `max-h-[80vh]` boxes.
+
+**The Standard Token & Integer Scale Rule.** Enforced by `eslint-plugin-better-tailwindcss` in `eslint.config.js`: use only integer Tailwind utilities on the standardized spacing scale (`1`, `2`, `3`, `4`, `6`, `8` — never `.5` decimals or odd steps like `5`/`7`/`9`/`11`), standardize UI icons to `size-4`, `size-5`, and `size-6`, use standard Tailwind typography/border utilities instead of arbitrary `text-[...]`/`tracking-[...]`/`border-[...]` values (except fluid `clamp()` on `/view`), and use `rounded-base` / `rounded-container` instead of CSS-var radius syntax. Keep template class lists minimal by avoiding redundant classes already provided by base/utility styles.
 
 ---
 
@@ -374,7 +376,7 @@ Crisp, technical geometry with restrained rounding—tighter and more authoritat
 - **Container Radius (`--radius-container: 8px` / `0.5rem`)**: Content cards, `/categories` rows, `AppDialog` surfaces, **White/Blue Judoka** cards, `PlayPauseButton`, `/view` bands, and `NextMatch` card (tightened from legacy `12px`).
 - **Full Pill (`9999px`)**: Avatars, status pills (`In corso`, `Completata`, `Golden Score`), `MedalBadge`, and active category status dots (`8px` diameter).
 - **Domain Micro-Geometry**: CSS **Shido** / **Hansoku-make** vertical penalty cards (`0.65em × 0.92em`, `0.14em` corner radius) and mini `NextMatch` White/Blue swatches (`0.7em × 0.7em`, `0.15em` radius).
-- **Border Uniformity**: Every container border runs uniformly around all four edges (`1px` standard surfaces, `1.5px` **White/Blue Judoka** framing, `4px`/`6px` solid gold winner frame). One-sided colored accent bars (`border-left: 3px solid ...`) on rounded cards or rows are prohibited.
+- **Border Uniformity**: Every container border runs uniformly around all four edges (`1px` standard surfaces, `2px` **White/Blue Judoka** framing, `4px`/`6px` solid gold winner frame). One-sided colored accent bars (`border-left: 3px solid ...`) on rounded cards or rows are prohibited.
 
 ---
 
@@ -387,9 +389,9 @@ Built directly on **Skeleton v5** and native HTML semantics enhanced by clean `@
 Decoupled from Skeleton v5's default `2×font − 2px` height calculation so every control maintains ergonomic proportions and a `44×44px` mobile touch target without inflating label size.
 
 - **Size Tiers**:
-  - **Compact (`sm`)**: `36px` (`min-h-9`) desktop / `44px` (`min-h-11`) on mobile (`<md` / `pointer: coarse`), `14px` Medium text, `0 12px` padding (`36×36px` → `44×44px` icon-only). For `AppBar` icon triggers, `/admin` row actions, duration `+/-`, club delete, point edit, dialog `X`, and `Squalifiche e ritiri`.
-  - **Default (`md`, app standard)**: `44px` (`min-h-11`) everywhere, `15–16px` Medium text, `0 16px` padding (`44×44px` icon-only). For forms, dialogs, **Weigh-in** OK/KO, navigation links, and `Prossimo incontro`.
-  - **Prominent (`lg`)**: `48px` (`min-h-12`), `16px` Semibold text, `0 20px` padding. Strictly for main full-width confirmation CTAs (`Crea/Salva categoria`, `Termina incontro`) and desktop `PointButton` controls.
+  - **Compact (`sm`)**: `40px` (`min-h-10`) desktop / `44px` (`min-h-11`) on mobile (`<md` / `pointer: coarse`), `15px` Medium text, `0 14px` padding (`40×40px` → `44×44px` icon-only). For `AppBar` icon triggers, `/admin` row actions, duration `+/-`, club delete, point edit, dialog `X`, and `Squalifiche e ritiri`.
+  - **Default (`md`, app standard)**: `44px` (`min-h-11`) everywhere, `17px` Medium text, `0 18px` padding (`44×44px` icon-only). For forms, dialogs, **Weigh-in** OK/KO, navigation links, and `Prossimo incontro`.
+  - **Prominent (`lg`)**: `52px` (`min-h-13`), `18px` Semibold text, `0 24px` padding. Strictly for main full-width confirmation CTAs (`Crea/Salva categoria`, `Termina incontro`) and desktop `PointButton` controls.
 - **Five Canonical Semantic Roles**:
   1. **Primary CTA (`preset-filled-brand`)**: Solid burgundy (`Burgundy Anchor` Light / `Burgundy Dark` Dark), white text; max 1 per decision point (`Prossimo incontro`, `Termina incontro`, `Crea/Salva categoria`, `Aggiungi`, `Pre-autorizza`, `Play`). Hover deepens to `Burgundy Hover Light` / `Burgundy Hover Dark`.
   2. **Secondary / Neutral (`preset-outlined-surface-300-700` or `preset-tonal`)**: `Card` fill with `1px` `Border Control` outline; hover shifts softly via `color-mix(in oklab, var(--fg-primary) 8%, transparent)`. For `Annulla`, `Indietro`, `Sposta`, `Squalifiche e ritiri`, `Prossimi incontri`, `Impostazioni`, and `Promuovi`/`Declassa`.
@@ -402,30 +404,30 @@ Decoupled from Skeleton v5's default `2×font − 2px` height calculation so eve
 
 Aligned pixel-for-pixel with default buttons inside search bars and `field-group` rows.
 
-- **Anatomy**: `44px` (`min-h-11`) height, `6px` radius, `0 14px` horizontal padding (`40px` left padding when paired with a leading OOUI icon such as `search`), `Card` interior fill, `1px solid` `Border Control` outline, `15px` text, `Muted Ink` placeholder.
+- **Anatomy**: `44px` (`min-h-11`) height, `6px` radius, `0 14px` horizontal padding (`40px` left padding when paired with a leading Fluent icon such as `search-24-regular`), `Card` interior fill, `1px solid` `Border Control` outline, `17px` text, `Muted Ink` placeholder.
 - **States**: Focus highlights border to `--focus-ring` with `0 0 0 1px var(--focus-ring)`; validation errors switch border and helper text to `Penalty Crimson` (Light `error-600` / Dark `error-300`); disabled inputs dim to `opacity: 0.5`.
 
 ### Navigation (`AppBar` & Breadcrumbs)
 
 Quiet, fixed-height chrome that orients the **Operator** without competing with the content canvas.
 
-- **AppBar**: Sticky `56px` height, `Card` background, `1px` `Hairline` bottom border, zero shadow. Left cluster pairs the `28–32px` transparent JBCB circular crest (with `ring-1 ring-white/15` in Dark mode) with the `truncate`-safe `JBCB Championship` wordmark. Right cluster holds evenly spaced ghost icon triggers (`Avatar`, **Administrator** icon with crimson pending counter, `Reload`, `LightSwitch`). Hidden entirely on `/view`.
-- **Breadcrumbs & Tournament Context**: Compact top-of-page back link (`14px` Medium, `Muted Ink` shifting to primary ink on hover, leading OOUI `previous` arrow) paired where relevant with a neutral clickable active-**Tournament** pill linking to `/settings`.
+- **AppBar**: Sticky `64px` height, `Card` background, `1px` `Hairline` bottom border, zero shadow. Left cluster pairs the `32–40px` transparent JBCB circular crest (with `ring-1 ring-white/15` in Dark mode) with the `truncate`-safe `JBCB Championship` wordmark. Right cluster holds evenly spaced ghost icon triggers (`Avatar`, **Administrator** icon with crimson pending counter, `Reload`, `LightSwitch`). Hidden entirely on `/view`.
+- **Breadcrumbs & Tournament Context**: Compact top-of-page back link (`15px` Medium, `Muted Ink` shifting to primary ink on hover, leading Fluent `arrow-left-24-regular` arrow) on a dedicated row paired where relevant with a neutral clickable active-**Tournament** pill linking to `/settings`.
 
 ### Cards & List Rows (`Card`, `/categories`)
 
 Calm, uniform neutral containers relying on clean structure rather than saturated fills.
 
-- **Action `Card` (Home `/` & `/print`)**: `8px` radius, `18px 20px` padding, `Card` fill, `1px solid` `Hairline` border, `40×40px` rounded (`6px`) burgundy-tinted OOUI icon well, Semibold title, and 1-line `Muted Ink` description. Hover shifts border cleanly to `--brand`; disabled cards sit at `opacity: 0.5` with inline explanation.
-- **Category Row (`/categories`)**: Clickable `<a>` flex row (`54px` min-height, `12px 16px` padding, `8px` radius, full `1px` `Hairline` border). Categories in progress pair a solid `8px` burgundy status dot with a burgundy-tinted `In corso` pill and trailing chevron (`next`); categories not yet started pair a hollow `8px` neutral ring with an outlined `Da iniziare` pill and trailing chevron; completed categories step back onto canvas fill with `Muted Ink` text, OOUI `check`, and a neutral `Completata` pill.
+- **Action `Card` (Home `/` & `/print`)**: `8px` radius, `24px` (`p-6`) padding (`min-height: 7.5rem` on desktop), horizontal row with icon and text vertically centered, `Card` fill, `1px solid` `Border Control` outline, `56×56px` burgundy-tinted Fluent icon well with crisp tonal border, Bold `text-lg` → `text-xl` title, and `Muted Ink` `text-base` description. Hover frames cleanly with `1px` `--brand` border + ring and fills the icon well in solid burgundy with white icon; disabled cards sit at `opacity: 0.5` with inline explanation.
+- **Category Row (`/categories`)**: Clickable `<a>` flex row (`56px` / `min-h-14` min-height, `16px` padding, `8px` radius, full `1px` `Hairline` border). Categories in progress pair a solid `8px` burgundy status dot with a burgundy-tinted `In corso` pill and trailing chevron (`chevron-right-24-regular`); categories not yet started pair a hollow `8px` neutral ring with an outlined `Da iniziare` pill and trailing chevron; completed categories step back onto canvas fill with `Muted Ink` text, Fluent `checkmark-24-regular`, and a neutral `Completata` pill.
 
 ### Badges, Pills & Domain Indicators (`MedalBadge`, `ShidoCard`)
 
 Compact, high-contrast status markers that retire Skeleton's invisible `preset-tonal-surface`.
 
-- **Status Pills**: Full pill radius (`9999px`), `4px 10px` padding, `12px` Semibold text. Neutral pills use `Subtle` fill (`surface-100` / `surface-800`) + `1px` `Hairline` border; `Golden Score` uses solid `Shido Amber` with `Shido Amber Ink` text.
-- **`MedalBadge`**: Unifies all podium ranks (`1°`, `2°`, `3°`) and final match badges (`Finale Oro` in gold tokens, `Finale Bronzo` in bronze tokens) with `tabular-nums` and `1px` tier borders—replacing `🥇🥈🥉🏅` emojis across standings, **Brackets**, **Club Ranking**, live **Match**, and `/view`.
-- **`ShidoCard`**: Crisp geometric CSS vertical rectangles (`0.65em × 0.92em`, `0.14em` radius)—`Shido Amber` (`border: 1px solid oklch(58% 0.12 72deg)`) for **Shido** (`data-testid='shido-yellow'`) and `Penalty Crimson` (`border: 1px solid oklch(38% 0.15 25deg)`) for **Hansoku-make** (`data-testid='shido-red'`).
+- **Status Pills (`pill`)**: Unified `@utility pill` base with full pill radius (`9999px`), `4px 12px` padding, and `13px` Semibold text. Compose via `pill-neutral` (`Subtle` fill + `1px` `Hairline` border), `pill-primary` (burgundy tonal fill), `pill-outline` (transparent fill + `1px` `Border Control` outline for `Da iniziare`), or `pill preset-filled-*` for semantic status/role markers on `/admin` and `Golden Score` (`Shido Amber` with `Shido Amber Ink` text).
+- **`MedalBadge`**: Built on the shared `pill` base and `@theme` medal tokens (`border-medal-*-border`, `bg-medal-*-bg`, `text-medal-*-fg`) to unify all podium ranks (`1°`, `2°`, `3°`) and final match badges (`Finale Oro`, `Finale Bronzo`) with `tabular-nums`—replacing `🥇🥈🥉🏅` emojis across standings, **Brackets**, **Club Ranking**, live **Match**, and `/view`.
+- **`ShidoCard`**: Crisp geometric CSS vertical rectangles (`0.65em × 0.92em`, `0.14em` radius)—`Shido Amber` (`border: 1px solid var(--color-warning-700)`) for **Shido** (`data-testid='shido-yellow'`) and `Penalty Crimson` (`border: 1px solid var(--color-error-700)`) for **Hansoku-make** (`data-testid='shido-red'`).
 
 ### Tables
 
@@ -443,18 +445,18 @@ Single thin wrapper over Skeleton v5's headless `Dialog` (`placement?: 'center' 
 
 High-frequency officiating workspace engineered for error-free tapping under pressure.
 
-- **White & Blue Judoka Cards**: `8px` radius, `14px 16px` padding, `1.5px solid` framing, `18%`/`24%` `oklab` horizontal divider separating identity + `ShidoCard` stack + `Azeret Mono` score digits from the scoring controls. Preserves `.judoka-white-card` and `.judoka-blue-card` class hooks.
-- **`PointButton` (`Ippon`, `Waza-ari`, `Yuko`, `Shido`, `Osae-komi`/`Toketa`)**: `44px` mobile (3×2 grid with Edit button in slot 6) → `48px` desktop (`flex-wrap` with Edit pushed right), `6px` radius, monochrome `fluent-emoji-high-contrast` IJF gesture icon, `1px` `32%` current-color border. Active toggles invert cleanly (`White` → charcoal fill + white ink, hover `oklch(32% 0 0)`; `Blue` → pale ice-blue fill + deep blue ink, hover `oklch(88% 0.035 260deg)` with `oklch(24% 0.12 260deg)` ink). Disabled buttons sit at `opacity: 0.35`.
-- **`PlayPauseButton`**: The sole intentionally oversized control (`56px` height mobile / `68px` desktop, `8px` radius, full width). `Play` uses `preset-filled-brand`; `Stop` (`Mate`) switches to high-contrast neutral (`surface-700` + white ink in Light; `surface-300` + `surface-950` ink in Dark).
+- **White & Blue Judoka Cards**: `8px` radius, `16px` padding, `2px solid` framing, `18%`/`24%` `oklab` horizontal divider separating identity + `ShidoCard` stack + `Azeret Mono` score digits from the scoring controls. Preserves `.judoka-white-card` and `.judoka-blue-card` class hooks.
+- **`PointButton` (`Ippon`, `Waza-ari`, `Yuko`, `Shido`, `Osae-komi`/`Toketa`)**: `44px` mobile (3×2 grid with Edit button in slot 6) → `48px` desktop (`flex-wrap` with Edit pushed right), `6px` radius, monochrome `fluent-emoji-high-contrast` IJF gesture icon, styled via the shared `btn-tatami` utility (`1px` `32%` current-color border, `opacity: 0.35` when disabled). Active toggles invert cleanly (`White` → charcoal fill + white ink, hover `oklch(32% 0 0)`; `Blue` → pale ice-blue fill + deep blue ink, hover `oklch(88% 0.035 260deg)` with `oklch(24% 0.12 260deg)` ink).
+- **`PlayPauseButton`**: The sole intentionally oversized control (`56px` height mobile / `64px` desktop, `8px` radius, full width). `Play` uses `preset-filled-brand`; `Stop` (`Mate`) switches to high-contrast neutral (`surface-700` + white ink in Light; `surface-300` + `surface-950` ink in Dark).
 - **Chip-Free Winner Emphasis**: When a winner is decided, **never** display a `Vincitore` chip. Highlight the winning card with a bold solid gold frame (`border: 4px solid var(--color-warning-500)` + `box-shadow: 0 0 0 1px var(--color-warning-500)`) at full brightness while the losing card recedes (`opacity: 0.38; filter: grayscale(0.35)`). On **Double Hansoku-make**, neither card receives a gold frame.
 
 ### Signature Component: Spectator Scoreboard (`/view`)
 
 Distance-legible projection display mirroring live state without operational clutter.
 
-- **Bands & Winner Frame**: Two balanced `flex-1` full-width `.judoka-white-card` (explicit `1.5px` border) and `.judoka-blue-card` bands with `clamp()` typography. Winner frame scales to `6px solid var(--color-warning-500)` + `box-shadow: 0 0 0 2px var(--color-warning-500)` while the defeated band recedes (`opacity: 0.38; filter: grayscale(0.35)`).
+- **Bands & Winner Frame**: Two balanced `flex-1` full-width `.judoka-white-card` (explicit `2px` border) and `.judoka-blue-card` bands with `clamp()` typography. Winner frame scales to `6px solid var(--color-warning-500)` + `box-shadow: 0 0 0 2px var(--color-warning-500)` while the defeated band recedes (`opacity: 0.38; filter: grayscale(0.35)`).
 - **Header & Fullscreen Rule**: Category title + phase + exact `Finale Oro` or `Finale Bronzo` pill on the left; discreet `44×44px` neutral ghost `FullScreen` toggle on the top-right. Whenever `:fullscreen` is active, the `FullScreen` button hides completely (`display: none`; exit via `Esc`).
-- **Subordinate `NextMatch` Card**: Rendered as a compact, **right-aligned** card (`Subtle` fill, `1px` `Border Control` outline, `8px` radius, `11px 20px` padding) below the timer row—never a full-width bar—pairing a muted `Prossimo incontro` header with distance-legible bold competitor names preceded by crisp mini White (`border: 2px solid var(--color-surface-500)`) and Blue square swatches.
+- **Subordinate `NextMatch` Card**: Rendered as a compact, **right-aligned** card (`Subtle` fill, `1px` `Border Control` outline, `8px` radius, `12px 16px` padding) below the timer row—never a full-width bar—pairing a muted `Prossimo incontro` header with distance-legible bold competitor names preceded by crisp mini White (`border: 2px solid var(--color-surface-500)`) and Blue square swatches.
 
 ---
 
@@ -464,18 +466,20 @@ Distance-legible projection display mirroring live state without operational clu
 
 - **Do** keep `oklch(41.46% 0.09 15.85deg)` (`--color-primary-500`) as the canonical Light brand anchor and `oklch(51% 0.11 15.85deg)` (`--color-primary-400`) as `--color-brand-dark` in Dark mode.
 - **Do** enforce a minimum `44×44px` touch target on every mobile interactive control and `44px` height on all text inputs so fields and adjacent buttons align pixel-for-pixel.
-- **Do** frame `.judoka-white-card` with an explicit `1.5px solid` border (`--color-judoka-white-border`) on both live **Match** and `/view`, and preserve `.judoka-white-card`, `.judoka-blue-card`, `data-testid='shido-yellow'`, and `data-testid='shido-red'` hooks.
+- **Do** frame `.judoka-white-card` with an explicit `2px solid` border (`--color-judoka-white-border`) on both live **Match** and `/view`, and preserve `.judoka-white-card`, `.judoka-blue-card`, `data-testid='shido-yellow'`, and `data-testid='shido-red'` hooks.
 - **Do** lock the **Match Timer** inside the symmetric 3-column grid (`minmax(0, 1fr) auto minmax(0, 1fr)`) with 2-line **Osae-komi** on the left and **Golden Score** (`GS` `<520px`) on the right.
 - **Do** show match victory purely through the solid gold winner frame (`4px`+`1px` on Match, `6px`+`2px` on `/view`) paired with loser dimming (`opacity: 0.38; filter: grayscale(0.35)`).
-- **Do** use `@iconify-json/ooui` for UI icons, `@iconify-json/fluent-emoji-high-contrast` for the 4 monochrome IJF referee gestures, and natural Italian UI copy (`Finale Oro`, `Finale Bronzo`, `Assenza / Ritiro`, `Espulsione`, `Controllo peso`).
+- **Do** use `@iconify-json/fluent` for UI icons, `@iconify-json/fluent-emoji-high-contrast` for the 4 monochrome IJF referee gestures, and natural Italian UI copy (`Finale Oro`, `Finale Bronzo`, `Assenza / Ritiro`, `Espulsione`, `Controllo peso`).
 - **Do** hide the `/view` `FullScreen` trigger completely (`display: none`) while `:fullscreen` is active and keep `NextMatch` as a compact right-aligned card with mini White/Blue swatches.
 - **Do** verify every color tint uses `color-mix(in oklab, ...)` and every numeric column uses `font-variant-numeric: tabular-nums`.
+- **Do** stick strictly to the integer spacing scale (`1 / 2 / 3 / 4 / 6 / 8`), standard UI icon sizes (`size-4 / size-5 / size-6`), standard Tailwind typography/border utilities, and `rounded-base` / `rounded-container`.
 
 ### Don't:
 
 - **Don't** reintroduce `--color-secondary-*`, `--color-tertiary-*`, legacy Skeleton v4 tokens (`--body-background-color*`, `--base-font-*`, `--anchor-font-*`), or hardcoded Tailwind colors (`bg-gray-100`, `bg-blue-900`, `bg-green-700`, `bg-red-600`, `border-yellow-300`, `#7f2f3b`).
-- **Don't** use decorative UI emojis (`🥋`, `✨`, `💪`, `⚖️`, `🖨️`, `📋`, `🎊`, `🤝`, `🗑️`, `⏭️`, `🏠`, `🤷‍♂️`, `🥇🥈🥉🏅`, `🟨🟥`) in place of OOUI icons, `MedalBadge`, or `ShidoCard`.
+- **Don't** use decorative UI emojis (`🥋`, `✨`, `💪`, `⚖️`, `🖨️`, `📋`, `🎊`, `🤝`, `🗑️`, `⏭️`, `🏠`, `🤷‍♂️`, `🥇🥈🥉🏅`, `🟨🟥`) in place of Fluent (`fluent`) icons, `MedalBadge`, or `ShidoCard`.
 - **Don't** add a `Vincitore` chip, yellow glow shadows (`shadow-yellow-300/50`), `animate-pulse`, drop shadows on inline cards/`AppBar`/buttons, or one-sided colored accent bars on rounded rows.
 - **Don't** nest `<button>` inside `<a>`, remove keyboard focus rings (`button:focus { outline: 0 }`), or use `preset-tonal-surface` on Light/Dark canvases where it turns invisible.
 - **Don't** display `NextMatch` as a full-width bar on `/view`, label medal finals generically as _Finale medaglia_, or expose `Fusen-gachi` / `Kiken-gachi` in Italian UI buttons.
 - **Don't** wrap Skeleton's `btn`, `input`, or `table` primitives in redundant Svelte wrapper components or trap `/weights` inside nested `max-h-[80vh]` scroll containers.
+- **Don't** use decimal Tailwind utilities (`*.5`), off-scale odd spacing (`5`/`7`/`9`/`11`), arbitrary `text-[...]`/`tracking-[...]`/`border-[...]` values, or `rounded-(--radius-*)` syntax (enforced by ESLint).

@@ -14,9 +14,3 @@
 <td class='text-center'>{judoka?.wazari || ''}</td>
 <td class='text-center'>{judoka?.yuko || ''}</td>
 <td class='text-center'>{judoka?.shido || ''}</td>
-
-<style lang='postcss'>
-  td {
-    padding: 0.5rem !important;
-  }
-</style>

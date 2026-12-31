@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import EnterFullScreen from '~icons/ooui/full-screen';
+  import EnterFullScreen from '~icons/fluent/full-screen-maximize-24-regular';
 
   let fullScreen = $state(false);
 
@@ -27,7 +27,7 @@
   </button>
 {/if}
 
-<style lang='postcss'>
+<style>
   :global(:fullscreen) .local-fs-btn {
     display: none;
   }

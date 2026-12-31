@@ -5,7 +5,7 @@
 </script>
 
 <button
-  class='btn w-full preset-outlined-surface-300-700 font-medium'
+  class='btn w-full preset-outlined-surface-300-700'
   type='button'
   onclick={() => signInWithGoogle()}
 >

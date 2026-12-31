@@ -1,6 +1,4 @@
 @import 'tailwindcss';
-@plugin '@tailwindcss/forms';
-@plugin '@tailwindcss/typography';
 @import '@skeletonlabs/skeleton';
 @import '@skeletonlabs/skeleton-svelte';
 
@@ -8,51 +6,48 @@
 
 @custom-variant dark (&:where([data-mode=dark], [data-mode=dark] *));
 
+@theme {
+  --color-card: light-dark(var(--color-surface-0), var(--color-surface-900));
+  --color-subtle: light-dark(var(--color-surface-100), var(--color-surface-800));
+  --color-muted: light-dark(var(--color-surface-600), var(--color-surface-400));
+  --color-brand: light-dark(var(--color-brand-light), var(--color-brand-dark));
+  --color-brand-hover: light-dark(var(--color-brand-hover-light), var(--color-brand-hover-dark));
+  --color-brand-text: light-dark(var(--color-primary-500), var(--color-primary-300));
+  --color-brand-tonal-fg: light-dark(var(--color-primary-700), var(--color-primary-200));
+
+  /* Isolated domain tokens: White & Blue Judoka */
+  --color-judoka-white-bg: light-dark(oklch(99% 0 0), oklch(95.5% 0 0));
+  --color-judoka-white-fg: oklch(16% 0 0);
+  --color-judoka-white-border: light-dark(var(--color-surface-300), var(--color-surface-700));
+  --color-judoka-blue-bg: oklch(36% 0.14 260deg);
+  --color-judoka-blue-fg: #ffffff;
+  --color-judoka-blue-border: oklch(30% 0.12 260deg);
+
+  /* Medal tier tokens */
+  --color-medal-gold-bg: light-dark(oklch(94% 0.06 84deg), oklch(31% 0.06 72deg));
+  --color-medal-gold-fg: light-dark(oklch(34% 0.08 65deg), oklch(88% 0.1 82deg));
+  --color-medal-gold-border: light-dark(oklch(76% 0.13 78deg), oklch(54% 0.11 72deg));
+  --color-medal-silver-bg: light-dark(oklch(93% 0.005 240deg), oklch(29% 0.006 240deg));
+  --color-medal-silver-fg: light-dark(oklch(32% 0.01 240deg), oklch(85% 0.008 240deg));
+  --color-medal-silver-border: light-dark(oklch(78% 0.01 240deg), oklch(46% 0.01 240deg));
+  --color-medal-bronze-bg: light-dark(oklch(93% 0.038 52deg), oklch(29% 0.045 48deg));
+  --color-medal-bronze-fg: light-dark(oklch(36% 0.075 45deg), oklch(83% 0.08 55deg));
+  --color-medal-bronze-border: light-dark(oklch(72% 0.085 50deg), oklch(48% 0.08 48deg));
+}
+
 @layer base {
   :root {
-    --bg-canvas: light-dark(var(--color-surface-50), var(--color-surface-950));
-    --bg-card: light-dark(var(--color-surface-0), var(--color-surface-900));
-    --bg-subtle: light-dark(var(--color-surface-100), var(--color-surface-800));
-    --border-hairline: light-dark(var(--color-surface-200), var(--color-surface-800));
-    --border-control: light-dark(var(--color-surface-300), var(--color-surface-700));
-    --fg-primary: light-dark(var(--color-surface-950), var(--color-surface-50));
-    --fg-secondary: light-dark(var(--color-surface-600), var(--color-surface-400));
-    --brand-bg: light-dark(var(--color-brand-light), var(--color-brand-dark));
-    --brand-hover: light-dark(var(--color-brand-hover-light), var(--color-brand-hover-dark));
-    --brand-text: light-dark(var(--color-primary-500), var(--color-primary-300));
-    --brand-tonal-bg: light-dark(var(--color-primary-50), var(--color-primary-950));
-    --brand-tonal-fg: light-dark(var(--color-primary-700), var(--color-primary-200));
-    --focus-ring: light-dark(var(--color-primary-500), var(--color-primary-300));
-    --tonal-hover: color-mix(in oklab, var(--fg-primary) 8%, transparent);
+    --focus-ring: var(--color-brand-text);
+    --tonal-hover: color-mix(in oklab, var(--color-surface-950-50) 8%, transparent);
 
-    /* Isolated Domain Tokens: White & Blue Judoka */
-    --color-judoka-white-bg: light-dark(oklch(99% 0 0), oklch(95.5% 0 0));
-    --color-judoka-white-fg: oklch(16% 0 0);
-    --color-judoka-white-border: light-dark(var(--color-surface-300), var(--color-surface-700));
     --color-judoka-white-active-bg: oklch(22% 0 0);
     --color-judoka-white-active-fg: #ffffff;
     --color-judoka-white-active-hover-bg: oklch(32% 0 0);
 
-    --color-judoka-blue-bg: oklch(36% 0.14 260deg);
-    --color-judoka-blue-fg: #ffffff;
-    --color-judoka-blue-border: oklch(30% 0.12 260deg);
     --color-judoka-blue-active-bg: oklch(96% 0.01 260deg);
     --color-judoka-blue-active-fg: oklch(30% 0.12 260deg);
     --color-judoka-blue-active-hover-bg: oklch(88% 0.035 260deg);
     --color-judoka-blue-active-hover-fg: oklch(24% 0.12 260deg);
-
-    /* Medal tier tokens */
-    --medal-gold-bg: light-dark(oklch(94% 0.06 84deg), oklch(31% 0.06 72deg));
-    --medal-gold-fg: light-dark(oklch(34% 0.08 65deg), oklch(88% 0.1 82deg));
-    --medal-gold-border: light-dark(oklch(76% 0.13 78deg), oklch(54% 0.11 72deg));
-
-    --medal-silver-bg: light-dark(oklch(93% 0.005 240deg), oklch(29% 0.006 240deg));
-    --medal-silver-fg: light-dark(oklch(32% 0.01 240deg), oklch(85% 0.008 240deg));
-    --medal-silver-border: light-dark(oklch(78% 0.01 240deg), oklch(46% 0.01 240deg));
-
-    --medal-bronze-bg: light-dark(oklch(93% 0.038 52deg), oklch(29% 0.045 48deg));
-    --medal-bronze-fg: light-dark(oklch(36% 0.075 45deg), oklch(83% 0.08 55deg));
-    --medal-bronze-border: light-dark(oklch(72% 0.085 50deg), oklch(48% 0.08 48deg));
   }
 
   button:not(:disabled),
@@ -66,11 +61,36 @@
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--brand-bg) 30%, transparent);
+    background-color: color-mix(in oklab, var(--color-brand) 30%, transparent);
   }
 
   table {
     font-variant-numeric: tabular-nums;
+  }
+
+  [data-scope='accordion'] {
+    &[data-part='root'],
+    &[data-part='item'] {
+      gap: 0;
+    }
+
+    &[data-part='item-trigger'] {
+      border-radius: 0;
+      transition:
+        background-color 150ms ease,
+        color 150ms ease;
+
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--color-subtle);
+          color: var(--color-surface-950-50);
+        }
+      }
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -87,8 +107,8 @@
 @utility btn {
   min-height: 2.75rem;
   padding-block: 0.5rem;
-  padding-inline: 1rem;
-  font-size: 0.9375rem;
+  padding-inline: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.25;
   font-weight: 500;
   transition-property: background-color, border-color, color, opacity;
@@ -118,11 +138,11 @@
 @utility btn-sm {
   min-height: 2.75rem;
   padding-block: 0.375rem;
-  padding-inline: 0.75rem;
-  font-size: 0.875rem;
+  padding-inline: 0.875rem;
+  font-size: 0.9375rem;
 
   @media (min-width: 768px) and (pointer: fine) {
-    min-height: 2.25rem;
+    min-height: 2.5rem;
   }
 }
 
@@ -133,196 +153,173 @@
   height: 2.75rem;
 
   @media (min-width: 768px) and (pointer: fine) {
-    min-width: 2.25rem;
-    min-height: 2.25rem;
-    width: 2.25rem;
-    height: 2.25rem;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
   }
 }
 
 @utility btn-lg {
-  min-height: 3rem;
+  min-height: 3.25rem;
   padding-block: 0.625rem;
-  padding-inline: 1.25rem;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-@utility input {
-  min-height: 2.75rem;
-  padding-block: 0.5rem;
-  padding-inline: 0.875rem;
-  font-size: 0.9375rem;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-base);
-  color: var(--fg-primary);
-  transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease;
-
-  &::placeholder {
-    color: var(--fg-secondary);
-  }
-
-  &:focus {
-    outline: none;
-    border-color: var(--focus-ring);
-    box-shadow: 0 0 0 1px var(--focus-ring);
-  }
-}
-
-@utility select {
-  min-height: 2.75rem;
-  padding-block: 0.5rem;
-  padding-inline: 0.875rem;
-  font-size: 0.9375rem;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-base);
-  color: var(--fg-primary);
-  transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease;
-
-  &:focus {
-    outline: none;
-    border-color: var(--focus-ring);
-    box-shadow: 0 0 0 1px var(--focus-ring);
-  }
-}
-
-@layer utilities {
-  /* Explicit accessible hover states replacing brightness() filter */
-  .btn.preset-filled-brand:not(:disabled):hover,
-  .btn-icon.preset-filled-brand:not(:disabled):hover {
-    background-color: var(--brand-hover);
-  }
-
-  .btn.preset-filled-primary-500:not(:disabled):hover,
-  .btn-icon.preset-filled-primary-500:not(:disabled):hover {
-    background-color: var(--color-primary-600);
-  }
-
-  .btn.preset-outlined-surface-300-700,
-  .btn-icon.preset-outlined-surface-300-700 {
-    background-color: var(--bg-card);
-    color: var(--fg-primary);
-    border-color: var(--border-control);
-
-    &:not(:disabled):hover {
-      background-color: var(--tonal-hover);
-      border-color: light-dark(var(--color-surface-400), var(--color-surface-600));
-    }
-  }
-
-  .btn.preset-outlined:not(:disabled):hover,
-  .btn-icon.preset-outlined:not(:disabled):hover {
-    background-color: var(--tonal-hover);
-  }
-
-  .btn.preset-outlined-primary-500,
-  .btn-icon.preset-outlined-primary-500 {
-    border-color: var(--brand-text);
-    color: var(--brand-text);
-
-    &:not(:disabled):hover {
-      background-color: var(--brand-tonal-bg);
-    }
-  }
-
-  .btn.preset-outlined-error-500,
-  .btn-icon.preset-outlined-error-500 {
-    border-color: light-dark(var(--color-error-500), var(--color-error-300));
-    color: light-dark(var(--color-error-600), var(--color-error-300));
-
-    &:not(:disabled):hover {
-      background-color: color-mix(in oklab, var(--color-error-500) 10%, transparent);
-    }
-  }
-
-  .btn.preset-filled-error-500:not(:disabled):hover,
-  .btn-icon.preset-filled-error-500:not(:disabled):hover {
-    background-color: var(--color-error-600);
-  }
-
-  .btn.preset-filled-success-500:not(:disabled):hover,
-  .btn-icon.preset-filled-success-500:not(:disabled):hover {
-    background-color: var(--color-success-600);
-  }
-
-  .btn.preset-tonal:not(:disabled):hover,
-  .btn-icon.preset-tonal:not(:disabled):hover {
-    background-color: color-mix(in oklab, var(--fg-primary) 14%, transparent);
-  }
-}
-
-@utility surface-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-container);
-}
-
-@utility bg-subtle {
-  background-color: var(--bg-subtle);
-}
-
-@utility page-title {
-  font-size: 1.5rem;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-@utility section-heading {
+  padding-inline: 1.5rem;
   font-size: 1.125rem;
-  line-height: 1.3;
   font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-@utility muted-text {
-  color: var(--fg-secondary);
 }
 
 @utility btn-ghost {
   background-color: transparent;
-  color: var(--fg-primary);
+  color: var(--color-surface-950-50);
 
   &:not(:disabled):hover {
     background-color: var(--tonal-hover);
   }
 }
 
-@utility pill-neutral {
+@utility btn-tatami {
+  background-color: transparent;
+  border: 1px solid color-mix(in oklab, currentColor 32%, transparent);
+
+  &:disabled {
+    opacity: 0.35;
+  }
+}
+
+/* Explicit accessible hover states replacing Skeleton's brightness() filter */
+@utility preset-filled-brand {
+  &:where(.btn, .btn-icon):where(:not(:disabled)):hover {
+    background-color: var(--color-brand-hover);
+  }
+}
+
+@utility preset-outlined-surface-300-700 {
+  &:where(.btn, .btn-icon) {
+    background-color: var(--color-card);
+    color: var(--color-surface-950-50);
+
+    &:where(:not(:disabled)):hover {
+      background-color: var(--tonal-hover);
+      border-color: var(--color-surface-400-600);
+    }
+  }
+}
+
+@utility preset-outlined-error-500 {
+  &:where(.btn, .btn-icon) {
+    border-color: light-dark(var(--color-error-500), var(--color-error-300));
+    color: light-dark(var(--color-error-600), var(--color-error-300));
+
+    &:where(:not(:disabled)):hover {
+      background-color: color-mix(in oklab, var(--color-error-500) 10%, transparent);
+    }
+  }
+}
+
+@utility preset-filled-error-500 {
+  &:where(.btn, .btn-icon):where(:not(:disabled)):hover {
+    background-color: var(--color-error-600);
+  }
+}
+
+@utility preset-filled-success-500 {
+  &:where(.btn, .btn-icon):where(:not(:disabled)):hover {
+    background-color: var(--color-success-600);
+  }
+}
+
+@utility base-field {
+  min-height: 2.75rem;
+  padding-block: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-surface-300-700);
+  border-radius: var(--radius-base);
+  box-shadow: none;
+  color: var(--color-surface-950-50);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+
+  &:focus {
+    outline: none;
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 1px var(--focus-ring);
+  }
+}
+
+@utility input {
+  @apply base-field;
+  padding-inline: 0.875rem;
+
+  &::placeholder {
+    color: var(--color-muted);
+  }
+}
+
+@utility select {
+  @apply base-field;
+  padding-inline-start: 0.875rem;
+}
+
+@utility surface-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-surface-200-800);
+  border-radius: var(--radius-container);
+}
+
+@utility page-title {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+
+  @media (min-width: 768px) {
+    font-size: 2rem;
+  }
+}
+
+@utility section-heading {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@utility pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.375rem;
-  padding: 0.25rem 0.625rem;
+  padding: 0.25rem 0.75rem;
   border-radius: 9999px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
   white-space: nowrap;
-  background-color: var(--bg-subtle);
-  color: var(--fg-primary);
-  border: 1px solid var(--border-hairline);
+}
+
+@utility pill-neutral {
+  @apply pill;
+  background-color: var(--color-subtle);
+  color: var(--color-surface-950-50);
+  border: 1px solid var(--color-surface-200-800);
 }
 
 @utility pill-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.25rem 0.625rem;
-  border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-  background-color: var(--brand-tonal-bg);
-  color: var(--brand-tonal-fg);
-  border: 1px solid color-mix(in oklab, var(--brand-bg) 25%, transparent);
+  @apply pill;
+  background-color: var(--color-primary-50-950);
+  color: var(--color-brand-tonal-fg);
+  border: 1px solid color-mix(in oklab, var(--color-brand) 25%, transparent);
+}
+
+@utility pill-outline {
+  @apply pill;
+  background-color: transparent;
+  color: var(--color-muted);
+  border: 1px solid var(--color-surface-300-700);
 }
 
 @utility judoka-white {
@@ -332,7 +329,6 @@
   & button:not(:disabled):not(.active):hover {
     background-color: color-mix(in oklab, #000000 7%, transparent);
     border-color: color-mix(in oklab, #000000 50%, transparent);
-    filter: none;
   }
 
   & button.active {
@@ -344,12 +340,11 @@
       background-color: var(--color-judoka-white-active-hover-bg);
       color: #ffffff;
       border-color: var(--color-judoka-white-active-hover-bg);
-      filter: none;
     }
   }
 
   & hr {
-    margin-block: 0.625rem;
+    margin-block: 0.5rem;
     border-color: color-mix(in oklab, currentColor 18%, transparent);
   }
 }
@@ -359,14 +354,13 @@
   color: var(--color-judoka-blue-fg);
 
   & hr {
-    margin-block: 0.625rem;
+    margin-block: 0.5rem;
     border-color: color-mix(in oklab, #ffffff 24%, transparent);
   }
 
   & button:not(:disabled):not(.active):hover {
     background-color: color-mix(in oklab, #ffffff 14%, transparent);
     border-color: color-mix(in oklab, #ffffff 65%, transparent);
-    filter: none;
   }
 
   & button.active {
@@ -378,42 +372,13 @@
       background-color: var(--color-judoka-blue-active-hover-bg);
       color: var(--color-judoka-blue-active-hover-fg);
       border-color: var(--color-judoka-blue-active-hover-bg);
-      filter: none;
-    }
-  }
-}
-
-@utility active {
-  .judoka-white & button {
-    background-color: var(--color-judoka-white-active-bg);
-    color: var(--color-judoka-white-active-fg);
-    border-color: var(--color-judoka-white-active-bg);
-
-    &:not(:disabled):hover {
-      background-color: var(--color-judoka-white-active-hover-bg);
-      color: #ffffff;
-      border-color: var(--color-judoka-white-active-hover-bg);
-      filter: none;
-    }
-  }
-
-  .judoka-blue & button {
-    background-color: var(--color-judoka-blue-active-bg);
-    color: var(--color-judoka-blue-active-fg);
-    border-color: var(--color-judoka-blue-active-bg);
-
-    &:not(:disabled):hover {
-      background-color: var(--color-judoka-blue-active-hover-bg);
-      color: var(--color-judoka-blue-active-hover-fg);
-      border-color: var(--color-judoka-blue-active-hover-bg);
-      filter: none;
     }
   }
 }
 
 @utility base-judoka-card {
   border-radius: var(--radius-container);
-  padding: 0.875rem 1rem;
+  padding: 1rem;
   transition:
     border-color 150ms ease,
     opacity 200ms ease,
@@ -422,38 +387,47 @@
 
 @utility judoka-white-card {
   @apply base-judoka-card judoka-white;
-  border: 1.5px solid var(--color-judoka-white-border);
+  border: 2px solid var(--color-judoka-white-border);
 }
 
 @utility judoka-blue-card {
   @apply base-judoka-card judoka-blue;
-  border: 1.5px solid var(--color-judoka-blue-border);
+  border: 2px solid var(--color-judoka-blue-border);
+}
+
+@utility local-winner {
+  border: var(--winner-border-width, 4px) solid var(--color-warning-500);
+  box-shadow: 0 0 0 var(--winner-ring-width, 1px) var(--color-warning-500);
+}
+
+@utility local-loser {
+  opacity: 0.38;
+  filter: grayscale(0.35);
 }
 
 @utility back-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: 0.5rem;
   min-height: 2.25rem;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--fg-secondary);
+  color: var(--color-muted);
   text-decoration: none;
   transition: color 150ms ease;
 
   &:hover {
-    color: var(--fg-primary);
+    color: var(--color-surface-950-50);
     text-decoration: none;
   }
 }
 
 @utility play {
-  background-color: var(--brand-bg);
+  background-color: var(--color-brand);
   color: #ffffff;
 
   &:not(:disabled):hover {
-    background-color: var(--brand-hover);
-    filter: none;
+    background-color: var(--color-brand-hover);
   }
 }
 
@@ -463,7 +437,6 @@
 
   &:not(:disabled):hover {
     background-color: light-dark(var(--color-surface-800), var(--color-surface-200));
-    filter: none;
   }
 }
 
@@ -472,6 +445,11 @@
   font-variant-numeric: tabular-nums;
   font-optical-sizing: auto;
   font-style: normal;
+}
+
+@utility score-digits {
+  letter-spacing: 0.25em;
+  margin-right: -0.25em;
 }
 
 @media print {

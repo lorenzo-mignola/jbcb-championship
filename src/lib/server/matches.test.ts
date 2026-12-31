@@ -12,7 +12,7 @@ import { createBrackets } from '#server/categories/brackets/create-brackets';
 import { createDoublePool } from '#server/categories/double-pool/create-double-pool';
 import { createMatch } from '#server/categories/shared/match';
 import { createSinglePool } from '#server/categories/single-pool/create-single-pool';
-import { createInMemoryCategoryStore } from '#server/db/in-memory-store';
+import { createInMemoryCategoryStore } from '#server/db/in-memory';
 import { NotFoundError } from '#server/errors';
 import { getMatchPhase, getNextMatches, saveMatch } from '#server/matches';
 

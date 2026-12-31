@@ -1,7 +1,7 @@
 <script lang='ts'>
   import { Switch } from '@skeletonlabs/skeleton-svelte';
-  import Bright from '~icons/ooui/bright';
-  import Moon from '~icons/ooui/moon';
+  import Moon from '~icons/fluent/weather-moon-24-filled';
+  import Bright from '~icons/fluent/weather-sunny-24-filled';
 
   let checked = $state(false);
 
@@ -28,12 +28,7 @@
 </svelte:head>
 
 <Switch aria-label='Tema scuro' {checked} {onCheckedChange}>
-  <Switch.Control
-    class='
-      border border-surface-300
-      dark:border-surface-700
-    '
-  >
+  <Switch.Control class='border border-surface-300-700'>
     <Switch.Thumb>
       <Switch.Context>
         {#snippet children(switch_)}

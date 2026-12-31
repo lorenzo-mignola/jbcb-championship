@@ -31,7 +31,7 @@
     <MedalBadge label={medalLabel} {medal} />
   {:else}
     <span class='
-      inline-block min-w-8 text-center text-sm font-semibold muted-text
+      inline-block min-w-8 text-center text-sm font-semibold text-muted
       tabular-nums
     '>
       #{rank}
@@ -39,6 +39,6 @@
   {/if}
   <span class='truncate font-medium'>{name}</span>
   {#if club}
-    <span class='truncate text-sm muted-text'>({club})</span>
+    <span class='truncate text-sm text-muted'>({club})</span>
   {/if}
 </span>

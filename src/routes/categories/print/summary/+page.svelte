@@ -1,6 +1,8 @@
 <script lang='ts'>
   import { Switch } from '@skeletonlabs/skeleton-svelte';
+  import Previous from '~icons/fluent/arrow-left-24-regular';
   import { browser } from '$app/env';
+  import { resolve } from '$app/paths';
   import { onMount } from 'svelte';
 
   import PrintButton from '#components/print-button.svelte';
@@ -21,25 +23,34 @@
   });
 </script>
 
-<div class='
-  mb-8 flex justify-between
-  print:hidden
-'>
-  <Switch
-    name='rankingOnly'
-    checked={fullReport}
-    onCheckedChange={details => (fullReport = details.checked)}
-  >
-    Classifiche complete</Switch>
-  <PrintButton />
-</div>
+<div class='space-y-6'>
+  <nav aria-label='Navigazione' class='print:hidden'>
+    <a class='back-link' href={resolve('/print')}>
+      <Previous aria-hidden='true' class='size-4' />
+      <span>Stampa</span>
+    </a>
+  </nav>
 
-{#each categories as view (view.category.id)}
-  {#if fullReport}
-    <div class='break-after-page'>
-      <PrintCategory {view} />
-    </div>
-  {:else}
-    <PrintCategoryRankingOnly {view} />
-  {/if}
-{/each}
+  <div class='
+    flex flex-wrap items-center justify-between gap-3
+    print:hidden
+  '>
+    <Switch
+      name='rankingOnly'
+      checked={fullReport}
+      onCheckedChange={details => (fullReport = details.checked)}
+    >
+      Classifiche complete</Switch>
+    <PrintButton />
+  </div>
+
+  {#each categories as view (view.category.id)}
+    {#if fullReport}
+      <div class='break-after-page'>
+        <PrintCategory {view} />
+      </div>
+    {:else}
+      <PrintCategoryRankingOnly {view} />
+    {/if}
+  {/each}
+</div>

@@ -28,7 +28,7 @@
 <button
   aria-pressed={isSelected}
   class={[
-    'btn w-full px-2 text-sm font-medium',
+    'btn w-full px-2 text-sm',
     isSelected
       ? 'preset-filled-brand'
       : 'btn-ghost',

@@ -1,18 +1,18 @@
 <script lang='ts'>
-  import Articles from '~icons/ooui/articles-ltr';
-  import Previous from '~icons/ooui/previous-ltr';
-  import Star from '~icons/ooui/star';
-  import Table from '~icons/ooui/table';
+  import Previous from '~icons/fluent/arrow-left-24-regular';
+  import Articles from '~icons/fluent/document-bullet-list-24-regular';
+  import Table from '~icons/fluent/table-24-regular';
+  import Star from '~icons/fluent/trophy-24-regular';
   import { resolve } from '$app/paths';
 
   import Card from '#components/card.svelte';
   import { tournamentState } from '#state/settings/tournament-state';
 </script>
 
-<div class='space-y-5'>
+<div class='space-y-6'>
   <nav aria-label='Navigazione'>
     <a class='back-link' href={resolve('/')}>
-      <Previous aria-hidden='true' class='size-3.5' />
+      <Previous aria-hidden='true' class='size-4' />
       <span>Home</span>
     </a>
   </nav>
@@ -20,11 +20,14 @@
   <header class='flex flex-wrap items-center justify-between gap-3'>
     <h1 class='page-title'>Stampa</h1>
     {#if tournamentState.tournament}
-      <a class='
-        pill-neutral no-underline
-        hover:no-underline
-      ' href={resolve('/settings')}>
-        <span class='font-medium muted-text'>Torneo:</span>
+      <a
+        class='
+          pill-neutral transition-colors
+          hover:border-brand hover:no-underline
+        '
+        href={resolve('/settings')}
+      >
+        <span class='font-medium text-muted'>Torneo:</span>
         <span class='font-semibold'>{tournamentState.tournament}</span>
       </a>
     {/if}
@@ -32,7 +35,7 @@
 
   <div class='
     grid grid-cols-1 gap-4
-    md:grid-cols-2
+    md:grid-cols-2 md:gap-6
   '>
     <Card
       description='Elenco completo dei judoka iscritti per ogni categoria.'

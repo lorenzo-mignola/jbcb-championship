@@ -30,7 +30,7 @@
 </script>
 
 <div class='space-y-6'>
-  <section class='space-y-5 surface-card p-5'>
+  <section class='space-y-4 surface-card p-4'>
     <CategoryName />
     <CategoryDuration />
   </section>
@@ -40,15 +40,13 @@
     <NewAthlete />
   </section>
 
-  <section class='space-y-4 surface-card p-5'>
+  <section class='space-y-4 surface-card p-4'>
     <CategoryType />
     <CategoryDoubleBronze />
   </section>
 
   <button
-    class='
-      btn flex btn-lg w-full items-center justify-center preset-filled-brand
-    '
+    class='btn btn-lg w-full preset-filled-brand'
     disabled={!canClick || loading}
     type='submit'
     onclick={async () => {

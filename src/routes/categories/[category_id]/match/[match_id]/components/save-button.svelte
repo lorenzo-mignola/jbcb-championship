@@ -72,7 +72,7 @@
 
 <button
   class={[
-    'btn flex btn-lg w-full items-center justify-center preset-filled-brand',
+    'btn btn-lg w-full preset-filled-brand',
     { hidden: !winner },
   ]}
   disabled={loading}

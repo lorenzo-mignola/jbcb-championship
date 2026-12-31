@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import Previous from '~icons/ooui/previous-ltr';
+  import Previous from '~icons/fluent/arrow-left-24-regular';
   import { resolve } from '$app/paths';
 
   import MedalBadge from '#components/medal-badge.svelte';
@@ -9,10 +9,10 @@
   const ranking = $derived(data.ranking);
 </script>
 
-<div class='space-y-5'>
+<div class='space-y-6'>
   <nav aria-label='Navigazione' class='print:hidden'>
     <a class='back-link' href={resolve('/print')}>
-      <Previous aria-hidden='true' class='size-3.5' />
+      <Previous aria-hidden='true' class='size-4' />
       <span>Stampa</span>
     </a>
   </nav>
@@ -22,8 +22,8 @@
     <PrintButton />
   </header>
 
-  <div class='table-wrap overflow-x-auto surface-card'>
-    <table class='table w-full text-center tabular-nums'>
+  <div class='table-wrap surface-card'>
+    <table class='table text-center'>
       <thead>
         <tr class='bg-subtle'>
           <th class='w-3/5 text-left font-medium' scope='col'>Club</th>
@@ -52,7 +52,7 @@
           </tr>
         {:else}
           <tr>
-            <td class='py-8 text-center text-sm muted-text' colspan='5'>
+            <td class='py-8 text-center text-sm text-muted' colspan='5'>
               Nessun club in classifica.
             </td>
           </tr>

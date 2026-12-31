@@ -22,13 +22,13 @@
 {#if canConfigureDoubleBronze}
   <div
     class='
-      flex items-center justify-between gap-4 rounded-(--radius-container)
-      border border-surface-200-800 bg-subtle p-3.5
+      flex items-center justify-between gap-4 rounded-container border
+      border-surface-200-800 bg-subtle p-4
     '
   >
     <div class='space-y-1'>
       <p class='font-semibold'>Assegna 2 medaglie di bronzo</p>
-      <p class='flex flex-wrap items-center gap-1.5 text-sm muted-text'>
+      <p class='flex flex-wrap items-center gap-2 text-sm text-muted'>
         <span>Eccezione per pool da 4-5 judoka: il 4° classificato riceve</span>
         <MedalBadge label='3°' medal='bronze' />
         <span>invece di #4.</span>
@@ -38,12 +38,7 @@
       checked={doubleBronzeState.doubleBronze}
       onCheckedChange={event => (doubleBronzeState.doubleBronze = event.checked)}
     >
-      <Switch.Control
-        class='
-          border border-surface-300
-          dark:border-surface-700
-        '
-      >
+      <Switch.Control class='border border-surface-300-700'>
         <Switch.Thumb />
       </Switch.Control>
       <Switch.HiddenInput />

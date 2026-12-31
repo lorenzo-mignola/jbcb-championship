@@ -1,7 +1,7 @@
 <script lang='ts'>
-  import Edit from '~icons/ooui/edit';
-  import Next from '~icons/ooui/next-ltr';
-  import Printer from '~icons/ooui/printer';
+  import Next from '~icons/fluent/arrow-right-24-regular';
+  import Edit from '~icons/fluent/edit-24-regular';
+  import Printer from '~icons/fluent/print-24-regular';
   import { resolve } from '$app/paths';
 
   import type { Category } from '#types/category.type';

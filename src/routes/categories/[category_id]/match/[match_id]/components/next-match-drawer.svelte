@@ -1,6 +1,6 @@
 <script lang='ts'>
   import { Dialog } from '@skeletonlabs/skeleton-svelte';
-  import ListBullet from '~icons/ooui/list-bullet-ltr';
+  import ListBullet from '~icons/fluent/text-bullet-list-24-regular';
 
   import type { Match } from '#types/match.type';
 
@@ -46,27 +46,23 @@
       <LoadingSpinner />
     </div>
   {:else if matches.length === 0}
-    <p class='py-6 text-center text-sm muted-text'>
+    <p class='py-6 text-center text-sm text-muted'>
       Nessun altro incontro in programma.
     </p>
   {:else}
-    <ul class='space-y-2.5'>
+    <ul class='space-y-3'>
       {#each matches as nextMatch (nextMatch.id)}
         <li class='flex flex-col gap-1'>
           <span
             class='
-              judoka-white rounded-(--radius-base) border
-              border-(--color-judoka-white-border) px-3 py-1.5 text-sm
-              font-medium
+              judoka-white rounded-base border border-judoka-white-border px-3
+              py-2 text-sm font-medium
             '
           >
             {nextMatch.white?.name ?? '-'}
           </span>
           <span
-            class='
-              judoka-blue rounded-(--radius-base) px-3 py-1.5 text-sm
-              font-medium
-            '
+            class='judoka-blue rounded-base px-3 py-2 text-sm font-medium'
           >
             {nextMatch.blue?.name ?? '-'}
           </span>

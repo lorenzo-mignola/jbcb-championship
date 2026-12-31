@@ -26,8 +26,17 @@ After completing the code, ask the user if they want a playground link. Only cal
 
 UI icons are provided at build time via **`unplugin-icons`** (`compiler: 'svelte'`, offline-PWA safe, tree-shaken):
 
-- Standard UI icons: import from `~icons/ooui/*` (`@iconify-json/ooui`, <https://icones.js.org/collection/ooui>).
+- Standard UI icons: import from `~icons/fluent/*` (`@iconify-json/fluent`, <https://icones.js.org/collection/fluent>).
 - Live **Match** IJF referee-gesture icons: import monochrome `currentColor` icons from `~icons/fluent-emoji-high-contrast/*` (`raised-hand`, `palm-down-hand`, `index-pointing-up`, `raised-back-of-hand`).
 - Brand icons not in Iconify (currently only `src/lib/icons/google-icon.svelte`) remain local Svelte components.
+
+## Styling & Tailwind Conventions
+
+Enforced by `eslint-plugin-better-tailwindcss` in `eslint.config.js`:
+
+- **Integer spacing scale only**: use `1`, `2`, `3`, `4`, `6`, `8` — never decimal values (`*.5`) or off-scale odd steps (`5`, `7`, `9`, `11`).
+- **Standard tokens only**: avoid arbitrary `text-[...]`, `tracking-[...]`, `leading-[...]`, and `border-[...]` classes (keep `clamp()` only for `/view` projection CSS), and use `rounded-base` / `rounded-container` instead of `rounded-(--radius-*)`.
+- **Uniform icon sizes**: use `size-4` (inline/buttons/back-links), `size-5` (AppBar/prominent/card icons), and `size-6` (large actions).
+- **Minimal classes**: rely on canonical/shorthand Tailwind classes and existing `@utility` rules in `src/routes/layout.css` without duplicating inherited properties.
 
 See `DESIGN.md` for full visual, color, typography, button-sizing, and component conventions.

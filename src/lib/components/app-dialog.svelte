@@ -2,7 +2,7 @@
   import type { Snippet } from 'svelte';
 
   import { Dialog, Portal } from '@skeletonlabs/skeleton-svelte';
-  import Close from '~icons/ooui/close';
+  import Close from '~icons/fluent/dismiss-24-regular';
 
   interface Props {
     children: Snippet;
@@ -47,9 +47,9 @@
         class={[
           'flex flex-col gap-4 surface-card shadow-lg',
           isDrawer
-            ? 'size-full max-w-sm rounded-none border-y-0 border-r-0 p-5'
+            ? 'size-full max-w-sm rounded-none border-y-0 border-r-0 p-4'
             : `
-              max-h-[90vh] w-full max-w-lg overflow-y-auto p-5
+              max-h-[90vh] w-full max-w-lg overflow-y-auto p-4
               sm:p-6
             `,
           contentClass,

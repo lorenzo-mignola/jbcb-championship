@@ -1,14 +1,14 @@
 <script lang='ts'>
-  import { Dialog } from '@skeletonlabs/skeleton-svelte';
-  import NewWindow from '~icons/ooui/new-window-ltr';
-  import Previous from '~icons/ooui/previous-ltr';
-  import Printer from '~icons/ooui/printer';
-  import Trash from '~icons/ooui/trash';
+  import Previous from '~icons/fluent/arrow-left-24-regular';
+  import Trash from '~icons/fluent/delete-24-regular';
+  import NewWindow from '~icons/fluent/open-24-regular';
+  import Printer from '~icons/fluent/print-24-regular';
   import { resolve } from '$app/paths';
 
-  import AppDialog from '#components/app-dialog.svelte';
   import { settingsState } from '#state/settings/settings-state.svelte';
   import { tournamentState } from '#state/settings/tournament-state';
+
+  import ResetDataSection from './components/reset-data-section.svelte';
 
   let club = $state('');
 
@@ -28,28 +28,28 @@
   }
 </script>
 
-<div class='mx-auto max-w-3xl space-y-6'>
+<div class='mx-auto max-w-5xl space-y-6'>
   <nav aria-label='Navigazione'>
     <a class='back-link' href={resolve('/')}>
-      <Previous aria-hidden='true' class='size-3.5' />
+      <Previous aria-hidden='true' class='size-4' />
       <span>Home</span>
     </a>
   </nav>
 
   <h1 class='page-title'>Impostazioni</h1>
 
-  <section class='space-y-4 surface-card p-5'>
+  <section class='space-y-4 surface-card p-4'>
     <h2 class='section-heading'>Torneo</h2>
-    <label class='block space-y-1.5'>
-      <span class='block text-sm font-medium muted-text'>ID torneo attivo</span>
+    <label class='block space-y-2'>
+      <span class='block text-sm font-medium text-muted'>ID torneo attivo</span>
       <input
-        class='input w-full'
+        class='input'
         placeholder='Es. jbcb-2026'
         type='text'
         bind:value={tournamentState.tournament}
       />
     </label>
-    <div class='flex flex-wrap gap-2.5 pt-1'>
+    <div class='flex flex-wrap gap-3 pt-1'>
       <a
         class='btn preset-outlined-surface-300-700'
         href={`${resolve('/categories/print')}?tournament=${tournamentState.tournament}`}
@@ -71,7 +71,7 @@
     </div>
   </section>
 
-  <section class='space-y-4 surface-card p-5'>
+  <section class='space-y-4 surface-card p-4'>
     <h2 class='section-heading'>Club</h2>
     <form
       class='flex gap-2'
@@ -83,7 +83,7 @@
       <label class='min-w-0 flex-1'>
         <span class='sr-only'>Nome club</span>
         <input
-          class='input w-full'
+          class='input'
           placeholder='Nome club'
           type='text'
           bind:value={club}
@@ -103,14 +103,11 @@
         divide-y divide-surface-200-800 border-t border-surface-200-800
       '>
         {#each settingsState.clubs as clubName (clubName)}
-          <li class='flex items-center justify-between gap-3 py-2.5'>
+          <li class='flex items-center justify-between gap-3 py-3'>
             <span class='truncate font-medium'>{clubName}</span>
             <button
               aria-label={`Elimina ${clubName}`}
-              class='
-                btn-icon btn-icon-sm shrink-0 preset-outlined-error-500
-                *:pointer-events-none
-              '
+              class='btn-icon btn-icon-sm shrink-0 preset-outlined-error-500'
               title='Elimina'
               type='button'
               onclick={() => handleRemove(clubName)}
@@ -121,44 +118,9 @@
         {/each}
       </ul>
     {:else}
-      <p class='text-sm muted-text'>Nessun club salvato in questo dispositivo.</p>
+      <p class='text-sm text-muted'>Nessun club salvato in questo dispositivo.</p>
     {/if}
   </section>
 
-  <section class='space-y-3 surface-card p-5'>
-    <h2 class='section-heading'>Cancella dati locali</h2>
-    <p class='text-sm muted-text'>
-      Ripristina l'elenco dei club, il torneo selezionato e lo stato salvato sul browser.
-    </p>
-    <div>
-      <AppDialog title='Cancellare i dati?'>
-        {#snippet trigger()}
-          <Dialog.Trigger class='btn preset-outlined-error-500'>
-            <Trash aria-hidden='true' />
-            <span>Cancella tutto</span>
-          </Dialog.Trigger>
-        {/snippet}
-
-        <Dialog.Description class='text-[0.9375rem]'>
-          Procedendo tutti i dati locali salvati in questo browser verranno cancellati.
-        </Dialog.Description>
-
-        {#snippet footer()}
-          <Dialog.CloseTrigger class='btn preset-outlined-surface-300-700'>
-            Annulla
-          </Dialog.CloseTrigger>
-          <button
-            class='btn preset-filled-error-500'
-            type='button'
-            onclick={() => {
-              localStorage.clear();
-              window.location.reload();
-            }}
-          >
-            Cancella dati
-          </button>
-        {/snippet}
-      </AppDialog>
-    </div>
-  </section>
+  <ResetDataSection />
 </div>

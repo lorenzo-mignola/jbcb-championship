@@ -1,6 +1,6 @@
 <script lang='ts'>
-  import Check from '~icons/ooui/check';
-  import Close from '~icons/ooui/close';
+  import Check from '~icons/fluent/checkmark-24-regular';
+  import Close from '~icons/fluent/dismiss-24-regular';
   import { refreshAll } from '$app/navigation';
 
   import { markWeightCheckedCommand } from '#remote/judoka.remote';
@@ -40,14 +40,17 @@
   }
 </script>
 
-<div class='flex items-center gap-1.5'>
+<div class='flex items-center gap-2'>
   <button
     aria-label='Peso non ok'
     aria-pressed={weightOk === false}
     class={[
-      'btn-icon opacity-100!',
+      'btn-icon',
       weightOk === false
-        ? 'preset-filled-error-500'
+        ? [
+          'preset-filled-error-500',
+          !pending && 'disabled:opacity-100',
+        ]
         : `
           preset-outlined-surface-300-700
           hover:border-error-500 hover:text-error-600
@@ -66,9 +69,12 @@
     aria-label='Peso ok'
     aria-pressed={weightOk === true}
     class={[
-      'btn-icon opacity-100!',
+      'btn-icon',
       weightOk === true
-        ? 'preset-filled-success-500'
+        ? [
+          'preset-filled-success-500',
+          !pending && 'disabled:opacity-100',
+        ]
         : `
           preset-outlined-surface-300-700
           hover:border-success-500 hover:text-success-600

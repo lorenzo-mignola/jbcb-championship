@@ -18,8 +18,8 @@
   <h2 class='section-heading'>Tipo di categoria</h2>
   <div
     class='
-      grid grid-cols-3 gap-1.5 rounded-(--radius-container) border
-      border-surface-200-800 bg-subtle p-1.5
+      grid grid-cols-3 gap-2 rounded-container border border-surface-200-800
+      bg-subtle p-2
     '
   >
     <CategoryTypeButton disabled={!hasEnoughJudoka('pool', athletesCount)} value='pool' />

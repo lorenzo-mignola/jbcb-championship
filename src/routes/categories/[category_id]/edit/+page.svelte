@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import Previous from '~icons/ooui/previous-ltr';
+  import Previous from '~icons/fluent/arrow-left-24-regular';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
 
@@ -61,14 +61,14 @@
   }
 </script>
 
-<div class='mx-auto max-w-3xl space-y-5'>
+<div class='mx-auto max-w-5xl space-y-6'>
   {#if category?.id}
     <nav aria-label='Navigazione'>
       <a
         class='back-link'
         href={resolve('/categories/[category_id]', { category_id: category.id })}
       >
-        <Previous aria-hidden='true' class='size-3.5' />
+        <Previous aria-hidden='true' class='size-4' />
         <span>Categoria</span>
       </a>
     </nav>

@@ -12,40 +12,37 @@
 {#if nextMatch && nextMatch.id}
   <div
     class={[
-      `inline-flex max-w-full flex-col gap-0.5 rounded-(--radius-container)`,
+      'inline-flex max-w-full flex-col gap-1 rounded-container',
       view
-        ? `
-          local-view-next-card border border-surface-300-700 bg-subtle px-5
-          py-2.5
-        `
-        : 'surface-card px-3.5 py-2',
+        ? 'border border-surface-300-700 bg-subtle px-4 py-3'
+        : 'surface-card px-4 py-2',
     ]}
     data-testid='next-match'
   >
     <p
       class={[
-        'font-semibold muted-text',
+        'font-semibold text-muted',
         view
           ? 'local-view-next-label'
-          : 'text-xs',
+          : 'text-sm',
       ]}
     >
       Prossimo incontro
     </p>
     <div
       class={[
-        'flex flex-wrap items-center gap-x-2.5 gap-y-1 font-bold',
+        'flex flex-wrap items-center gap-x-3 gap-y-1 font-bold',
         view
           ? 'local-view-next-matchup'
-          : 'text-sm',
+          : 'text-base',
       ]}
     >
-      <span class='inline-flex items-center gap-1.5'>
+      <span class='inline-flex items-center gap-2'>
         <span aria-hidden='true' class='local-side-swatch local-side-white'></span>
         <span>{nextMatch.white?.name ?? '-'}</span>
       </span>
-      <span class='font-medium muted-text'>vs</span>
-      <span class='inline-flex items-center gap-1.5'>
+      <span class='font-medium text-muted'>vs</span>
+      <span class='inline-flex items-center gap-2'>
         <span aria-hidden='true' class='local-side-swatch local-side-blue'></span>
         <span>{nextMatch.blue?.name ?? '-'}</span>
       </span>
@@ -55,7 +52,7 @@
   <div class='h-14'></div>
 {/if}
 
-<style lang='postcss'>
+<style>
   .local-view-next-label {
     font-size: clamp(0.8rem, 1.15vw, 1rem);
     line-height: 1.2;

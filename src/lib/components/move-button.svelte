@@ -1,6 +1,6 @@
 <script lang='ts'>
   import { Dialog } from '@skeletonlabs/skeleton-svelte';
-  import MoveIcon from '~icons/ooui/move';
+  import MoveIcon from '~icons/fluent/arrow-swap-24-regular';
 
   import AppDialog from './app-dialog.svelte';
   import CategoryMoveDialog from './category-move-dialog.svelte';
@@ -21,7 +21,7 @@
   {#snippet trigger()}
     <Dialog.Trigger
       aria-label='Sposta judoka'
-      class='mr-2 btn-icon btn-icon-sm preset-outlined-surface-300-700'
+      class='btn-icon btn-icon-sm preset-outlined-surface-300-700'
       title='Sposta'
       type='button'
     >

@@ -33,7 +33,7 @@
   role='img'
 ></span>
 
-<style lang='postcss'>
+<style>
   .local-shido-card {
     display: inline-block;
     width: 0.65em;
@@ -45,11 +45,11 @@
 
   .local-shido-yellow {
     background-color: var(--color-warning-500);
-    border: 1px solid oklch(58% 0.12 72deg);
+    border: 1px solid var(--color-warning-700);
   }
 
   .local-shido-red {
     background-color: var(--color-error-500);
-    border: 1px solid oklch(38% 0.15 25deg);
+    border: 1px solid var(--color-error-700);
   }
 </style>

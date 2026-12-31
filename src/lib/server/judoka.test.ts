@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { Judoka } from '#types/judoka.type';
 
 import { createCategory, getCategory } from '#server/categories';
-import { createInMemoryCategoryStore } from '#server/db/in-memory-store';
+import { createInMemoryCategoryStore } from '#server/db/in-memory';
 import { InvalidOperationError, NotFoundError } from '#server/errors';
 import { markWeightChecked, moveJudoka } from '#server/judoka';
 import { saveMatch } from '#server/matches';

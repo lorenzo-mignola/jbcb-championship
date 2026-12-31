@@ -6,6 +6,10 @@ export default antfu(
     formatters: true,
     rules: {
       'eslint-comments/require-description': 'error',
+      'max-lines': [
+        'error',
+        { max: 150, skipBlankLines: false, skipComments: false },
+      ],
       'no-restricted-imports': [
         'error',
         {
@@ -67,6 +71,20 @@ export default antfu(
     },
     rules: {
       ...betterTailwind.configs.recommended.rules,
+      'better-tailwindcss/enforce-canonical-classes': 'error',
+      'better-tailwindcss/enforce-shorthand-classes': 'error',
+      'better-tailwindcss/no-conflicting-classes': 'error',
+      'better-tailwindcss/no-restricted-classes': [
+        'error',
+        {
+          restrict: [
+            {
+              message: 'Avoid decimal Tailwind utilities; use integer spacing/sizing steps.',
+              pattern: '^(?:[a-z0-9-]+:)*[a-z-]+-\\d+\\.\\d+$',
+            },
+          ],
+        },
+      ],
       'better-tailwindcss/no-unknown-classes': [
         'error',
         {
@@ -84,13 +102,21 @@ export default antfu(
   {
     files: ['**/*.md'],
     rules: {
+      'max-lines': ['off'],
       'perfectionist/sort-imports': ['off'],
       'unicorn/filename-case': ['off'],
     },
   },
   {
+    files: ['**/*.test.ts'],
+    rules: {
+      'max-lines': ['off'],
+    },
+  },
+  {
     files: ['**/*.{html,css,json}', 'src/lib/icons/**', 'cert/**'],
     rules: {
+      'max-lines': ['off'],
       'style/max-len': ['off'],
     },
   },

@@ -25,8 +25,8 @@
   }
 </script>
 
-<div class='table-wrap overflow-x-auto surface-card'>
-  <table class='table w-full tabular-nums'>
+<div class='table-wrap surface-card'>
+  <table class='table'>
     <thead>
       <tr>
         <th class='judoka-white' scope='col'>Nome</th>
@@ -85,17 +85,15 @@
   </table>
 </div>
 
-<style lang='postcss'>
-  @reference "tailwindcss";
-
+<style>
   th,
   td {
-    @apply text-center;
-    border-bottom: 1px solid var(--border-hairline);
+    text-align: center;
+    border-bottom: 1px solid var(--color-surface-200-800);
   }
 
   th {
-    @apply font-medium!;
+    font-weight: 500;
   }
 
   tbody tr:last-child td {

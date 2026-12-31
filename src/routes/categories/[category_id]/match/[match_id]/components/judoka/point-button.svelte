@@ -22,10 +22,9 @@
   aria-pressed={active || undefined}
   class={[
     `
-      local-point-btn btn min-w-0 gap-1 px-2 text-[0.8125rem] font-semibold
-      text-inherit
-      sm:gap-1.5 sm:px-3.5 sm:text-sm
-      md:min-h-12 md:px-4 md:text-[0.9375rem]
+      btn min-w-0 gap-1 btn-tatami px-2 text-sm font-semibold text-inherit
+      sm:gap-2 sm:px-3 sm:text-base
+      md:min-h-12 md:px-4 md:text-lg
     `,
     { active },
   ]}
@@ -39,14 +38,3 @@
   {@render children?.()}
 </button>
 {@render shortcut?.()}
-
-<style lang='postcss'>
-  .local-point-btn {
-    border: 1px solid color-mix(in oklab, currentColor 32%, transparent);
-    // background-color: transparent;
-  }
-
-  .local-point-btn:disabled {
-    opacity: 0.35;
-  }
-</style>

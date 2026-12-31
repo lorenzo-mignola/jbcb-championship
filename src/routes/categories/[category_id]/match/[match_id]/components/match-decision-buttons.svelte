@@ -1,6 +1,6 @@
 <script lang='ts'>
-  import Alert from '~icons/ooui/alert';
-  import LogOut from '~icons/ooui/log-out-ltr';
+  import LogOut from '~icons/fluent/sign-out-24-regular';
+  import Alert from '~icons/fluent/warning-24-regular';
 
   import ShidoCard from '#components/shido-card.svelte';
 
@@ -21,10 +21,10 @@
       : 'judoka-white-card',
   ]}
 >
-  <p class='mb-3 text-base font-semibold'>{name}</p>
+  <p class='mb-3 font-semibold'>{name}</p>
   <div class='flex flex-wrap gap-2'>
     <button
-      class='local-decision-btn btn btn-sm gap-2 text-inherit'
+      class='btn btn-sm gap-2 btn-tatami text-inherit'
       type='button'
       onclick={() => applyDirectHansokuMake(type, false)}
     >
@@ -32,7 +32,7 @@
       <span>Hansoku-make</span>
     </button>
     <button
-      class='local-decision-btn btn btn-sm gap-2 text-inherit'
+      class='btn btn-sm gap-2 btn-tatami text-inherit'
       type='button'
       onclick={() => applyDirectHansokuMake(type, true)}
     >
@@ -40,7 +40,7 @@
       <span>Espulsione</span>
     </button>
     <button
-      class='local-decision-btn btn btn-sm gap-2 text-inherit'
+      class='btn btn-sm gap-2 btn-tatami text-inherit'
       type='button'
       onclick={() => applyForfeit(type)}
     >
@@ -49,10 +49,3 @@
     </button>
   </div>
 </div>
-
-<style lang='postcss'>
-  .local-decision-btn {
-    border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
-    background-color: transparent;
-  }
-</style>

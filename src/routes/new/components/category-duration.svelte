@@ -1,7 +1,7 @@
 <script lang='ts'>
   import { Slider } from '@skeletonlabs/skeleton-svelte';
-  import Add from '~icons/ooui/add';
-  import Subtract from '~icons/ooui/subtract';
+  import Add from '~icons/fluent/add-24-regular';
+  import Subtract from '~icons/fluent/subtract-24-regular';
 
   import { durationState } from '#state/category-edit/duration-state.svelte';
   import { formatTimeString } from '#utils/timer-utils';
@@ -56,8 +56,8 @@
     </span>
     <p
       class='
-        rounded-(--radius-base) border border-surface-300-700 bg-subtle px-3
-        py-1.5 text-sm font-semibold tabular-nums
+        rounded-base border border-surface-300-700 bg-subtle px-3 py-2 text-sm
+        font-semibold tabular-nums
       '
     >
       {formatTimeString(durationState.duration)}

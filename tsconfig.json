@@ -8,6 +8,8 @@
       "#remote/*": ["./src/lib/remote/*"],
       "#routes/*": ["./src/routes/*"],
       "#server/categories": ["./src/lib/server/categories/index.ts"],
+      "#server/db/firestore": ["./src/lib/server/db/firestore/index.ts"],
+      "#server/db/in-memory": ["./src/lib/server/db/in-memory/index.ts"],
       "#server/ranking": ["./src/lib/server/ranking/index.ts"],
       "#server/*": ["./src/lib/server/*"],
       "#state/*": ["./src/lib/state/*"],

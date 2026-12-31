@@ -29,7 +29,7 @@
       </Dialog.Trigger>
     {/snippet}
 
-    <Dialog.Description class='text-[0.9375rem] leading-relaxed'>
+    <Dialog.Description class='leading-relaxed'>
       Attualmente sei autenticato con l'email <strong>{user.email}</strong>.
     </Dialog.Description>
 

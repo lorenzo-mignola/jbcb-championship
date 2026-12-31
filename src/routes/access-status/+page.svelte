@@ -63,16 +63,16 @@
 </script>
 
 <div class='
-  mx-auto mt-8 max-w-xl space-y-5 surface-card p-6
+  mx-auto mt-8 max-w-xl space-y-4 surface-card p-6
   sm:p-8
 '>
   <header class='space-y-2'>
     <h1 class='page-title'>{content.title}</h1>
-    <p class='text-[0.9375rem] muted-text'>{content.description}</p>
+    <p class='text-muted'>{content.description}</p>
   </header>
 
   {#if data.email}
-    <p class='text-sm muted-text'>
+    <p class='text-sm text-muted'>
       Account collegato: <strong class='text-surface-950-50'>{data.email}</strong>
     </p>
   {/if}

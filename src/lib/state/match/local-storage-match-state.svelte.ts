@@ -1,32 +1,23 @@
-import type { Category } from '#types/category.type';
 import type { JudokaType, Match } from '#types/match.type';
 
+import type { InitializeArguments, StoredMatchType } from './local-storage-match-helpers';
+
 import { persistLocalStore } from '../utils/persist-local-state.svelte';
+import {
+  DEFAULT_MATCH,
+  getNextMatchInfo,
 
-interface InitializeArguments {
-  category?: Pick<Category, 'name' | 'duration'> & { id: string };
-  isMedalMatch?: boolean;
-  isRepechage: boolean;
-  match?: Match;
-  nextMatch?: Match;
-  phaseLabel?: string;
-}
+  resolveMatchType,
 
-const defaultMatch: Match = {
-  blue: undefined,
-  finalTime: null,
-  goldenScore: null,
-  id: '',
-  white: undefined,
-};
+} from './local-storage-match-helpers';
 
 class LocalStorageMatchState {
-  #localStorageMatch = persistLocalStore<Match>('jbcb-championship-match', defaultMatch);
+  #localStorageMatch = persistLocalStore<Match>('jbcb-championship-match', DEFAULT_MATCH);
   #localStorageCategoryName = persistLocalStore('jbcb-championship-category-name', '');
   #localStorageTime = persistLocalStore('jbcb-championship-time', 0);
   #localStorageOsaekomi = persistLocalStore('jbcb-championship-osaekomi', 0);
   #localStorageGoldenScore = persistLocalStore('jbcb-championship-golden-score', false);
-  #localStorageMatchType = persistLocalStore<null | 'medal' | 'repechage'>(
+  #localStorageMatchType = persistLocalStore<StoredMatchType>(
     'jbcb-championship-match-type',
     null,
   );
@@ -35,7 +26,7 @@ class LocalStorageMatchState {
 
   #localStorageNextMatch = persistLocalStore<Pick<Match, 'white' | 'blue' | 'id'>>(
     'jbcb-championship-next-match',
-    defaultMatch,
+    DEFAULT_MATCH,
   );
 
   #localStorageOsaekomiType = persistLocalStore<JudokaType | ''>(
@@ -106,8 +97,8 @@ class LocalStorageMatchState {
   }
 
   resetStorageMatch() {
-    this.#localStorageMatch.current = defaultMatch;
-    this.#localStorageNextMatch.current = defaultMatch;
+    this.#localStorageMatch.current = DEFAULT_MATCH;
+    this.#localStorageNextMatch.current = DEFAULT_MATCH;
     this.#localStorageCategoryName.current = '';
     this.#localStorageTime.current = 0;
     this.#localStorageOsaekomi.current = 0;
@@ -128,34 +119,10 @@ class LocalStorageMatchState {
     if (match) {
       this.#localStorageMatch.current = match;
     }
-    this.#localStorageMatchType.current = this.#getMatchType(isMedalMatch, isRepechage);
+    this.#localStorageMatchType.current = resolveMatchType(isMedalMatch, isRepechage);
     this.#localStoragePhaseLabel.current = phaseLabel ?? '';
     this.#localStorageCategoryName.current = category?.name || '';
-    this.#localStorageNextMatch.current = this.#getMatchInfo(nextMatch);
-  }
-
-  #getMatchInfo(nextMatch: Match | undefined) {
-    if (!nextMatch) {
-      return {
-        id: '',
-      };
-    }
-
-    return {
-      blue: nextMatch.blue,
-      id: nextMatch.id,
-      white: nextMatch.white,
-    };
-  }
-
-  #getMatchType(isMedalMatch: boolean | undefined, isRepechage: boolean) {
-    if (isMedalMatch) {
-      return 'medal';
-    }
-    if (isRepechage) {
-      return 'repechage';
-    }
-    return null;
+    this.#localStorageNextMatch.current = getNextMatchInfo(nextMatch);
   }
 }
 

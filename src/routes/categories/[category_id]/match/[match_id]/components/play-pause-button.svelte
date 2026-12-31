@@ -1,6 +1,6 @@
 <script lang='ts'>
-  import Stop from '~icons/ooui/pause';
-  import Play from '~icons/ooui/play';
+  import Stop from '~icons/fluent/pause-24-filled';
+  import Play from '~icons/fluent/play-24-filled';
   import { onDestroy } from 'svelte';
 
   import TimerShortcut from '#components/shortcuts/timer-shortcut.svelte';
@@ -25,9 +25,8 @@
     : 'Hajime (avvia cronometro)'}
   class={[
     `
-      btn flex min-h-14 w-full items-center justify-center
-      rounded-(--radius-container)
-      md:min-h-17
+      btn min-h-14 w-full rounded-container
+      md:min-h-16
     `,
     {
       play: !timerState.isPlaying,

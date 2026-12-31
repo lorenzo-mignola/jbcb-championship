@@ -2,7 +2,7 @@ import type { CategoryStore } from '#server/db/store';
 import type { Category } from '#types/category.type';
 import type { CategoryInput } from '#types/remote-inputs';
 
-import { firestoreCategoryStore } from '#server/db/firestore-store';
+import { firestoreCategoryStore } from '#server/db/firestore';
 import { InvalidOperationError, NotFoundError } from '#server/errors';
 import { normalizeDoubleBronze } from '#types/category-rules';
 

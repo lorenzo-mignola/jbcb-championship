@@ -1,8 +1,8 @@
 <script lang='ts'>
   import type { Snippet } from 'svelte';
 
-  import Check from '~icons/ooui/check';
-  import Close from '~icons/ooui/close';
+  import Check from '~icons/fluent/checkmark-24-regular';
+  import Close from '~icons/fluent/dismiss-24-regular';
 
   import MoveButton from '#components/move-button.svelte';
 
@@ -41,15 +41,15 @@
 </script>
 
 <span class='flex min-w-0 flex-auto flex-col'>
-  <span class='truncate text-base font-medium'>{athlete.name}</span>
+  <span class='truncate text-lg font-medium'>{athlete.name}</span>
   {#if athlete.club}
-    <span class='truncate text-sm muted-text'>{athlete.club}</span>
+    <span class='truncate text-sm text-muted'>{athlete.club}</span>
   {/if}
 </span>
 
 <span class='flex shrink-0 items-center gap-2'>
   <div class='flex items-center gap-2'>
-    <span class='text-sm muted-text'>Peso:</span>
+    <span class='text-sm text-muted'>Peso:</span>
     {#if canCheckWeight && resolvedCategoryId}
       <WeightCheckActions
         categoryId={resolvedCategoryId}
@@ -73,7 +73,7 @@
         '
       />
     {:else}
-      <span class='text-sm muted-text'>Non controllato</span>
+      <span class='text-sm text-muted'>Non controllato</span>
     {/if}
   </div>
 
@@ -83,10 +83,7 @@
   {#if iconAction !== null}
     <button
       aria-label={iconActionTitle}
-      class='
-        btn-icon btn-icon-sm preset-outlined-error-500
-        *:pointer-events-none
-      '
+      class='btn-icon btn-icon-sm preset-outlined-error-500'
       title={iconActionTitle}
       type='button'
       onclick={() => iconAction?.(athlete.id)}

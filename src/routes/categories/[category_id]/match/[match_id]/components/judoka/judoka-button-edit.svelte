@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import Subtract from '~icons/ooui/subtract';
+  import Subtract from '~icons/fluent/subtract-24-regular';
 
   import type { JudokaType, MatchJudoka } from '#types/match.type';
 

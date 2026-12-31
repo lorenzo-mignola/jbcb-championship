@@ -1,7 +1,7 @@
 <script lang='ts'>
   import { Accordion } from '@skeletonlabs/skeleton-svelte';
-  import Alert from '~icons/ooui/alert';
-  import Home from '~icons/ooui/home';
+  import Home from '~icons/fluent/home-24-regular';
+  import Alert from '~icons/fluent/warning-24-regular';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
 
@@ -23,9 +23,9 @@
     <span
       aria-hidden='true'
       class='
-        inline-flex size-12 items-center justify-center rounded-full bg-error-50
-        text-error-600
-        dark:bg-error-950 dark:text-error-300
+        inline-flex size-12 items-center justify-center rounded-full
+        bg-error-50-950 text-error-600
+        dark:text-error-300
       '
     >
       <Alert class='size-6' />
@@ -42,7 +42,7 @@
           Dettagli tecnici
         </Accordion.ItemTrigger>
         <Accordion.ItemContent class='
-          border-t border-surface-200-800 px-4 py-3 text-sm muted-text
+          border-t border-surface-200-800 px-4 py-3 text-sm text-muted
         '>
           {displayMessage}
         </Accordion.ItemContent>

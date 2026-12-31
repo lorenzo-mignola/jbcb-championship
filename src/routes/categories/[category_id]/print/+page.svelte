@@ -17,7 +17,7 @@
 </script>
 
 <div class='
-  mb-10
+  mb-6
   print:hidden
 '>
   <PrintButton />

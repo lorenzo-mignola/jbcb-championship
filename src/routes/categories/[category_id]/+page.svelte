@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import Previous from '~icons/ooui/previous-ltr';
+  import Previous from '~icons/fluent/arrow-left-24-regular';
   import { resolve } from '$app/paths';
 
   import AthleteList from '#components/athlete-list/athlete-list.svelte';
@@ -39,7 +39,7 @@
       class='back-link'
       href={`${resolve('/categories')}?tournament=${tournamentState.tournament}`}
     >
-      <Previous aria-hidden='true' class='size-3.5' />
+      <Previous aria-hidden='true' class='size-4' />
       <span>Categorie</span>
     </a>
   </nav>

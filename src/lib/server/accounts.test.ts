@@ -23,7 +23,7 @@ import {
   createInMemoryAccountStore,
   createInMemoryAuthUserLookup,
   createInMemorySessionRevoker,
-} from './db/in-memory-store';
+} from './db/in-memory';
 import { InvalidOperationError, NotFoundError } from './errors';
 
 const FIXED_NOW = () => '2026-12-31T12:00:00.000Z';

@@ -13,7 +13,7 @@
   type='button'
   onclick={applyDoubleHansokuMake}
 >
-  <span class='inline-flex items-center gap-0.5'>
+  <span class='inline-flex items-center gap-1'>
     <ShidoCard testId={null} type='red' />
     <ShidoCard testId={null} type='red' />
   </span>

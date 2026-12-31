@@ -86,7 +86,7 @@
         </Listbox.Content>
       </Listbox>
     {:else}
-      <p class='py-4 text-center text-sm muted-text'>
+      <p class='py-4 text-center text-sm text-muted'>
         Nessuna altra categoria non iniziata disponibile
       </p>
     {/if}

@@ -16,9 +16,9 @@
       src='/android-chrome-192x192.png'
       width='80'
     />
-    <div class='space-y-1.5'>
+    <div class='space-y-2'>
       <h1 class='page-title'>Accedi</h1>
-      <p class='text-sm muted-text'>
+      <p class='text-sm text-muted'>
         Autenticati con un account Google autorizzato per gestire il torneo.
       </p>
     </div>

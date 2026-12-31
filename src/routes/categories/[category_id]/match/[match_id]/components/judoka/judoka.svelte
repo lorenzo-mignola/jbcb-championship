@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import Edit from '~icons/ooui/edit';
+  import Edit from '~icons/fluent/edit-24-regular';
 
   import { judokaPointsState } from '#state/match/judoka-points-state.svelte';
   import { matchState } from '#state/match/match-state.svelte';
@@ -61,8 +61,8 @@
   <hr />
   <div
     class='
-      grid grid-cols-3 gap-1.5
-      sm:flex sm:flex-wrap sm:items-center sm:gap-2
+      grid grid-cols-3 gap-2
+      sm:flex sm:flex-wrap sm:items-center
     '
   >
     <div class='contents' data-testid='points-container'>
@@ -79,7 +79,7 @@
         aria-pressed={edit}
         class={[
           `
-            local-edit-btn btn min-w-0 justify-center px-2 text-inherit
+            btn min-w-0 btn-tatami px-2 text-inherit
             sm:ml-auto sm:w-11 sm:px-0
             md:min-h-12 md:w-12
           `,
@@ -95,20 +95,3 @@
     {/if}
   </div>
 </div>
-
-<style lang='postcss'>
-  .local-winner {
-    border: 4px solid var(--color-warning-500) !important;
-    box-shadow: 0 0 0 1px var(--color-warning-500);
-  }
-
-  .local-loser {
-    opacity: 0.38;
-    filter: grayscale(0.35);
-  }
-
-  .local-edit-btn {
-    border: 1px solid color-mix(in oklab, currentColor 32%, transparent);
-    background-color: transparent;
-  }
-</style>

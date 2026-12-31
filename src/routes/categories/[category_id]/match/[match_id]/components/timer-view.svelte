@@ -31,8 +31,8 @@
         md:gap-8
       `
       : `
-        min-h-18 gap-2.5 py-2
-        sm:gap-5
+        min-h-18 gap-3 py-2
+        sm:gap-6
       `,
   ]}
   data-testid='timer'
@@ -47,13 +47,13 @@
     class={[
       `
         col-start-2 justify-self-center text-timer leading-none font-bold
-        tracking-[-0.02em]
+        tracking-tight
       `,
       view
         ? 'local-view-timer'
         : `
-          text-[2.5rem]
-          sm:text-[3.5rem]
+          text-4xl
+          sm:text-6xl
         `,
     ]}
   >
@@ -69,10 +69,10 @@
             text-warning-950
           `,
           view
-            ? 'local-view-gs px-4 py-1.5'
+            ? 'local-view-gs px-4 py-2'
             : `
               px-3 py-1 text-sm
-              sm:px-3.5 sm:text-base
+              sm:px-4 sm:text-base
             `,
         ]}
         data-testid='golden-score-badge'
@@ -90,7 +90,7 @@
   </div>
 </div>
 
-<style lang='postcss'>
+<style>
   .local-view-timer {
     font-size: clamp(3.5rem, 10.5vw, 7.5rem);
   }

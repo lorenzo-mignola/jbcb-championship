@@ -29,7 +29,7 @@
     {#each matches as match, index (match.id)}
       <tr>
         <MatchRow judoka={match.white} winner={match.winner === 'white'} />
-        <td class='local-time text-center' rowspan='2'
+        <td class='text-center align-middle' rowspan='2'
         >{formatWithDuration(match.finalTime, match.goldenScore)}</td
         >
       </tr>
@@ -37,22 +37,8 @@
         <MatchRow judoka={match.blue} winner={match.winner === 'blue'} />
       </tr>
       {#if index !== matches.length - 1}
-        <tr class='local-spacer'></tr>
+        <tr class='h-3'></tr>
       {/if}
     {/each}
   </tbody>
 </table>
-
-<style lang='postcss'>
-  .local-time {
-    vertical-align: middle;
-  }
-  .local-spacer {
-    height: 10px;
-  }
-
-  td,
-  th {
-    padding: 0.5rem !important;
-  }
-</style>

@@ -10,7 +10,7 @@ import {
   getCategory,
   getNotStartedCategories,
 } from '#server/categories';
-import { createInMemoryCategoryStore } from '#server/db/in-memory-store';
+import { createInMemoryCategoryStore } from '#server/db/in-memory';
 import { InvalidOperationError, NotFoundError } from '#server/errors';
 import { saveMatch } from '#server/matches';
 

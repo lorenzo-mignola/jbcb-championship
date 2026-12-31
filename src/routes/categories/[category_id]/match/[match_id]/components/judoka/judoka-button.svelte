@@ -44,7 +44,7 @@
 
 <PointButton action={ippon} disabled={disableButton}>
   <RaisedHand aria-hidden='true' class='
-    size-4.5 shrink-0
+    size-4 shrink-0
     sm:size-5
   ' />
   <span>Ippon</span>
@@ -55,7 +55,7 @@
 
 <PointButton action={wazari} disabled={disableButton}>
   <PalmDownHand aria-hidden='true' class='
-    size-4.5 shrink-0
+    size-4 shrink-0
     sm:size-5
   ' />
   <span>Waza-ari</span>
@@ -66,7 +66,7 @@
 
 <PointButton action={yuko} disabled={disableButton}>
   <PalmDownHand aria-hidden='true' class='
-    size-4.5 shrink-0 rotate-45
+    size-4 shrink-0 rotate-45
     sm:size-5
   ' />
   <span>Yuko</span>
@@ -77,7 +77,7 @@
 
 <PointButton action={shido} disabled={end}>
   <IndexPointingUp aria-hidden='true' class='
-    size-4.5 shrink-0 rotate-270
+    size-4 shrink-0 rotate-270
     sm:size-5
   ' />
   <span>Shido</span>
@@ -88,7 +88,7 @@
 
 <PointButton action={oasekomi} active={isOsaekomi} disabled={disableOsaekomi}>
   <RaisedBackOfHand aria-hidden='true' class='
-    size-4.5 shrink-0 rotate-180
+    size-4 shrink-0 rotate-180
     sm:size-5
   ' />
   <span>

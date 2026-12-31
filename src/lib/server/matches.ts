@@ -8,7 +8,7 @@ import type {
 import type { Match } from '#types/match.type';
 
 import { advanceCategory, getPendingMatches } from '#server/categories';
-import { firestoreCategoryStore } from '#server/db/firestore-store';
+import { firestoreCategoryStore } from '#server/db/firestore';
 import { NotFoundError } from '#server/errors';
 
 export interface MatchPhase {

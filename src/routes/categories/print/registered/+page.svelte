@@ -1,5 +1,7 @@
 <script lang='ts'>
+  import Previous from '~icons/fluent/arrow-left-24-regular';
   import { browser } from '$app/env';
+  import { resolve } from '$app/paths';
   import { onMount } from 'svelte';
 
   import AthleteList from '#components/athlete-list/athlete-list.svelte';
@@ -17,16 +19,28 @@
   });
 </script>
 
-<div class='mb-10 flex justify-between'>
-  <h1 class='h1'>Categorie</h1>
-  <PrintButton />
-</div>
-{#each data.categories as category (category.id)}
-  <div class='mb-12 break-inside-avoid-page'>
-    <h2 class='mb-2 h2 font-bold'>{category.name}</h2>
-    <p>Judoka iscritti: {category.athletes.length}</p>
-    <p>Durata incontro: {formatTimeString(category.duration)}</p>
-    <p>Tipologia di categoria: {typeToLabel[category.type]}</p>
-    <AthleteList athletes={category.athletes} />
+<div class='space-y-6'>
+  <nav aria-label='Navigazione' class='print:hidden'>
+    <a class='back-link' href={resolve('/print')}>
+      <Previous aria-hidden='true' class='size-4' />
+      <span>Stampa</span>
+    </a>
+  </nav>
+
+  <header class='flex flex-wrap items-center justify-between gap-3'>
+    <h1 class='page-title'>Categorie</h1>
+    <PrintButton />
+  </header>
+
+  <div class='space-y-8'>
+    {#each data.categories as category (category.id)}
+      <div class='break-inside-avoid-page space-y-2'>
+        <h2 class='section-heading'>{category.name}</h2>
+        <p>Judoka iscritti: {category.athletes.length}</p>
+        <p>Durata incontro: {formatTimeString(category.duration)}</p>
+        <p>Tipologia di categoria: {typeToLabel[category.type]}</p>
+        <AthleteList athletes={category.athletes} />
+      </div>
+    {/each}
   </div>
-{/each}
+</div>

@@ -21,8 +21,8 @@
         view
           ? 'local-view-name'
           : `
-            text-[1.375rem]
-            md:text-[1.75rem]
+            text-xl
+            md:text-3xl
           `,
       ]}
     >
@@ -34,7 +34,7 @@
           'truncate font-normal opacity-75',
           view
             ? 'local-view-club mt-1'
-            : 'mt-0.5 text-[0.8125rem]',
+            : 'mt-1 text-sm',
         ]}
         data-testid='judoka-club'
       >
@@ -45,7 +45,7 @@
 
   {#if athlete}
     <span class='
-      inline-flex shrink-0 items-center gap-2.5
+      inline-flex shrink-0 items-center gap-3
       md:gap-4
     '>
       {#if athlete.shido > 0}
@@ -54,7 +54,7 @@
             'inline-flex items-center gap-1',
             view
               ? 'local-view-shido'
-              : 'text-[1.35rem]',
+              : 'text-xl',
           ]}
         >
           {#if athlete.shido === 3}
@@ -71,7 +71,10 @@
           'text-timer leading-none font-bold',
           view
             ? 'local-view-score'
-            : 'local-match-score',
+            : `
+              score-digits text-3xl
+              md:text-4xl
+            `,
         ]}
         data-testid='judoka-score'
       >
@@ -81,19 +84,7 @@
   {/if}
 </div>
 
-<style lang='postcss'>
-  .local-match-score {
-    font-size: 1.75rem;
-    letter-spacing: 0.25em;
-    margin-right: -0.25em;
-  }
-
-  @media (min-width: 768px) {
-    .local-match-score {
-      font-size: 2.25rem;
-    }
-  }
-
+<style>
   .local-view-name {
     font-size: clamp(2rem, 5.2vw, 4.75rem);
     line-height: 1.05;

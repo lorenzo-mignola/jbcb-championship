@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import Trash from '~icons/ooui/trash';
+  import Trash from '~icons/fluent/delete-24-regular';
 
   import AthleteList from '#components/athlete-list/athlete-list.svelte';
   import { athletesState } from '#state/category-edit/athletes-state.svelte';

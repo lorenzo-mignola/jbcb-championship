@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import Pause from '~icons/ooui/pause';
+  import Pause from '~icons/fluent/pause-24-filled';
 
   import type { JudokaType } from '#types/match.type';
 
@@ -56,11 +56,11 @@
   class={[
     'inline-flex flex-col items-center justify-center text-center leading-tight',
     type === 'blue'
-      ? 'judoka-blue border border-(--color-judoka-blue-border)'
-      : 'judoka-white border-[1.5px] border-(--color-judoka-white-border)',
+      ? 'judoka-blue border-2 border-judoka-blue-border'
+      : 'judoka-white border-2 border-judoka-white-border',
     view
-      ? 'local-view-osaekomi rounded-(--radius-container) px-5 py-2'
-      : 'min-w-21 rounded-(--radius-base) px-3 py-1.5',
+      ? 'local-view-osaekomi rounded-container px-4 py-2'
+      : 'min-w-20 rounded-base px-3 py-2',
   ]}
   data-testid={`timer-osaekomi-${type}`}
 >
@@ -69,7 +69,7 @@
       'font-semibold whitespace-nowrap opacity-80',
       view
         ? 'local-view-osaekomi-label'
-        : 'text-[0.6875rem]',
+        : 'text-xs',
     ]}
   >
     Osae-komi
@@ -79,17 +79,17 @@
       'text-timer leading-none font-bold',
       view
         ? 'local-view-osaekomi-num'
-        : 'text-[1.375rem]',
+        : 'text-2xl',
     ]}
   >
     {timer}
   </span>
 </div>
 
-<style lang='postcss'>
+<style>
   .local-view-osaekomi {
     min-width: clamp(6rem, 11vw, 9.5rem);
-    gap: 0.2rem;
+    gap: 0.25rem;
   }
 
   .local-view-osaekomi-label {

@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import Printer from '~icons/ooui/printer';
+  import Printer from '~icons/fluent/print-24-regular';
 </script>
 
 <div class='print:hidden'>

@@ -2,7 +2,7 @@
   import type { Snippet } from 'svelte';
 
   import { Listbox, useListCollection } from '@skeletonlabs/skeleton-svelte';
-  import Search from '~icons/ooui/search';
+  import Search from '~icons/fluent/search-24-regular';
 
   import type { AthleteListItem } from './athlete-list-item.type';
 
@@ -59,21 +59,21 @@
   const groupedAthletes = $derived(collection.group());
 </script>
 
-<Listbox class='w-full space-y-5' {collection} selectOnHighlight={false} value={[]}>
+<Listbox class='w-full space-y-4' {collection} selectOnHighlight={false} value={[]}>
   {#if title}
     <Listbox.Label class='block page-title'>{@render title()}</Listbox.Label>
   {/if}
-  <div class='sticky top-14 z-10 bg-surface-50-950/95 py-2 backdrop-blur-xs'>
+  <div class='sticky top-16 z-10 bg-surface-50-950/95 py-2 backdrop-blur-xs'>
     <div class='relative'>
       <Search
         aria-hidden='true'
         class='
-          pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2
-          muted-text
+          pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2
+          text-muted
         '
       />
       <Listbox.Input
-        class='input w-full pl-10'
+        class='input pl-10'
         placeholder='Cerca...'
         value={query}
         oninput={event => (query = event.currentTarget.value)}
@@ -106,7 +106,7 @@
         </ul>
       </Listbox.ItemGroup>
     {:else}
-      <p class='surface-card px-4 py-8 text-center text-sm muted-text'>
+      <p class='surface-card px-4 py-8 text-center text-sm text-muted'>
         Nessun judoka trovato
       </p>
     {/each}

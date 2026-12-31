@@ -1,25 +1,20 @@
-import { ascend, descend, eqBy, groupWith, sort } from 'ramda';
-
 import type { RankingAthlete } from '#types/category.type';
 import type { Judoka } from '#types/judoka.type';
 import type { JudokaType, Match, MatchJudoka, WinReason } from '#types/match.type';
 
 import { getOpponentType, isJudokaWinner } from '#utils/judoka-utils';
 
-interface AthleteStanding {
-  evaluationPoint: number;
-  id: string;
-  matchPoint: number;
-  opponentWin: string[];
-  remainingTimeInWin: number;
-  shido: number;
-}
+import type { AthleteStanding } from './ranking-tie-breakers';
+
+import { groupByKey, resolveTieGroup } from './ranking-tie-breakers';
 
 interface EvaluationPointOptions {
   isWinner?: boolean;
   opponentShido?: number;
   winReason?: WinReason;
 }
+
+const SIDES: readonly JudokaType[] = ['white', 'blue'];
 
 export function getEvaluationPoint(
   judoka?: MatchJudoka | null,
@@ -58,62 +53,6 @@ function getMatchShidoForJudoka(
     return 3;
   }
   return judoka.shido;
-}
-
-const SIDES: readonly JudokaType[] = ['white', 'blue'];
-
-function groupByKey<T>(
-  items: T[],
-  getKey: (item: T) => number,
-  direction: 'asc' | 'desc',
-): T[][] {
-  const comparator = direction === 'desc'
-    ? descend(getKey)
-    : ascend(getKey);
-
-  return groupWith(eqBy(getKey), sort(comparator, items));
-}
-
-function partitionByDirectComparison(group: AthleteStanding[]): AthleteStanding[][] {
-  if (group.length !== 2) {
-    return [group];
-  }
-
-  const ids = new Set(group.map(a => a.id));
-  const headToHeadWins = (athlete: AthleteStanding) =>
-    athlete.opponentWin.filter(opponentId => ids.has(opponentId)).length;
-
-  const partitioned = groupByKey(group, headToHeadWins, 'desc');
-  return partitioned.length > 1
-    ? partitioned
-    : [group];
-}
-
-function resolveTieGroup(group: AthleteStanding[]): AthleteStanding[][] {
-  if (group.length <= 1) {
-    return [group];
-  }
-
-  // 3. Direct comparison (resolves 2-way ties and non-cyclic multi-way ties)
-  const byDirect = partitionByDirectComparison(group);
-  if (byDirect.length > 1) {
-    return byDirect.flatMap(subGroup => resolveTieGroup(subGroup));
-  }
-
-  // 4. Lowest accumulated Shido
-  const byShido = groupByKey(group, a => a.shido, 'asc');
-  if (byShido.length > 1) {
-    return byShido.flatMap(subGroup => resolveTieGroup(subGroup));
-  }
-
-  // 5. Shortest total winning contest time (equivalent to highest remainingTimeInWin)
-  const byTime = groupByKey(group, a => a.remainingTimeInWin, 'desc');
-  if (byTime.length > 1) {
-    return byTime.flatMap(subGroup => resolveTieGroup(subGroup));
-  }
-
-  // Unresolved tie after all IJF Sec. 2.5.5.1 criteria -> equal placing (ex-aequo)
-  return [group];
 }
 
 export function getRankingPool(matches: Match[], athletes: Judoka[]): RankingAthlete[] {

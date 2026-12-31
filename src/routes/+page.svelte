@@ -1,10 +1,9 @@
 <script lang='ts'>
-  import Add from '~icons/ooui/add';
-  import CheckAll from '~icons/ooui/check-all';
-  import ListBullet from '~icons/ooui/list-bullet-ltr';
-  import NewWindow from '~icons/ooui/new-window-ltr';
-  import Printer from '~icons/ooui/printer';
-  import Settings from '~icons/ooui/settings';
+  import Add from '~icons/fluent/add-24-regular';
+  import Printer from '~icons/fluent/print-24-regular';
+  import CheckAll from '~icons/fluent/scales-24-regular';
+  import Settings from '~icons/fluent/settings-24-regular';
+  import ListBullet from '~icons/fluent/text-bullet-list-24-regular';
   import { resolve } from '$app/paths';
 
   import Card from '#components/card.svelte';
@@ -14,17 +13,16 @@
 </script>
 
 <div class='space-y-6'>
-  <header class='flex flex-wrap items-center justify-between gap-3'>
-    <h1 class='page-title'>Gestione torneo</h1>
+  <header class='flex flex-wrap items-center justify-end gap-3'>
     <a
       class='
-        pill-neutral no-underline transition-colors
-        hover:border-(--brand-bg) hover:no-underline
+        pill-neutral transition-colors
+        hover:border-brand hover:no-underline
       '
       href={resolve('/settings')}
       title='Cambia torneo attivo'
     >
-      <span class='font-medium muted-text'>Torneo:</span>
+      <span class='font-medium text-muted'>Torneo:</span>
       <span class='font-semibold'>
         {tournamentState.tournament || 'Non configurato'}
       </span>
@@ -33,7 +31,7 @@
 
   <div class='
     grid grid-cols-1 gap-4
-    md:grid-cols-2
+    md:grid-cols-2 md:gap-6
   '>
     <Card
       description='Configura una nuova divisione con judoka, durata e formato di gara.'
@@ -85,15 +83,6 @@
     <a class='btn preset-outlined-surface-300-700' href={resolve('/settings')}>
       <Settings aria-hidden='true' />
       <span>Impostazioni</span>
-    </a>
-    <a
-      class='btn preset-outlined-surface-300-700'
-      href={resolve('/view')}
-      rel='noopener noreferrer'
-      target='_blank'
-    >
-      <NewWindow aria-hidden='true' />
-      <span>Apri schermata pubblico</span>
     </a>
   </div>
 </div>
