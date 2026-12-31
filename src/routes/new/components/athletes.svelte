@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import AthleteList from '#components/athlete-list.svelte';
+  import AthleteList from '#components/athlete-list/athlete-list.svelte';
   import Delete from '#icons/delete.svelte';
   import { athletesState } from '#state/category-edit/athletes-state.svelte';
 

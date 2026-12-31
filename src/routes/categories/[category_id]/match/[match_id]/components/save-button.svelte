@@ -71,10 +71,10 @@
 </script>
 
 <button
-  class='
-    mt-5 btn flex w-full items-end preset-filled-secondary-500 p-5 text-2xl
-  '
-  class:hidden={!winner}
+  class={[
+    'mt-5 btn flex w-full items-end preset-filled-secondary-500 p-5 text-2xl',
+    { hidden: !winner },
+  ]}
   disabled={loading}
   type='button'
   onclick={(e) => {

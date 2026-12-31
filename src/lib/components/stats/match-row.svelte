@@ -9,7 +9,7 @@
   const { judoka, winner }: Props = $props();
 </script>
 
-<td class:font-extrabold={winner}>{judoka?.name ?? '-'}</td>
+<td class={{ 'font-extrabold': winner }}>{judoka?.name ?? '-'}</td>
 <td class='text-center'>{judoka?.ippon || ''}</td>
 <td class='text-center'>{judoka?.wazari || ''}</td>
 <td class='text-center'>{judoka?.yuko || ''}</td>

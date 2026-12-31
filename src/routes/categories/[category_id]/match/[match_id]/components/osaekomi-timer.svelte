@@ -37,15 +37,24 @@
 </script>
 
 <div
-  class='my-2 card p-2 text-center shadow-md'
-  class:judoka-blue={type === 'blue'}
-  class:judoka-white={type === 'white'}
+  class={[
+    'my-2 card p-2 text-center shadow-md',
+    {
+      'judoka-blue': type === 'blue',
+      'judoka-white': type === 'white',
+    },
+  ]}
   data-testid={`timer-osaekomi-${type}`}
 >
   {#if !view}
     Osae-komi
   {/if}
-  <p class='text-timer text-xl' class:local-view={view}>{timer}</p>
+  <p
+    class={[
+      'text-timer text-xl',
+      { 'local-view': view },
+    ]}
+  >{timer}</p>
 </div>
 
 {#if osaekomiState.isPlaying}

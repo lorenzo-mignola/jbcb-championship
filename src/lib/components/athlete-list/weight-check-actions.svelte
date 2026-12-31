@@ -46,9 +46,10 @@
     aria-pressed={weightOk === false}
     class={[
       'btn-icon border-2 border-transparent text-gray-500 opacity-100!',
-      weightOk === false
-        ? 'bg-red-600 text-white'
-        : 'hover:border-red-600 hover:text-red-600',
+      {
+        'bg-red-600 text-white': weightOk === false,
+        'hover:border-red-600 hover:text-red-600': weightOk !== false,
+      },
     ]}
     disabled={pending || weightOk === false}
     title='Peso non ok'
@@ -63,9 +64,10 @@
     aria-pressed={weightOk === true}
     class={[
       'btn-icon border-2 border-transparent text-gray-500 opacity-100!',
-      weightOk === true
-        ? 'bg-green-700 text-white'
-        : 'hover:border-green-700 hover:text-green-700',
+      {
+        'bg-green-700 text-white': weightOk === true,
+        'hover:border-green-700 hover:text-green-700': weightOk !== true,
+      },
     ]}
     disabled={pending || weightOk === true}
     title='Peso ok'

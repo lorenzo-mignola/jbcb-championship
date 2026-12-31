@@ -20,13 +20,17 @@
 </script>
 
 <button
-  class='
-    btn flex w-full justify-center preset-filled p-4 text-4xl text-white
-    md:text-8xl
-    dark:text-gray-100
-  '
-  class:play={!timerState.isPlaying}
-  class:stop={timerState.isPlaying}
+  class={[
+    `
+      btn flex w-full justify-center preset-filled p-4 text-4xl text-white
+      md:text-8xl
+      dark:text-gray-100
+    `,
+    {
+      play: !timerState.isPlaying,
+      stop: timerState.isPlaying,
+    },
+  ]}
   data-testid='play-pause'
   {disabled}
   type='button'

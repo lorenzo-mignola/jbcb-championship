@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { markWeightCheckedCommand } from '#remote/judoka.remote';
 import { toaster } from '#state/utils/toaster-state';
 
-import AthleteList from '../athlete-list.svelte';
+import AthleteList from '../athlete-list/athlete-list.svelte';
 
 vi.mock('$app/navigation', () => ({
   refreshAll: vi.fn(),

@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import AthleteList from '#components/athlete-list.svelte';
+  import AthleteList from '#components/athlete-list/athlete-list.svelte';
 
   const { data } = $props();
 </script>

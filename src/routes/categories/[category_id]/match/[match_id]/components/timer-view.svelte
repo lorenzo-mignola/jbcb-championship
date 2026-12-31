@@ -27,13 +27,13 @@
     <OsaekomiTimer {timer} type={oseakomiType} {view} />
   {/if}
   <div
-    class='
-      text-timer my-5 w-full p-4 text-center text-4xl font-bold
-      md:text-5xl
-    '
-    class:my-1!={view}
-    class:p-2!={view}
-    class:text-9xl!={view}
+    class={[
+      `
+        text-timer my-5 w-full p-4 text-center text-4xl font-bold
+        md:text-5xl
+      `,
+      { 'my-1! p-2! text-9xl!': view },
+    ]}
   >
     {String(min).padStart(2, '0')}:{String(sec).padStart(2, '0')}
   </div>

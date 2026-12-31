@@ -2,7 +2,7 @@
   import { browser } from '$app/env';
   import { onMount } from 'svelte';
 
-  import AthleteList from '#components/athlete-list.svelte';
+  import AthleteList from '#components/athlete-list/athlete-list.svelte';
   import PrintButton from '#components/print-button.svelte';
   import { typeToLabel } from '#state/category-edit/category-type-state.svelte';
   import { isMobile } from '#utils/mobile';

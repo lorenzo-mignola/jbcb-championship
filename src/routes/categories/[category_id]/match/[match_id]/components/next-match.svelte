@@ -11,20 +11,22 @@
 
 {#if nextMatch && nextMatch.id}
   <div
-    class='
-      mb-4 card preset-outlined p-2 wrap-break-word
-      md:mb-0
-    '
-    class:text-5xl={view}
+    class={[
+      `
+        mb-4 card preset-outlined p-2 wrap-break-word
+        md:mb-0
+      `,
+      { 'text-5xl': view },
+    ]}
     data-testid='next-match'
   >
     <p>Prossimo incontro</p>
-    <p class:text-5xl={view} class:text-sm={!view}>
+    <p class={{ 'text-5xl': view, 'text-sm': !view }}>
       <b>{nextMatch.white?.name}</b> - <b>{nextMatch?.blue?.name}</b>
     </p>
   </div>
 {:else}
-  <div class:local-spacerView={view}></div>
+  <div class={{ 'local-spacerView': view }}></div>
 {/if}
 
 <style lang='postcss'>

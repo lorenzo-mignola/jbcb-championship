@@ -10,9 +10,13 @@
 </script>
 
 <div
-  class='rounded-md p-4 shadow-md'
-  class:judoka-blue={type === 'blue'}
-  class:judoka-white={type === 'white'}
+  class={[
+    'rounded-md p-4 shadow-md',
+    {
+      'judoka-blue': type === 'blue',
+      'judoka-white': type === 'white',
+    },
+  ]}
 >
   <p class='mb-3 text-lg font-semibold'>{name}</p>
   <div class='flex flex-wrap gap-2'>

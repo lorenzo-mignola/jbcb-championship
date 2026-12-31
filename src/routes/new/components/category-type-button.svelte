@@ -24,8 +24,10 @@
 </script>
 
 <button
-  class='m-1 btn w-full preset-filled py-2'
-  class:active={categoryTypeState.type === value}
+  class={[
+    'm-1 btn w-full preset-filled py-2',
+    { active: categoryTypeState.type === value },
+  ]}
   {disabled}
   type='button'
   onclick={(e) => {

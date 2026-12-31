@@ -53,7 +53,11 @@
             openMatch(event, match.id);
           }}
         >
-          <td class='judoka-white' class:font-extrabold={match.winner === 'white'}
+          <td
+            class={[
+              'judoka-white',
+              { 'font-extrabold': match.winner === 'white' },
+            ]}
           >{match.white?.name ?? '-'}</td
           >
           <td class='judoka-white'>{match.white?.ippon || ''}</td>
@@ -64,7 +68,11 @@
           <td class='judoka-blue'>{match.blue?.wazari || ''}</td>
           <td class='judoka-blue'>{match.blue?.yuko || ''}</td>
           <td class='judoka-blue'>{match.blue?.shido || ''}</td>
-          <td class='judoka-blue' class:font-extrabold={match.winner === 'blue'}
+          <td
+            class={[
+              'judoka-blue',
+              { 'font-extrabold': match.winner === 'blue' },
+            ]}
           >{match.blue?.name ?? ''}</td
           >
           <td class='

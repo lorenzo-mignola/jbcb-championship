@@ -1,7 +1,7 @@
 <script lang='ts'>
   import { resolve } from '$app/paths';
 
-  import AthleteList from '#components/athlete-list.svelte';
+  import AthleteList from '#components/athlete-list/athlete-list.svelte';
   import Back from '#icons/back.svelte';
   import Edit from '#icons/edit.svelte';
   import Next from '#icons/next.svelte';

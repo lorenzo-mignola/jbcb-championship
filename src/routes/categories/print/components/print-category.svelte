@@ -1,7 +1,7 @@
 <script lang='ts'>
   import type { CategoryView } from '#types/category.type';
 
-  import AthleteList from '#components/athlete-list.svelte';
+  import AthleteList from '#components/athlete-list/athlete-list.svelte';
   import Brackets from '#components/brackets.svelte';
   import RankingDoublePool from '#components/stats/ranking-double-pool.svelte';
   import Ranking from '#components/stats/ranking.svelte';

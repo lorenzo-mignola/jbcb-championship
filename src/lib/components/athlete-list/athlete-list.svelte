@@ -5,10 +5,10 @@
 
   import { categoriesNotStartedState } from '#state/utils/categories-not-started-state.svelte';
 
-  import type { AthleteListItem } from './athlete-list/athlete-list-item.type';
+  import type { AthleteListItem } from './athlete-list-item.type';
 
-  import AthleteRow from './athlete-list/athlete-row.svelte';
-  import GroupedAthleteList from './athlete-list/grouped-athlete-list.svelte';
+  import AthleteRow from './athlete-row.svelte';
+  import GroupedAthleteList from './grouped-athlete-list.svelte';
 
   interface Props {
     allowWeightCheck?: boolean;
