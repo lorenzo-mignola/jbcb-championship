@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { AccountRoleSchema } from './account.type';
 import { hasEnoughJudoka } from './category-rules';
 import { CategoryBaseSchema } from './category.type';
 import { MatchSchema } from './match.type';
@@ -49,3 +50,16 @@ export const SaveMatchInputSchema = z.object({
 });
 
 export type SaveMatchInput = z.infer<typeof SaveMatchInputSchema>;
+
+export const AccountEmailInputSchema = z.object({
+  email: z.string().trim().email('Inserisci un indirizzo email valido'),
+});
+
+export type AccountEmailInput = z.infer<typeof AccountEmailInputSchema>;
+
+export const SetAccountRoleInputSchema = z.object({
+  email: z.string().trim().email('Inserisci un indirizzo email valido'),
+  role: AccountRoleSchema,
+});
+
+export type SetAccountRoleInput = z.infer<typeof SetAccountRoleInputSchema>;

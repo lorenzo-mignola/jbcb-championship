@@ -3,18 +3,25 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
 
-  const queryMessage = $derived(page.url.searchParams.get('message'));
-  const queryTitle = $derived(page.url.searchParams.get('title'));
+  const emoji = $derived.by(() => {
+    if (page.status === 403) {
+      return '⛔';
+    }
+    if (page.status === 404) {
+      return '🤷‍♂️';
+    }
+    return '😢';
+  });
 
-  const custom = $derived(Boolean(queryTitle || queryMessage));
-
-  const emoji = $derived(page.status === 404
-    ? '🤷‍♂️'
-    : '😢');
-
-  const header = $derived(page.status === 404
-    ? 'Pagina non trovata'
-    : 'C\'è stato un errore nell\'applicazione');
+  const header = $derived.by(() => {
+    if (page.status === 403) {
+      return 'Accesso negato';
+    }
+    if (page.status === 404) {
+      return 'Pagina non trovata';
+    }
+    return 'C\'è stato un errore nell\'applicazione';
+  });
 
   const displayMessage = $derived(page.error?.message || 'Si è verificato un errore sconosciuto');
 </script>
@@ -25,14 +32,14 @@
       mr-4 text-2xl
       md:text-5xl
     '>
-      {custom ? '⚠️' : emoji}
+      {emoji}
     </span>
-    {queryTitle ?? header}
+    {header}
     <span class='
       ml-4 hidden text-2xl
       md:block md:text-5xl
     '>
-      {custom ? '⚠️' : emoji}
+      {emoji}
     </span>
   </h1>
 </div>
@@ -46,7 +53,7 @@
         dark:bg-gray-800
         dark:hover:bg-gray-700 dark:hover:text-white
       '>Dettagli</Accordion.ItemTrigger>
-      <Accordion.ItemContent>{queryMessage ?? displayMessage}</Accordion.ItemContent>
+      <Accordion.ItemContent>{displayMessage}</Accordion.ItemContent>
     </Accordion.Item>
   </Accordion>
 </div>

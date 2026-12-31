@@ -1,8 +1,8 @@
-import { signIn } from './auth-client'; // import the auth client
+import { signIn } from './auth-client';
 
 export async function signInWithGoogle() {
   await signIn.social({
-    errorCallbackURL: '/error',
+    errorCallbackURL: '/access-status',
     newUserCallbackURL: '/',
     provider: 'google',
   });

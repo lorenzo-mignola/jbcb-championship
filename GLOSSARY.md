@@ -163,3 +163,13 @@ _Avoid_: Top three, single bronze
 **Club Ranking**:
 The aggregate **Tournament** medal table ranking each **Club** by total Gold, Silver, and Bronze medals earned on completed **Category** **Podium** results.
 _Avoid_: Team standings, club medal tally
+
+## Access & Roles
+
+**Operator**:
+An approved user authorized to manage **Tournament** **Category** divisions, conduct **Weigh-in** verification, print competition sheets, and score live **Match** contests.
+_Avoid_: User, table judge, staff, regular admin
+
+**Administrator**:
+An **Operator** with additional privileges to review access requests, pre-authorize accounts, approve or revoke access, and manage roles.
+_Avoid_: Superadmin, owner, root

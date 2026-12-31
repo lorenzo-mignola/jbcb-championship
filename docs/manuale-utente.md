@@ -7,7 +7,10 @@ Guida operativa completa per l'amministrazione di tornei di judo, gestione dei t
 ## 1. Configurazione Iniziale del Torneo e Impostazioni
 
 1. **Accesso all'applicazione**: Aprire il browser all'indirizzo dell'applicazione (es. `https://jbcb-championship.vercel.app/`). L'app è installabile anche come **PWA** (applicazione standalone su tablet/PC) e mantiene lo schermo attivo automaticamente (**Wake Lock**) durante gli incontri.
-2. **Autenticazione**: Effettuare l'accesso con un account Google autorizzato (presente e abilitato nella raccolta `allowed_accounts`). In caso contrario l'accesso viene negato.
+2. **Autenticazione e approvazione accessi**: Effettuare l'accesso con un account Google.
+   - Se l'email è già stata **pre-autorizzata** da un **Administrator**, l'utente entra subito come **Operator**.
+   - In caso contrario, l'account entra in stato **In attesa di approvazione** (`/access-status`), dove l'utente può ricontrollare lo stato dopo l'approvazione o cambiare account Google.
+   - Gli **Administrator** accedono alla pagina **Gestione utenti** (`/admin`, tramite l'icona dedicata nella barra superiore con badge delle richieste pendenti) per approvare o rifiutare richieste, pre-autorizzare nuove email come **Operator**, revocare/riabilitare accessi e promuovere utenti registrati ad **Administrator**.
 3. **Configurazione ID Torneo**:
    - Accedere alla sezione **Impostazioni** (`/settings`).
    - Nel campo **Torneo**, inserire l'identificativo testuale univoco del torneo (es. `campionato-2026`).

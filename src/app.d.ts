@@ -1,9 +1,11 @@
 import type { Session, User } from 'better-auth';
 
+import type { AccessAccount } from '#types/account.type';
+
 declare global {
   namespace App {
     interface Locals {
-      isAllowed?: boolean;
+      account?: AccessAccount | null;
       session?: Session;
       user?: User;
     }

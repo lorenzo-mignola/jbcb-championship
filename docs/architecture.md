@@ -122,17 +122,22 @@ interface CategoryBase {
 
 ### Collection: `allowed_accounts`
 
-Administrative whitelist governing user access (`src/lib/types/allowed-user.type.ts`):
+Role-based access control and approval state (`src/lib/types/account.type.ts`), keyed by normalized email (`allowed_accounts/{normalizedEmail}`):
 
 ```typescript
-interface AllowedUser {
+interface AccessAccount {
+  createdAt: string;
   email: string;
-  enabled: boolean;
-  id: string;
+  reviewedAt: string | null;
+  reviewedBy: string | null;
+  role: 'admin' | 'operator';
+  status: 'approved' | 'pending' | 'preauthorized' | 'rejected' | 'revoked';
+  updatedAt: string;
+  userId: string | null;
 }
 ```
 
-`isEmailAllowed` queries `allowed_accounts` requiring both `email == <userEmail>` and `enabled == true`.
+User profile fields (`name`, `image`) are never duplicated in `allowed_accounts`; the `/admin` view resolves them on demand from Better-Auth's `users` collection via `userId`. Runtime authorization resolves accounts by `userId` (`getAccountForUser`) and requires `user.emailVerified === true` and `account.status === 'approved'`. See [ADR 0003](./adr/0003-role-based-access-control-and-approval-flow.md).
 
 ---
 
@@ -252,8 +257,12 @@ Print routes (`/categories/[category_id]/print`, `/categories/print`, `/categori
 
 ## 7. Security & Authentication Architecture
 
-- **Session Authentication**: Managed via `Better-Auth` cookies verified on every request in `src/hooks.server.ts`.
-- **Authorization Whitelist**: The authenticated user's Google email is checked against Firestore `allowed_accounts` (`email == user.email && enabled == true`) before allowing protected pages, non-auth `/api/*` endpoints, or SvelteKit Remote Function calls (`event.isRemoteRequest`).
-- **Public vs Protected Routes** (`src/hooks.server.ts`):
-  - **Public**: `/login`, `/error`, `/view`, `/api/auth/*`.
-  - **Protected**: `/`, `/settings`, `/categories/*`, `/new`, `/club-ranking`, `/print/*`, and all Remote Functions.
+- **Session Authentication & Rate Limiting**: Managed via `Better-Auth` cookies verified on every request in `src/hooks.server.ts`, using Google OAuth (`prompt: 'select_account'`, no `offline` refresh tokens) and Firestore-backed `rateLimit` (`storage: 'database'`).
+- **Role-Based Access Control & Approval Lifecycle**:
+  - Authenticated users must have `emailVerified === true` and an `allowed_accounts` record bound to `user.id` with `status === 'approved'`.
+  - New Google sign-ins either activate a `preauthorized` **Operator** record or create a `pending` request (capped at `MAX_PENDING_ACCOUNTS` before creating `users` documents). `rejected` and `revoked` accounts are blocked from creating new sessions and have active Better-Auth sessions revoked immediately.
+  - **Operators** (`assertOperator` / `operatorCommand` / `operatorQuery`) access tournament management routes and remote functions; **Administrators** (`assertAdmin` / `adminCommand` / `adminQuery`) additionally access `/admin` to review requests, pre-authorize Operator emails, revoke access, and manage roles with anti-lockout invariants.
+- **Public vs Protected Routes** (`src/hooks.server.ts`, matched on exact segment boundaries):
+  - **Public**: `/login`, `/access-status`, `/view`, `/api/auth/*`.
+  - **Operator-Protected**: `/`, `/settings`, `/categories/*`, `/new`, `/weights`, `/club-ranking`, `/print`, and operator Remote Functions (`401` unauthenticated, `403` unapproved).
+  - **Administrator-Protected**: `/admin/*` and account management Remote Functions (`403` for non-administrators, enforced in both `hooks.server.ts` and route/RPC guards).

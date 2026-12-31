@@ -9,16 +9,23 @@
   import Avatar from '#auth/avatar.svelte';
   import LightSwitch from '#components/light-switch.svelte';
   import Reload from '#icons/reload.svelte';
+  import UserGroup from '#icons/user-group.svelte';
   import { toaster } from '#state/utils/toaster-state';
 
-  const { children } = $props();
+  const { children, data } = $props();
   const webManifestLink = $derived(pwaInfo ? pwaInfo.webManifest.linkTag : '');
 
   const title = '🥋 JBCB Championship';
+  const pendingAccountsCount = $derived(data.pendingAccountsCount ?? 0);
+  const adminLabel = $derived(
+    pendingAccountsCount > 0
+      ? `Gestione utenti (${pendingAccountsCount} richieste in attesa)`
+      : 'Gestione utenti',
+  );
 </script>
 
 <svelte:head>
-  <!-- eslint-disable-next-line svelte/no-at-html-tags  -->
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- Vite PWA manifest link -->
   {@html webManifestLink}
 </svelte:head>
 
@@ -33,8 +40,32 @@
         md:text-3xl
       '>{title}</h1></a>
     </AppBar.Lead>
-    <AppBar.Trail class='flex items-center'>
+    <AppBar.Trail class='flex items-center gap-1'>
       <Avatar />
+      {#if data.isAdmin}
+        <a
+          aria-label={adminLabel}
+          class='
+            relative btn-icon
+            hover:preset-tonal-primary
+          '
+          href={resolve('/admin')}
+          title={adminLabel}
+        >
+          <UserGroup />
+          {#if pendingAccountsCount > 0}
+            <span
+              class='
+                absolute -top-1 -right-1 flex min-w-5 items-center
+                justify-center rounded-full preset-filled-warning-500 px-1
+                text-xs font-bold
+              '
+            >
+              {pendingAccountsCount}
+            </span>
+          {/if}
+        </a>
+      {/if}
       <button
         class='
           btn-icon

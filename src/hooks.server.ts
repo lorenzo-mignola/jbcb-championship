@@ -1,18 +1,22 @@
 import type { Handle } from '@sveltejs/kit/hooks';
 
-import { redirect } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import { building } from '$app/env';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 
-import { isEmailAllowed } from '#server/accounts';
+import { getAccountForUser } from '#server/accounts';
 import { auth } from '#server/auth';
 
 const publicRoutes = [
   '/login',
-  '/error',
   '/view',
+  '/access-status',
   '/api/auth',
-];
+] as const;
+
+export function matchesRoute(pathname: string, route: string): boolean {
+  return pathname === route || pathname.startsWith(`${route}/`);
+}
 
 export const handle: Handle = async ({ event, resolve }) => {
   try {
@@ -28,44 +32,65 @@ export const handle: Handle = async ({ event, resolve }) => {
     // Better-Auth database is unreachable (e.g. missing credentials in local dev)
   }
 
-  const isPublicRoute = publicRoutes.some(route =>
-    event.url.pathname.startsWith(route),
-  );
-
-  if (event.locals.user?.email) {
+  if (event.locals.user?.id) {
     try {
-      event.locals.isAllowed = await isEmailAllowed(event.locals.user.email);
+      event.locals.account = await getAccountForUser(event.locals.user.id);
     } catch {
-      event.locals.isAllowed = false;
+      event.locals.account = null;
     }
   } else {
-    event.locals.isAllowed = false;
+    event.locals.account = null;
   }
 
-  // Protect API routes (except /api/auth/*) and Remote Functions
-  const isApiRoute
-    = event.url.pathname.startsWith('/api/')
-      && !event.url.pathname.startsWith('/api/auth/');
+  const isApprovedOperator = Boolean(
+    event.locals.user?.emailVerified && event.locals.account?.status === 'approved',
+  );
+  const isAdministrator = Boolean(
+    isApprovedOperator && event.locals.account?.role === 'admin',
+  );
+
+  const { pathname } = event.url;
+  const isAuthApiRoute = matchesRoute(pathname, '/api/auth');
+  const isPublicRoute = publicRoutes.some(route => matchesRoute(pathname, route));
+  const isApiRoute = matchesRoute(pathname, '/api') && !isAuthApiRoute;
   const isRemoteFunction = event.isRemoteRequest;
 
   if (isApiRoute || isRemoteFunction) {
-    if (!event.locals.user || !event.locals.isAllowed) {
+    if (!event.locals.user) {
       return new Response(JSON.stringify({ error: 'Unauthorized' }), {
         headers: { 'Content-Type': 'application/json' },
         status: 401,
       });
     }
+    if (!isApprovedOperator) {
+      return new Response(JSON.stringify({ error: 'Forbidden' }), {
+        headers: { 'Content-Type': 'application/json' },
+        status: 403,
+      });
+    }
+  } else if (matchesRoute(pathname, '/login')) {
+    if (isApprovedOperator) {
+      redirect(303, '/');
+    }
+    if (event.locals.user) {
+      redirect(303, '/access-status');
+    }
+  } else if (matchesRoute(pathname, '/admin')) {
+    if (!event.locals.user) {
+      redirect(303, '/login');
+    }
+    if (!isApprovedOperator) {
+      redirect(303, '/access-status');
+    }
+    if (!isAdministrator) {
+      error(403, 'Diritti di amministratore richiesti');
+    }
   } else if (!isPublicRoute) {
     if (!event.locals.user) {
       redirect(303, '/login');
     }
-
-    if (!event.locals.isAllowed) {
-      const params = new URLSearchParams({
-        message: 'Diritti insufficienti per accedere a questa pagina',
-        title: 'Accesso negato',
-      });
-      redirect(303, `/error?${params.toString()}`);
+    if (!isApprovedOperator) {
+      redirect(303, '/access-status');
     }
   }
 
