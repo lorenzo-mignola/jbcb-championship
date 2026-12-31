@@ -1,8 +1,8 @@
 <script lang='ts'>
   import { Dialog } from '@skeletonlabs/skeleton-svelte';
+  import MoveIcon from '~icons/ooui/move';
 
-  import MoveIcon from '#icons/move-icon.svelte';
-
+  import AppDialog from './app-dialog.svelte';
   import CategoryMoveDialog from './category-move-dialog.svelte';
 
   interface Props {
@@ -13,11 +13,23 @@
   let open = $state(false);
 </script>
 
-<Dialog onOpenChange={details => open = details.open} {open}>
-  <Dialog.Trigger class='mr-2 btn-icon preset-outlined-secondary-500' title='Sposta' type='button'>
-    <MoveIcon />
-  </Dialog.Trigger>
+<AppDialog
+  {open}
+  title='Seleziona categoria'
+  onOpenChange={details => (open = details.open)}
+>
+  {#snippet trigger()}
+    <Dialog.Trigger
+      aria-label='Sposta judoka'
+      class='mr-2 btn-icon btn-icon-sm preset-outlined-surface-300-700'
+      title='Sposta'
+      type='button'
+    >
+      <MoveIcon aria-hidden='true' />
+    </Dialog.Trigger>
+  {/snippet}
+
   {#if open}
-    <CategoryMoveDialog {athleteId} closeDialog={() => open = false} />
+    <CategoryMoveDialog {athleteId} closeDialog={() => (open = false)} />
   {/if}
-</Dialog>
+</AppDialog>

@@ -1,8 +1,7 @@
 <script lang='ts'>
   import { Switch } from '@skeletonlabs/skeleton-svelte';
-
-  import Moon from '#icons/moon.svelte';
-  import Sun from '#icons/sun.svelte';
+  import Bright from '~icons/ooui/bright';
+  import Moon from '~icons/ooui/moon';
 
   let checked = $state(false);
 
@@ -12,7 +11,9 @@
   });
 
   const onCheckedChange = (event: { checked: boolean }) => {
-    const mode = event.checked ? 'dark' : 'light';
+    const mode = event.checked
+      ? 'dark'
+      : 'light';
     document.documentElement.setAttribute('data-mode', mode);
     localStorage.setItem('jbcb-championship-mode', mode);
     checked = event.checked;
@@ -26,18 +27,20 @@
   </script>
 </svelte:head>
 
-<Switch {checked} {onCheckedChange}>
-  <Switch.Control class='
-    border border-surface-100
-    dark:border-surface-700
-  '>
+<Switch aria-label='Tema scuro' {checked} {onCheckedChange}>
+  <Switch.Control
+    class='
+      border border-surface-300
+      dark:border-surface-700
+    '
+  >
     <Switch.Thumb>
       <Switch.Context>
         {#snippet children(switch_)}
           {#if switch_().checked}
-            <Sun class='size-3' />
+            <Bright aria-hidden='true' class='size-3' />
           {:else}
-            <Moon class='size-3' />
+            <Moon aria-hidden='true' class='size-3' />
           {/if}
         {/snippet}
       </Switch.Context>

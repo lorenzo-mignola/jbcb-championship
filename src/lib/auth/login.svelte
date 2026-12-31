@@ -4,12 +4,11 @@
   import { signInWithGoogle } from './sign-in';
 </script>
 
-<div>
-  <button
-    class='btn preset-filled-surface-950-50'
-    onclick={() => signInWithGoogle()}
-  >
-    Usa account Google
-    <GoogleIcon class='ml-2' />
-  </button>
-</div>
+<button
+  class='btn w-full preset-outlined-surface-300-700 font-medium'
+  type='button'
+  onclick={() => signInWithGoogle()}
+>
+  <GoogleIcon aria-hidden='true' class='size-5' />
+  <span>Continua con Google</span>
+</button>

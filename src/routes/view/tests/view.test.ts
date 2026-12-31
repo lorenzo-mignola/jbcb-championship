@@ -48,7 +48,7 @@ describe('spectator scoreboard (/view) synchronized with table scoreboard (IJF S
     // Core F1.2 presentation elements on Spectator Scoreboard
     expect(view.getByRole('heading', { name: 'M U18 -66Kg' })).toBeInTheDocument();
     expect(view.getByTestId('view-phase')).toHaveTextContent('Finale Oro');
-    expect(view.getByText('🏅')).toBeInTheDocument();
+    expect(view.getByTestId('view-medal-badge')).toHaveTextContent('Finale Oro');
     expect(view.getByText(baseData.match.white.name)).toBeInTheDocument();
     expect(view.getByText(baseData.match.blue.name)).toBeInTheDocument();
     expect(view.getByText('JBCB Bellinzona')).toBeInTheDocument();

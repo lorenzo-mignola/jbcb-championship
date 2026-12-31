@@ -1,9 +1,9 @@
 <script lang='ts'>
-  import { Dialog, Portal } from '@skeletonlabs/skeleton-svelte';
+  import { Dialog } from '@skeletonlabs/skeleton-svelte';
 
   import type { JudokaType } from '#types/match.type';
 
-  import X from '#icons/x.svelte';
+  import AppDialog from '#components/app-dialog.svelte';
   import { matchState } from '#state/match/match-state.svelte';
 
   import DoubleHansokuMake from './double-hansoku-make.svelte';
@@ -51,59 +51,44 @@
 </script>
 
 {#if showTrigger && match?.white && match?.blue}
-  <Dialog onOpenChange={detail => (open = detail.open)} {open}>
-    <div class='flex w-full justify-end'>
+  <AppDialog
+    contentClass='max-w-xl'
+    {open}
+    title='Squalifiche e ritiri'
+    onOpenChange={detail => (open = detail.open)}
+  >
+    {#snippet trigger()}
       <Dialog.Trigger
         aria-label='Squalifiche e ritiri'
-        class='mt-2 btn preset-outlined btn-sm'
+        class='btn btn-sm shrink-0 self-start preset-outlined-surface-300-700'
         data-testid='match-decisions-trigger'
         title='Squalifiche e ritiri'
       >
         Squalifiche e ritiri
       </Dialog.Trigger>
-    </div>
-    <Portal>
-      <Dialog.Backdrop class='
-        fixed inset-0 z-50 bg-black/60 backdrop-blur-xs transition
-        transition-discrete
-      ' />
-      <Dialog.Positioner class='
-        fixed inset-0 z-50 flex items-center justify-center p-4
-      '>
-        <Dialog.Content class='
-          w-full max-w-xl space-y-4 card bg-surface-100-900 p-5 shadow-2xl
-        '>
-          <header class='flex items-center justify-between'>
-            <Dialog.Title class='h4 font-bold'>Squalifiche e ritiri</Dialog.Title>
-            <Dialog.CloseTrigger class='btn btn-sm'>
-              <X />
-            </Dialog.CloseTrigger>
-          </header>
+    {/snippet}
 
-          {#if hasSpecialOutcome}
-            <UndoMatchDecision {clearDecision} />
-          {:else}
-            <div class='space-y-3'>
-              <MatchDecisionButtons
-                name={match.white.name}
-                type='white'
-                {applyDirectHansokuMake}
-                {applyForfeit}
-              />
-              <MatchDecisionButtons
-                name={match.blue.name}
-                type='blue'
-                {applyDirectHansokuMake}
-                {applyForfeit}
-              />
+    {#if hasSpecialOutcome}
+      <UndoMatchDecision {clearDecision} />
+    {:else}
+      <div class='space-y-3'>
+        <MatchDecisionButtons
+          {applyDirectHansokuMake}
+          {applyForfeit}
+          name={match.white.name}
+          type='white'
+        />
+        <MatchDecisionButtons
+          {applyDirectHansokuMake}
+          {applyForfeit}
+          name={match.blue.name}
+          type='blue'
+        />
 
-              <hr class='hr' />
+        <hr class='border-surface-200-800' />
 
-              <DoubleHansokuMake {applyDoubleHansokuMake} />
-            </div>
-          {/if}
-        </Dialog.Content>
-      </Dialog.Positioner>
-    </Portal>
-  </Dialog>
+        <DoubleHansokuMake {applyDoubleHansokuMake} />
+      </div>
+    {/if}
+  </AppDialog>
 {/if}

@@ -72,17 +72,17 @@
 
 <button
   class={[
-    'mt-5 btn flex w-full items-end preset-filled-secondary-500 p-5 text-2xl',
+    'btn flex btn-lg w-full items-center justify-center preset-filled-brand',
     { hidden: !winner },
   ]}
   disabled={loading}
   type='button'
-  onclick={(e) => {
-    e.preventDefault();
+  onclick={(event) => {
+    event.preventDefault();
     handleClick();
   }}
 >
-  <span class='ml-2'> Termina incontro </span>
+  <span>Termina incontro</span>
   {#if loading}
     <LoadingSpinner />
   {/if}

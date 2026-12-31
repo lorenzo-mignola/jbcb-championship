@@ -62,33 +62,38 @@
   }
 </script>
 
-<div class='mx-auto max-w-xl space-y-6 card bg-surface-100-900 p-8 shadow-md'>
+<div class='
+  mx-auto mt-8 max-w-xl space-y-5 surface-card p-6
+  sm:p-8
+'>
   <header class='space-y-2'>
-    <h1 class='h2'>{content.title}</h1>
-    <p class='text-surface-700-300'>{content.description}</p>
+    <h1 class='page-title'>{content.title}</h1>
+    <p class='text-[0.9375rem] muted-text'>{content.description}</p>
   </header>
 
   {#if data.email}
-    <p class='text-sm text-surface-600-400'>
-      Account collegato: <strong>{data.email}</strong>
+    <p class='text-sm muted-text'>
+      Account collegato: <strong class='text-surface-950-50'>{data.email}</strong>
     </p>
   {/if}
 
-  <div class='flex flex-wrap gap-3'>
+  <div class='flex flex-wrap gap-3 pt-1'>
     {#if data.kind === 'pending'}
       <button
-        class='btn preset-filled-primary-500'
+        class='btn preset-filled-brand'
         disabled={checking}
         type='button'
         onclick={handleRecheck}
       >
-        {checking ? 'Controllo in corso...' : 'Ricontrolla stato'}
+        {checking
+          ? 'Controllo in corso...'
+          : 'Ricontrolla stato'}
       </button>
     {/if}
 
     {#if data.signedIn}
       <button
-        class='btn preset-outlined'
+        class='btn preset-outlined-surface-300-700'
         disabled={signingOut}
         type='button'
         onclick={handleSwitchAccount}
@@ -96,7 +101,7 @@
         Esci / Cambia account Google
       </button>
     {:else}
-      <a class='btn preset-filled-primary-500' href={resolve('/login')}>
+      <a class='btn preset-filled-brand' href={resolve('/login')}>
         Torna al login
       </a>
     {/if}

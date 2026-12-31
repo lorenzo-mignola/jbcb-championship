@@ -3,6 +3,8 @@
 
   import { isJudokaWinner } from '#utils/judoka-utils';
 
+  import MedalBadge from './medal-badge.svelte';
+
   type BracketMatch = Match & { offset?: boolean };
 
   interface Props {
@@ -25,43 +27,54 @@
     <div
       class={[
         `
-          my-2 flex h-20 flex-col justify-between border border-l-0 border-black
-          dark:border-white
+          my-2 flex h-20 flex-col justify-between border border-l-0
+          border-surface-400
+          dark:border-surface-600
         `,
         { 'mb-16': match.offset },
       ]}
     >
       <div
         class={[
-          'mt-1 px-3 text-end',
-          { 'font-extrabold': match.winner === 'white' },
+          'mt-1 flex items-center justify-end gap-1.5 px-3 text-end',
+          { 'font-bold': match.winner === 'white' },
         ]}
       >
         {#if goldMatch && isJudokaWinner(match.winner)}
-          {match.winner === 'white'
-            ? '🥇'
-            : '🥈'}
+          <MedalBadge
+            label={match.winner === 'white'
+              ? '1°'
+              : '2°'}
+            medal={match.winner === 'white'
+              ? 'gold'
+              : 'silver'}
+          />
         {/if}
         {#if bronzeMatch && match.winner === 'white'}
-          🥉
+          <MedalBadge label='3°' medal='bronze' />
         {/if}
-        {match.white?.name ?? ''}
+        <span class='truncate'>{match.white?.name ?? ''}</span>
       </div>
       <div
         class={[
-          'mb-1 px-3 text-end',
-          { 'font-extrabold': match.winner === 'blue' },
+          'mb-1 flex items-center justify-end gap-1.5 px-3 text-end',
+          { 'font-bold': match.winner === 'blue' },
         ]}
       >
         {#if goldMatch && isJudokaWinner(match.winner)}
-          {match.winner === 'blue'
-            ? '🥇'
-            : '🥈'}
+          <MedalBadge
+            label={match.winner === 'blue'
+              ? '1°'
+              : '2°'}
+            medal={match.winner === 'blue'
+              ? 'gold'
+              : 'silver'}
+          />
         {/if}
         {#if bronzeMatch && match.winner === 'blue'}
-          🥉
+          <MedalBadge label='3°' medal='bronze' />
         {/if}
-        {match.blue?.name ?? ''}
+        <span class='truncate'>{match.blue?.name ?? ''}</span>
       </div>
     </div>
   {/each}

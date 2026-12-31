@@ -29,39 +29,41 @@
   let loading = $state(false);
 </script>
 
-<div class='flex flex-col gap-4'>
-  <CategoryName />
-  <CategoryDuration />
+<div class='space-y-6'>
+  <section class='space-y-5 surface-card p-5'>
+    <CategoryName />
+    <CategoryDuration />
+  </section>
+
+  <section class='space-y-4'>
+    <Athletes />
+    <NewAthlete />
+  </section>
+
+  <section class='space-y-4 surface-card p-5'>
+    <CategoryType />
+    <CategoryDoubleBronze />
+  </section>
+
+  <button
+    class='
+      btn flex btn-lg w-full items-center justify-center preset-filled-brand
+    '
+    disabled={!canClick || loading}
+    type='submit'
+    onclick={async () => {
+      loading = true;
+      try {
+        await handleClick();
+      } finally {
+        loading = false;
+      }
+    }}
+  >
+    {@render labelButton()}
+
+    {#if loading}
+      <LoadingSpinner />
+    {/if}
+  </button>
 </div>
-
-<div class='my-7'>
-  <Athletes />
-  <NewAthlete />
-</div>
-
-<CategoryType />
-
-<CategoryDoubleBronze />
-
-<button
-  class='
-    mx-auto mt-10 mb-1 btn flex w-full items-end preset-filled-secondary-500
-    py-3 btn-lg
-  '
-  disabled={!canClick || loading}
-  type='submit'
-  onclick={async () => {
-    loading = true;
-    try {
-      await handleClick();
-    } finally {
-      loading = false;
-    }
-  }}
->
-  {@render labelButton()}
-
-  {#if loading}
-    <LoadingSpinner />
-  {/if}
-</button>

@@ -13,6 +13,8 @@
 
   const { disabled = false, value }: Props = $props();
 
+  const isSelected = $derived(categoryTypeState.type === value);
+
   const setType = () => {
     if (categoryTypeState.type === value) {
       categoryTypeState.type = null;
@@ -24,24 +26,19 @@
 </script>
 
 <button
+  aria-pressed={isSelected}
   class={[
-    'm-1 btn w-full preset-filled py-2',
-    { active: categoryTypeState.type === value },
+    'btn w-full px-2 text-sm font-medium',
+    isSelected
+      ? 'preset-filled-brand'
+      : 'btn-ghost',
   ]}
   {disabled}
   type='button'
-  onclick={(e) => {
-    e.preventDefault();
+  onclick={(event) => {
+    event.preventDefault();
     setType();
-  }}>
+  }}
+>
   {typeToLabel[value]}
 </button>
-
-<style lang='postcss'>
-  @reference "tailwindcss";
-  @reference '@skeletonlabs/skeleton';
-
-  .active {
-    @apply bg-primary-500 text-white hover:bg-primary-700;
-  }
-</style>

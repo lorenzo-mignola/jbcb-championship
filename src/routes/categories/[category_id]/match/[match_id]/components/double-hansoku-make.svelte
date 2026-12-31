@@ -1,4 +1,6 @@
 <script lang='ts'>
+  import ShidoCard from '#components/shido-card.svelte';
+
   interface Props {
     applyDoubleHansokuMake: () => void;
   }
@@ -7,12 +9,13 @@
 </script>
 
 <button
-  class='
-    btn w-full gap-1 preset-outlined
-    hover:shadow-lg hover:brightness-100! hover:filter-none
-  '
+  class='btn w-full gap-2 preset-outlined-error-500'
   type='button'
   onclick={applyDoubleHansokuMake}
 >
-  🟥🟥 Double Hansoku-make (entrambi)
+  <span class='inline-flex items-center gap-0.5'>
+    <ShidoCard testId={null} type='red' />
+    <ShidoCard testId={null} type='red' />
+  </span>
+  <span>Double Hansoku-make (entrambi)</span>
 </button>

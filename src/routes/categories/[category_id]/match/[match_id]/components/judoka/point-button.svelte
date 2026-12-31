@@ -1,10 +1,12 @@
 <script lang='ts'>
+  import type { Snippet } from 'svelte';
+
   interface Props {
-    action?: (() => void);
+    action?: () => void;
     active?: boolean;
-    children?: import('svelte').Snippet;
+    children?: Snippet;
     disabled?: boolean;
-    shortcut?: import('svelte').Snippet;
+    shortcut?: Snippet;
   }
 
   const {
@@ -17,19 +19,34 @@
 </script>
 
 <button
+  aria-pressed={active || undefined}
   class={[
     `
-      mb-1 btn gap-1 preset-outlined
-      hover:shadow-lg hover:brightness-100! hover:filter-none
-      md:mb-0 md:btn-lg
+      local-point-btn btn min-w-0 gap-1 px-2 text-[0.8125rem] font-semibold
+      text-inherit
+      sm:gap-1.5 sm:px-3.5 sm:text-sm
+      md:min-h-12 md:px-4 md:text-[0.9375rem]
     `,
     { active },
   ]}
   {disabled}
   type='button'
-  onclick={(e) => {
-    (e.currentTarget as HTMLButtonElement).blur();
+  onclick={(event) => {
+    event.currentTarget.blur();
     action?.();
-  }}>{@render children?.()}</button
+  }}
 >
+  {@render children?.()}
+</button>
 {@render shortcut?.()}
+
+<style lang='postcss'>
+  .local-point-btn {
+    border: 1px solid color-mix(in oklab, currentColor 32%, transparent);
+    // background-color: transparent;
+  }
+
+  .local-point-btn:disabled {
+    opacity: 0.35;
+  }
+</style>

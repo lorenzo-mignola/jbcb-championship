@@ -1,4 +1,5 @@
 <script lang='ts'>
+  import Previous from '~icons/ooui/previous-ltr';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
 
@@ -60,8 +61,24 @@
   }
 </script>
 
-<CategoryEdit handleClick={handleEdit}>
-  {#snippet labelButton()}
-    <span>Modifica categoria</span>
-  {/snippet}
-</CategoryEdit>
+<div class='mx-auto max-w-3xl space-y-5'>
+  {#if category?.id}
+    <nav aria-label='Navigazione'>
+      <a
+        class='back-link'
+        href={resolve('/categories/[category_id]', { category_id: category.id })}
+      >
+        <Previous aria-hidden='true' class='size-3.5' />
+        <span>Categoria</span>
+      </a>
+    </nav>
+  {/if}
+
+  <h1 class='page-title'>Modifica categoria</h1>
+
+  <CategoryEdit handleClick={handleEdit}>
+    {#snippet labelButton()}
+      <span>Modifica categoria</span>
+    {/snippet}
+  </CategoryEdit>
+</div>

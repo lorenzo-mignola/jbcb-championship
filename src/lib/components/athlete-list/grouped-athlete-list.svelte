@@ -2,6 +2,7 @@
   import type { Snippet } from 'svelte';
 
   import { Listbox, useListCollection } from '@skeletonlabs/skeleton-svelte';
+  import Search from '~icons/ooui/search';
 
   import type { AthleteListItem } from './athlete-list-item.type';
 
@@ -58,26 +59,39 @@
   const groupedAthletes = $derived(collection.group());
 </script>
 
-<Listbox class='max-h-[90vh] w-full' {collection} selectOnHighlight={false} value={[]}>
+<Listbox class='w-full space-y-5' {collection} selectOnHighlight={false} value={[]}>
   {#if title}
-    <Listbox.Label class='h2'>{@render title()}</Listbox.Label>
+    <Listbox.Label class='block page-title'>{@render title()}</Listbox.Label>
   {/if}
-  <Listbox.Input
-    placeholder='Cerca...'
-    value={query}
-    oninput={e => (query = e.currentTarget.value)}
-    class='my-4'
-  />
-  <Listbox.Content class='max-h-[80vh] overflow-y-auto border-0 p-0'>
+  <div class='sticky top-14 z-10 bg-surface-50-950/95 py-2 backdrop-blur-xs'>
+    <div class='relative'>
+      <Search
+        aria-hidden='true'
+        class='
+          pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2
+          muted-text
+        '
+      />
+      <Listbox.Input
+        class='input w-full pl-10'
+        placeholder='Cerca...'
+        value={query}
+        oninput={event => (query = event.currentTarget.value)}
+      />
+    </div>
+  </div>
+  <Listbox.Content class='space-y-6 border-0 bg-transparent p-0'>
     {#each groupedAthletes as [category, groupAthletes] (category)}
-      <Listbox.ItemGroup class='mb-8'>
-        <Listbox.ItemGroupLabel class='h3 font-bold'>
+      <Listbox.ItemGroup class='space-y-2'>
+        <Listbox.ItemGroupLabel class='px-1 section-heading'>
           {category}
         </Listbox.ItemGroupLabel>
-        <ul class='my-2'>
+        <ul class='divide-y divide-surface-200-800 surface-card'>
           {#each groupAthletes as athlete (athlete.id)}
-            <hr />
-            <Listbox.Item class='flex items-center p-2' item={athlete}>
+            <Listbox.Item
+              class='flex items-center justify-between gap-3 px-4 py-3'
+              item={athlete}
+            >
               <AthleteRow
                 {allowWeightCheck}
                 {athlete}
@@ -89,13 +103,12 @@
               />
             </Listbox.Item>
           {/each}
-          {#if groupAthletes.length > 0}
-            <hr />
-          {/if}
         </ul>
       </Listbox.ItemGroup>
     {:else}
-      <p class='p-2 text-center italic'>Nessun judoka trovato</p>
+      <p class='surface-card px-4 py-8 text-center text-sm muted-text'>
+        Nessun judoka trovato
+      </p>
     {/each}
   </Listbox.Content>
 </Listbox>

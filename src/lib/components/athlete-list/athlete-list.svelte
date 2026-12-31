@@ -49,26 +49,25 @@
   />
 {:else}
   {#if title && athletes.length > 0}
-    <h2 class='h4'>{@render title()}</h2>
+    <h2 class='mb-2 section-heading'>{@render title()}</h2>
   {/if}
-  <ul class='my-2 break-inside-avoid-page'>
-    {#each athletes as athlete (athlete.id)}
-      <hr />
-      <li class='flex items-center p-2'>
-        <AthleteRow
-          {allowWeightCheck}
-          {athlete}
-          {categoryId}
-          {edit}
-          {icon}
-          {iconAction}
-          {iconActionTitle}
-        />
-      </li>
-    {/each}
-
-    {#if athletes.length > 0}
-      <hr />
-    {/if}
-  </ul>
+  {#if athletes.length > 0}
+    <ul class='
+      my-2 break-inside-avoid-page divide-y divide-surface-200-800 surface-card
+    '>
+      {#each athletes as athlete (athlete.id)}
+        <li class='flex items-center justify-between gap-3 px-4 py-3'>
+          <AthleteRow
+            {allowWeightCheck}
+            {athlete}
+            {categoryId}
+            {edit}
+            {icon}
+            {iconAction}
+            {iconActionTitle}
+          />
+        </li>
+      {/each}
+    </ul>
+  {/if}
 {/if}

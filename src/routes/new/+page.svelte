@@ -1,4 +1,5 @@
 <script lang='ts'>
+  import Previous from '~icons/ooui/previous-ltr';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { onDestroy } from 'svelte';
@@ -43,8 +44,19 @@
   }
 </script>
 
-<CategoryEdit handleClick={handleCreate}>
-  {#snippet labelButton()}
-    <span>Crea Categoria</span>
-  {/snippet}
-</CategoryEdit>
+<div class='mx-auto max-w-3xl space-y-5'>
+  <nav aria-label='Navigazione'>
+    <a class='back-link' href={resolve('/')}>
+      <Previous aria-hidden='true' class='size-3.5' />
+      <span>Home</span>
+    </a>
+  </nav>
+
+  <h1 class='page-title'>Nuova categoria</h1>
+
+  <CategoryEdit handleClick={handleCreate}>
+    {#snippet labelButton()}
+      <span>Crea Categoria</span>
+    {/snippet}
+  </CategoryEdit>
+</div>

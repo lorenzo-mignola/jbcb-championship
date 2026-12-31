@@ -1,54 +1,50 @@
 <script lang='ts'>
-  import { Avatar, Dialog, Portal } from '@skeletonlabs/skeleton-svelte';
+  import { Avatar, Dialog } from '@skeletonlabs/skeleton-svelte';
   import { refreshAll } from '$app/navigation';
 
   import { signOut, useSession } from '#auth/auth-client';
+  import AppDialog from '#components/app-dialog.svelte';
 
   const session = useSession();
+  const user = $derived($session.data?.user);
 </script>
 
-{#if $session.data?.user}
-  <Dialog>
-    <Dialog.Trigger>
-      <Avatar class='size-7'>
-        <Avatar.Image
-          title={$session.data.user.name}
-          src={$session.data.user.image
-            || `https://api.dicebear.com/10.x/blobs/svg?seed=${$session.data.user.id}`}
-          alt={$session.data.user.name}
-        />
-        <Avatar.Fallback>{$session.data.user.name.substring(0, 1)}</Avatar.Fallback>
-      </Avatar>
-    </Dialog.Trigger>
-    <Portal>
-      <Dialog.Backdrop class='fixed inset-0 z-50 bg-surface-50-950/70' />
-      <Dialog.Positioner class='
-        fixed inset-0 z-50 flex items-center justify-center p-4
-      '>
-        <Dialog.Content class='
-          w-full max-w-xl space-y-4 card bg-surface-100-900 p-4 shadow-xl
-        '>
-          <header class='flex items-center justify-between'>
-            <Dialog.Title class='text-lg font-bold'>Ciao, {$session.data.user.name}</Dialog.Title>
-          </header>
-          <Dialog.Description>
-            Attualmente sei autenticato con l'email <strong>{$session.data.user.email}</strong>.
-          </Dialog.Description>
-          <footer class='flex justify-end gap-2'>
-            <button
-              type='button'
-              class='btn preset-tonal'
-              onclick={async () => {
-                await signOut();
-                await refreshAll();
-              }}
-            >
-              Logout
-            </button>
-            <Dialog.CloseTrigger class='btn preset-filled'>Chiudi</Dialog.CloseTrigger>
-          </footer>
-        </Dialog.Content>
-      </Dialog.Positioner>
-    </Portal>
-  </Dialog>
+{#if user}
+  <AppDialog title={`Ciao, ${user.name}`}>
+    {#snippet trigger()}
+      <Dialog.Trigger
+        aria-label={`Account ${user.name}`}
+        class='btn-icon btn-icon-sm rounded-full btn-ghost'
+        title={user.name}
+      >
+        <Avatar class='size-7'>
+          <Avatar.Image
+            alt={user.name}
+            src={user.image
+              || `https://api.dicebear.com/10.x/blobs/svg?seed=${user.id}`}
+            title={user.name}
+          />
+          <Avatar.Fallback>{user.name.substring(0, 1)}</Avatar.Fallback>
+        </Avatar>
+      </Dialog.Trigger>
+    {/snippet}
+
+    <Dialog.Description class='text-[0.9375rem] leading-relaxed'>
+      Attualmente sei autenticato con l'email <strong>{user.email}</strong>.
+    </Dialog.Description>
+
+    {#snippet footer()}
+      <button
+        class='btn preset-outlined-surface-300-700'
+        type='button'
+        onclick={async () => {
+          await signOut();
+          await refreshAll();
+        }}
+      >
+        Logout
+      </button>
+      <Dialog.CloseTrigger class='btn preset-filled-brand'>Chiudi</Dialog.CloseTrigger>
+    {/snippet}
+  </AppDialog>
 {/if}

@@ -1,6 +1,8 @@
 <script lang='ts'>
   import type { MedalType } from '#types/category.type';
 
+  import MedalBadge from '#components/medal-badge.svelte';
+
   interface Props {
     club: string | undefined;
     medal: MedalType | null;
@@ -10,23 +12,33 @@
 
   const { club, medal, name = '-', rank }: Props = $props();
 
-  const rankIcon = $derived.by(() => {
+  const medalLabel = $derived.by(() => {
     switch (medal) {
       case 'gold':
-        return '🥇';
+        return '1°';
       case 'silver':
-        return '🥈';
+        return '2°';
       case 'bronze':
-        return '🥉';
+        return '3°';
       default:
-        return `#${rank.toString()}`;
+        return '';
     }
   });
 </script>
 
-<span>{rankIcon}
-  {name}
+<span class='inline-flex min-w-0 items-center gap-2'>
+  {#if medal}
+    <MedalBadge label={medalLabel} {medal} />
+  {:else}
+    <span class='
+      inline-block min-w-8 text-center text-sm font-semibold muted-text
+      tabular-nums
+    '>
+      #{rank}
+    </span>
+  {/if}
+  <span class='truncate font-medium'>{name}</span>
   {#if club}
-    <span class='text-sm italic'>({club})</span>
+    <span class='truncate text-sm muted-text'>({club})</span>
   {/if}
 </span>

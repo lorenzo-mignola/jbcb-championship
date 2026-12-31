@@ -1,9 +1,9 @@
 <script lang='ts'>
+  import Stop from '~icons/ooui/pause';
+  import Play from '~icons/ooui/play';
   import { onDestroy } from 'svelte';
 
   import TimerShortcut from '#components/shortcuts/timer-shortcut.svelte';
-  import Stop from '#icons/pause.svelte';
-  import Play from '#icons/play.svelte';
   import { reset } from '#routes/categories/[category_id]/edit/reset';
   import { matchState } from '#state/match/match-state.svelte';
   import { osaekomiState } from '#state/match/osaekomi-state.svelte';
@@ -20,11 +20,14 @@
 </script>
 
 <button
+  aria-label={timerState.isPlaying
+    ? 'Mate (ferma cronometro)'
+    : 'Hajime (avvia cronometro)'}
   class={[
     `
-      btn flex w-full justify-center preset-filled p-4 text-4xl text-white
-      md:text-8xl
-      dark:text-gray-100
+      btn flex min-h-14 w-full items-center justify-center
+      rounded-(--radius-container)
+      md:min-h-17
     `,
     {
       play: !timerState.isPlaying,
@@ -34,24 +37,22 @@
   data-testid='play-pause'
   {disabled}
   type='button'
-  onclick={(e) => {
-    (e.currentTarget as HTMLButtonElement).blur();
+  onclick={(event) => {
+    event.currentTarget.blur();
     timerState.togglePlay();
   }}
 >
-  <div>
-    {#if timerState.isPlaying}
-      <Stop />
-    {:else}
-      <Play />
-    {/if}
-  </div>
+  {#if timerState.isPlaying}
+    <Stop aria-hidden='true' class='
+      size-9
+      md:size-11
+    ' data-testid='stop-icon' />
+  {:else}
+    <Play aria-hidden='true' class='
+      size-9
+      md:size-11
+    ' data-testid='play-icon' />
+  {/if}
 </button>
 
 <TimerShortcut callback={() => timerState.togglePlay()} {disabled} />
-
-<style>
-  button:focus {
-    outline: 0;
-  }
-</style>

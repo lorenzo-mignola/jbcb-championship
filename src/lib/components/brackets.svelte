@@ -19,8 +19,7 @@
     .filter(matches => matches.length > 0));
 </script>
 
-<div class='flex overflow-auto'>
-  <!-- winner -->
+<div class='flex overflow-x-auto pb-2'>
   {#each winnerRounds as matches, index (index)}
     <div class='flex flex-col justify-center'>
       <RoundBrackets goldMatch={index === winnerRounds.length - 1} {matches} />
@@ -29,10 +28,9 @@
 </div>
 
 {#if showRepechage}
-  <hr />
-  <p class='mt-3 ml-4 font-bold'>Ripescaggio</p>
-  <div class='flex overflow-auto'>
-    <!-- loserRounds -->
+  <hr class='my-4 border-surface-200-800' />
+  <p class='mb-2 section-heading'>Ripescaggio</p>
+  <div class='flex overflow-x-auto pb-2'>
     {#each loserRounds as matches, index (index)}
       <div class='flex flex-col justify-center'>
         <RoundBrackets bronzeMatch={index === loserRounds.length - 1} {matches} />

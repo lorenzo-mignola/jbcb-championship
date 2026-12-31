@@ -2,7 +2,6 @@
   import {
     Dialog,
     Listbox,
-    Portal,
     useListCollection,
   } from '@skeletonlabs/skeleton-svelte';
   import { goto } from '$app/navigation';
@@ -68,59 +67,45 @@
   }
 </script>
 
-<Portal>
-  <Dialog.Backdrop class='fixed inset-0 z-50 bg-surface-50-950/50' />
-  <Dialog.Positioner class='
-    fixed inset-0 z-50 flex items-center justify-center p-4
-  '>
-    <Dialog.Content class='
-      w-full max-w-xl space-y-4 card bg-surface-100-900 p-4 shadow-xl
-    '>
-      <div class='space-y-4 card p-4'>
-        <header class='text-2xl font-bold'>
-          <Dialog.Title>
-            Seleziona categoria
-          </Dialog.Title>
-        </header>
-        <Dialog.Description>
-          {#if collection.items.length > 0}
-            <Listbox
-              class='rounded-container'
-              {collection}
-              value={newCategoryId}
-              onValueChange={details => newCategoryId = details.value}
-            >
-              <Listbox.Content>
-                {#each collection.items as item (item.id)}
-                  <Listbox.Item {item}>
-                    <Listbox.ItemText>{item.name}</Listbox.ItemText>
-                    <Listbox.ItemIndicator />
-                  </Listbox.Item>
-                {/each}
-              </Listbox.Content>
-            </Listbox>
-          {:else}
-            <p class='py-4 text-center text-surface-600-400 italic'>
-              Nessuna altra categoria non iniziata disponibile
-            </p>
-          {/if}
-        </Dialog.Description>
+<div class='space-y-4'>
+  <Dialog.Description>
+    {#if collection.items.length > 0}
+      <Listbox
+        class='rounded-container'
+        {collection}
+        value={newCategoryId}
+        onValueChange={details => (newCategoryId = details.value)}
+      >
+        <Listbox.Content class='max-h-64 overflow-y-auto'>
+          {#each collection.items as item (item.id)}
+            <Listbox.Item {item}>
+              <Listbox.ItemText>{item.name}</Listbox.ItemText>
+              <Listbox.ItemIndicator />
+            </Listbox.Item>
+          {/each}
+        </Listbox.Content>
+      </Listbox>
+    {:else}
+      <p class='py-4 text-center text-sm muted-text'>
+        Nessuna altra categoria non iniziata disponibile
+      </p>
+    {/if}
+  </Dialog.Description>
 
-        <footer class='flex justify-end gap-2'>
-          <Dialog.CloseTrigger class='btn preset-outlined'>
-            Annulla
-          </Dialog.CloseTrigger>
-          <button
-            class='btn preset-filled'
-            disabled={!newCategoryId.length}
-            type='button'
-            onclick={(e) => {
-              e.preventDefault();
-              onFormSubmit();
-            }}>Sposta judoka</button
-          >
-        </footer>
-      </div>
-    </Dialog.Content>
-  </Dialog.Positioner>
-</Portal>
+  <footer class='flex justify-end gap-2 pt-1'>
+    <Dialog.CloseTrigger class='btn preset-outlined-surface-300-700'>
+      Annulla
+    </Dialog.CloseTrigger>
+    <button
+      class='btn preset-filled-brand'
+      disabled={!newCategoryId.length}
+      type='button'
+      onclick={(event) => {
+        event.preventDefault();
+        onFormSubmit();
+      }}
+    >
+      Sposta judoka
+    </button>
+  </footer>
+</div>

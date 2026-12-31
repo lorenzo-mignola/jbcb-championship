@@ -1,4 +1,9 @@
 <script lang='ts'>
+  import Alert from '~icons/ooui/alert';
+  import LogOut from '~icons/ooui/log-out-ltr';
+
+  import ShidoCard from '#components/shido-card.svelte';
+
   interface Props {
     applyDirectHansokuMake: (type: 'white' | 'blue', isExpulsion: boolean) => void;
     applyForfeit: (type: 'white' | 'blue') => void;
@@ -11,47 +16,43 @@
 
 <div
   class={[
-    'rounded-md p-4 shadow-md',
-    {
-      'judoka-blue': type === 'blue',
-      'judoka-white': type === 'white',
-    },
+    type === 'blue'
+      ? 'judoka-blue-card'
+      : 'judoka-white-card',
   ]}
 >
-  <p class='mb-3 text-lg font-semibold'>{name}</p>
+  <p class='mb-3 text-base font-semibold'>{name}</p>
   <div class='flex flex-wrap gap-2'>
     <button
-      class='
-        btn gap-1 preset-outlined border-gray-800!
-        hover:shadow-lg hover:brightness-100! hover:filter-none
-        dark:border-gray-800!
-      '
+      class='local-decision-btn btn btn-sm gap-2 text-inherit'
       type='button'
       onclick={() => applyDirectHansokuMake(type, false)}
     >
-      🟥 Hansoku-make
+      <ShidoCard testId={null} type='red' />
+      <span>Hansoku-make</span>
     </button>
     <button
-      class='
-        btn gap-1 preset-outlined border-gray-800!
-        hover:shadow-lg hover:brightness-100! hover:filter-none
-        dark:border-gray-800!
-      '
+      class='local-decision-btn btn btn-sm gap-2 text-inherit'
       type='button'
       onclick={() => applyDirectHansokuMake(type, true)}
     >
-      ⛔ Espulsione
+      <Alert aria-hidden='true' class='size-4' />
+      <span>Espulsione</span>
     </button>
     <button
-      class='
-        btn gap-1 preset-outlined border-gray-800!
-        hover:shadow-lg hover:brightness-100! hover:filter-none
-        dark:border-gray-800!
-      '
+      class='local-decision-btn btn btn-sm gap-2 text-inherit'
       type='button'
       onclick={() => applyForfeit(type)}
     >
-      👋 Assenza / Ritiro
+      <LogOut aria-hidden='true' class='size-4' />
+      <span>Assenza / Ritiro</span>
     </button>
   </div>
 </div>
+
+<style lang='postcss'>
+  .local-decision-btn {
+    border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+    background-color: transparent;
+  }
+</style>

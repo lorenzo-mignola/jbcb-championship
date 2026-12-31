@@ -1,8 +1,8 @@
 <script lang='ts'>
   import { Slider } from '@skeletonlabs/skeleton-svelte';
+  import Add from '~icons/ooui/add';
+  import Subtract from '~icons/ooui/subtract';
 
-  import Add from '#icons/add.svelte';
-  import Subtract from '#icons/subtract.svelte';
   import { durationState } from '#state/category-edit/duration-state.svelte';
   import { formatTimeString } from '#utils/timer-utils';
 
@@ -23,15 +23,16 @@
   }
 </script>
 
-<div>
-  <h2 class='h4'>Durata incontro</h2>
+<div class='space-y-2'>
+  <h2 class='section-heading'>Durata incontro</h2>
   <div class='flex items-center gap-3'>
     <Slider
+      class='flex-1'
+      {max}
+      {min}
+      {step}
       value={[durationState.duration]}
-      onValueChange={e => (durationState.duration = e.value[0])}
-      min={min}
-      max={max}
-      step={step}
+      onValueChange={event => (durationState.duration = event.value[0])}
     >
       <Slider.Control>
         <Slider.Track>
@@ -44,22 +45,33 @@
     </Slider>
     <span>
       <button
-        class='btn-icon preset-tonal-surface btn-icon-sm'
+        aria-label='Riduci durata'
+        class='btn-icon btn-icon-sm preset-outlined-surface-300-700'
         disabled={durationState.duration === min}
         type='button'
-        onclick={subtract}><Subtract /></button
+        onclick={subtract}
       >
+        <Subtract aria-hidden='true' />
+      </button>
     </span>
-    <p class='card preset-outlined-surface-500 p-2'>
+    <p
+      class='
+        rounded-(--radius-base) border border-surface-300-700 bg-subtle px-3
+        py-1.5 text-sm font-semibold tabular-nums
+      '
+    >
       {formatTimeString(durationState.duration)}
     </p>
     <span>
       <button
-        class='btn-icon preset-tonal-surface btn-icon-sm'
+        aria-label='Aumenta durata'
+        class='btn-icon btn-icon-sm preset-outlined-surface-300-700'
         disabled={durationState.duration === max}
         type='button'
-        onclick={add}><Add /></button
+        onclick={add}
       >
+        <Add aria-hidden='true' />
+      </button>
     </span>
   </div>
 </div>

@@ -1,8 +1,12 @@
 <script lang='ts'>
-  import { Dialog, Portal } from '@skeletonlabs/skeleton-svelte';
+  import { Dialog } from '@skeletonlabs/skeleton-svelte';
+  import NewWindow from '~icons/ooui/new-window-ltr';
+  import Previous from '~icons/ooui/previous-ltr';
+  import Printer from '~icons/ooui/printer';
+  import Trash from '~icons/ooui/trash';
   import { resolve } from '$app/paths';
 
-  import Delete from '#icons/delete.svelte';
+  import AppDialog from '#components/app-dialog.svelte';
   import { settingsState } from '#state/settings/settings-state.svelte';
   import { tournamentState } from '#state/settings/tournament-state';
 
@@ -24,116 +28,137 @@
   }
 </script>
 
-<h2 class='mb-8 h2'>Impostazioni</h2>
+<div class='mx-auto max-w-3xl space-y-6'>
+  <nav aria-label='Navigazione'>
+    <a class='back-link' href={resolve('/')}>
+      <Previous aria-hidden='true' class='size-3.5' />
+      <span>Home</span>
+    </a>
+  </nav>
 
-<div class='flex flex-col gap-8'>
-  <div>
-    <h3 class='h3'>Club</h3>
-    <form
-      class='mb-2'
-      onsubmit={(e) => {
-        e.preventDefault();
-        handleAdd();
-      }}>
-      <div class='field-group grid-cols-[1fr_auto]'>
-        <label class='label'>
-          <input
-            class='input rounded-r-none'
-            placeholder='Nome club'
-            type='text'
-            bind:value={club}
-          />
-        </label>
-        <button
-          class='preset-filled-primary-500 px-3'
-          disabled={!club}
-          type='button'
-          onclick={handleAdd}>Aggiungi</button
-        >
-      </div>
-    </form>
+  <h1 class='page-title'>Impostazioni</h1>
 
-    <ul>
-      {#each settingsState.clubs as club (club)}
-        <li class='flex justify-between p-2'>
-          {club}
-          <button
-            class='
-              btn-icon preset-filled-primary-500 text-white btn-icon-sm
-              *:pointer-events-none
-            '
-            type='button'
-            onclick={() => handleRemove(club)}><Delete /></button
-          >
-        </li>
-        <hr />
-      {/each}
-    </ul>
-  </div>
-
-  <div>
-    <label class='label mb-2'>
-      <h3 class='h3'>Torneo</h3>
+  <section class='space-y-4 surface-card p-5'>
+    <h2 class='section-heading'>Torneo</h2>
+    <label class='block space-y-1.5'>
+      <span class='block text-sm font-medium muted-text'>ID torneo attivo</span>
       <input
-        class='input'
-        placeholder='ID torneo'
+        class='input w-full'
+        placeholder='Es. jbcb-2026'
         type='text'
         bind:value={tournamentState.tournament}
       />
     </label>
-    <a
-      class='btn preset-outlined'
-      href={`${resolve('/categories/print')}?tournament=${tournamentState.tournament}`}
-      rel='noopener noreferrer'
-      target='_blank'>🖨️ Stampa tutte le categorie</a
+    <div class='flex flex-wrap gap-2.5 pt-1'>
+      <a
+        class='btn preset-outlined-surface-300-700'
+        href={`${resolve('/categories/print')}?tournament=${tournamentState.tournament}`}
+        rel='noopener noreferrer'
+        target='_blank'
+      >
+        <Printer aria-hidden='true' />
+        <span>Stampa tutte le categorie</span>
+      </a>
+      <a
+        class='btn preset-outlined-surface-300-700'
+        href={resolve('/view')}
+        rel='noopener noreferrer'
+        target='_blank'
+      >
+        <NewWindow aria-hidden='true' />
+        <span>Apri schermata pubblico</span>
+      </a>
+    </div>
+  </section>
+
+  <section class='space-y-4 surface-card p-5'>
+    <h2 class='section-heading'>Club</h2>
+    <form
+      class='flex gap-2'
+      onsubmit={(event) => {
+        event.preventDefault();
+        handleAdd();
+      }}
     >
-  </div>
+      <label class='min-w-0 flex-1'>
+        <span class='sr-only'>Nome club</span>
+        <input
+          class='input w-full'
+          placeholder='Nome club'
+          type='text'
+          bind:value={club}
+        />
+      </label>
+      <button
+        class='btn shrink-0 preset-filled-brand'
+        disabled={!club}
+        type='submit'
+      >
+        Aggiungi
+      </button>
+    </form>
 
-  <div>
-    <h3 class='h3'>Visualizzazione incontro</h3>
-    <a class='btn preset-outlined' href={resolve('/view')} target='_blank'>🤝 Apri pagina</a>
-  </div>
+    {#if settingsState.clubs.length > 0}
+      <ul class='
+        divide-y divide-surface-200-800 border-t border-surface-200-800
+      '>
+        {#each settingsState.clubs as clubName (clubName)}
+          <li class='flex items-center justify-between gap-3 py-2.5'>
+            <span class='truncate font-medium'>{clubName}</span>
+            <button
+              aria-label={`Elimina ${clubName}`}
+              class='
+                btn-icon btn-icon-sm shrink-0 preset-outlined-error-500
+                *:pointer-events-none
+              '
+              title='Elimina'
+              type='button'
+              onclick={() => handleRemove(clubName)}
+            >
+              <Trash aria-hidden='true' />
+            </button>
+          </li>
+        {/each}
+      </ul>
+    {:else}
+      <p class='text-sm muted-text'>Nessun club salvato in questo dispositivo.</p>
+    {/if}
+  </section>
 
-  <div>
-    <h3 class='h3'>Cancella dati</h3>
-    <Dialog>
-      <Dialog.Trigger class='mt-1 btn gap-2 preset-outlined'>🗑️ Cancella tutto</Dialog.Trigger>
-      <Portal>
-        <Dialog.Backdrop class='fixed inset-0 z-50 bg-surface-50-950/50' />
-        <Dialog.Positioner class='
-          fixed inset-0 z-50 flex items-center justify-center p-4
-        '>
-          <Dialog.Content class='
-            w-full max-w-xl space-y-4 card bg-surface-100-900 p-4 shadow-xl
-          '>
-            <header class='flex items-center justify-between'>
-              <Dialog.Title class='text-lg font-bold'>Cancellare i dati?</Dialog.Title>
-            </header>
-            <Dialog.Description>
-              Procedendo tutti i dati locali verranno cancellati
-            </Dialog.Description>
-            <footer class='flex justify-end gap-2'>
-              <Dialog.CloseTrigger class='btn preset-tonal'>Annulla</Dialog.CloseTrigger>
-              <button
-                type='button'
-                class='btn preset-filled'
-                onclick={() => {
-                  localStorage.clear();
-                  window.location.reload();
-                }}>Cancella dati</button>
-            </footer>
-          </Dialog.Content>
-        </Dialog.Positioner>
-      </Portal>
-    </Dialog>
-  </div>
+  <section class='space-y-3 surface-card p-5'>
+    <h2 class='section-heading'>Cancella dati locali</h2>
+    <p class='text-sm muted-text'>
+      Ripristina l'elenco dei club, il torneo selezionato e lo stato salvato sul browser.
+    </p>
+    <div>
+      <AppDialog title='Cancellare i dati?'>
+        {#snippet trigger()}
+          <Dialog.Trigger class='btn preset-outlined-error-500'>
+            <Trash aria-hidden='true' />
+            <span>Cancella tutto</span>
+          </Dialog.Trigger>
+        {/snippet}
+
+        <Dialog.Description class='text-[0.9375rem]'>
+          Procedendo tutti i dati locali salvati in questo browser verranno cancellati.
+        </Dialog.Description>
+
+        {#snippet footer()}
+          <Dialog.CloseTrigger class='btn preset-outlined-surface-300-700'>
+            Annulla
+          </Dialog.CloseTrigger>
+          <button
+            class='btn preset-filled-error-500'
+            type='button'
+            onclick={() => {
+              localStorage.clear();
+              window.location.reload();
+            }}
+          >
+            Cancella dati
+          </button>
+        {/snippet}
+      </AppDialog>
+    </div>
+  </section>
 </div>
-
-<style lang='postcss'>
-  @reference "tailwindcss";
-  @reference '@skeletonlabs/skeleton';
-
-  .h3 {
-    @apply mb-1;
-  }
-</style>

@@ -24,4 +24,10 @@ After completing the code, ask the user if they want a playground link. Only cal
 
 ## UI Icons
 
-UI icons in `src/lib/icons/` are sourced from the **OOUI** collection on Iconify: <https://icones.js.org/collection/ooui> (`viewBox='0 0 20 20'`, `height='1em'`, `width='1em'`, `fill='currentColor'`, forwarding `{...props}`). Follow the same Svelte component pattern when adding new icons.
+UI icons are provided at build time via **`unplugin-icons`** (`compiler: 'svelte'`, offline-PWA safe, tree-shaken):
+
+- Standard UI icons: import from `~icons/ooui/*` (`@iconify-json/ooui`, <https://icones.js.org/collection/ooui>).
+- Live **Match** IJF referee-gesture icons: import monochrome `currentColor` icons from `~icons/fluent-emoji-high-contrast/*` (`raised-hand`, `palm-down-hand`, `index-pointing-up`, `raised-back-of-hand`).
+- Brand icons not in Iconify (currently only `src/lib/icons/google-icon.svelte`) remain local Svelte components.
+
+See `DESIGN.md` for full visual, color, typography, button-sizing, and component conventions.

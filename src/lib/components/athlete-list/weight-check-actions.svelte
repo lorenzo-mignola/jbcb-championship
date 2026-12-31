@@ -1,8 +1,8 @@
 <script lang='ts'>
+  import Check from '~icons/ooui/check';
+  import Close from '~icons/ooui/close';
   import { refreshAll } from '$app/navigation';
 
-  import Check from '#icons/check.svelte';
-  import X from '#icons/x.svelte';
   import { markWeightCheckedCommand } from '#remote/judoka.remote';
   import { toaster } from '#state/utils/toaster-state';
 
@@ -40,40 +40,46 @@
   }
 </script>
 
-<div class='flex items-center gap-1'>
+<div class='flex items-center gap-1.5'>
   <button
     aria-label='Peso non ok'
     aria-pressed={weightOk === false}
     class={[
-      'btn-icon border-2 border-transparent text-gray-500 opacity-100!',
-      {
-        'bg-red-600 text-white': weightOk === false,
-        'hover:border-red-600 hover:text-red-600': weightOk !== false,
-      },
+      'btn-icon opacity-100!',
+      weightOk === false
+        ? 'preset-filled-error-500'
+        : `
+          preset-outlined-surface-300-700
+          hover:border-error-500 hover:text-error-600
+          dark:hover:text-error-300
+        `,
     ]}
     disabled={pending || weightOk === false}
     title='Peso non ok'
     type='button'
-    onclick={e => handleWeightCheck(e, false)}
+    onclick={event => handleWeightCheck(event, false)}
   >
-    <X />
+    <Close aria-hidden='true' />
   </button>
 
   <button
     aria-label='Peso ok'
     aria-pressed={weightOk === true}
     class={[
-      'btn-icon border-2 border-transparent text-gray-500 opacity-100!',
-      {
-        'bg-green-700 text-white': weightOk === true,
-        'hover:border-green-700 hover:text-green-700': weightOk !== true,
-      },
+      'btn-icon opacity-100!',
+      weightOk === true
+        ? 'preset-filled-success-500'
+        : `
+          preset-outlined-surface-300-700
+          hover:border-success-500 hover:text-success-600
+          dark:hover:text-success-300
+        `,
     ]}
     disabled={pending || weightOk === true}
     title='Peso ok'
     type='button'
-    onclick={e => handleWeightCheck(e, true)}
+    onclick={event => handleWeightCheck(event, true)}
   >
-    <Check />
+    <Check aria-hidden='true' />
   </button>
 </div>

@@ -1,8 +1,10 @@
 <script lang='ts'>
-  import { Dialog, Portal } from '@skeletonlabs/skeleton-svelte';
+  import { Dialog } from '@skeletonlabs/skeleton-svelte';
+  import ListBullet from '~icons/ooui/list-bullet-ltr';
 
   import type { Match } from '#types/match.type';
 
+  import AppDialog from '#components/app-dialog.svelte';
   import LoadingSpinner from '#components/loading-spinner.svelte';
   import { getNextMatchesQuery } from '#remote/matches.remote';
 
@@ -28,48 +30,48 @@
   }
 </script>
 
-<Dialog onOpenChange={onOpenChange}>
-  <Dialog.Trigger
-    class='mt-2 btn w-full preset-filled shadow-md btn-sm'
-    data-testId='drawer-next-matches'
-  >
-    ⏭️ Prossimi incontri
-  </Dialog.Trigger>
-  <Portal>
-    <Dialog.Backdrop class='
-      fixed inset-0 z-50 bg-surface-50-950/50 transition transition-discrete
-    ' />
-    <Dialog.Positioner class='fixed inset-0 z-50 flex justify-end'>
-      <Dialog.Content class='
-        h-screen w-sm space-y-4 card bg-surface-100-900 p-4 shadow-xl
-      '>
-        <header>
-          <Dialog.Title class='text-2xl font-bold'>
-            <h3 class='h3'>Prossimi incontri</h3>
-            <hr class='my-3' />
-          </Dialog.Title>
-        </header>
+<AppDialog {onOpenChange} placement='right' title='Prossimi incontri'>
+  {#snippet trigger()}
+    <Dialog.Trigger
+      class='btn btn-sm preset-outlined-surface-300-700'
+      data-testid='drawer-next-matches'
+    >
+      <ListBullet aria-hidden='true' class='size-4' />
+      <span>Prossimi incontri</span>
+    </Dialog.Trigger>
+  {/snippet}
 
-        {#if loading}
-          <div class='flex justify-center p-4'>
-            <LoadingSpinner />
-          </div>
-        {:else}
-          <article class='
-            col-auto mt-3 grid
-            lg:grid-cols-3
-          '>
-            {#each matches as nextMatch (nextMatch.id)}
-              <li class='list-none'>
-                <div class='mx-2 mb-3 flex flex-col'>
-                  <span class='judoka-white mb-1 rounded-sm p-1'>{nextMatch.white?.name}</span>
-                  <span class='judoka-blue mb-1 rounded-sm p-1'>{nextMatch.blue?.name}</span>
-                </div>
-              </li>
-            {/each}
-          </article>
-        {/if}
-      </Dialog.Content>
-    </Dialog.Positioner>
-  </Portal>
-</Dialog>
+  {#if loading}
+    <div class='flex justify-center py-8'>
+      <LoadingSpinner />
+    </div>
+  {:else if matches.length === 0}
+    <p class='py-6 text-center text-sm muted-text'>
+      Nessun altro incontro in programma.
+    </p>
+  {:else}
+    <ul class='space-y-2.5'>
+      {#each matches as nextMatch (nextMatch.id)}
+        <li class='flex flex-col gap-1'>
+          <span
+            class='
+              judoka-white rounded-(--radius-base) border
+              border-(--color-judoka-white-border) px-3 py-1.5 text-sm
+              font-medium
+            '
+          >
+            {nextMatch.white?.name ?? '-'}
+          </span>
+          <span
+            class='
+              judoka-blue rounded-(--radius-base) px-3 py-1.5 text-sm
+              font-medium
+            '
+          >
+            {nextMatch.blue?.name ?? '-'}
+          </span>
+        </li>
+      {/each}
+    </ul>
+  {/if}
+</AppDialog>

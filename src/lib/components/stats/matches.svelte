@@ -25,27 +25,26 @@
   }
 </script>
 
-<div class='table-wrap'>
-  <table class='table'>
+<div class='table-wrap overflow-x-auto surface-card'>
+  <table class='table w-full tabular-nums'>
     <thead>
-      <tr class="">
-        <th class='judoka-white'>Nome</th>
-        <th class='judoka-white'>Ippon</th>
-        <th class='judoka-white'>Waza-ari</th>
-        <th class='judoka-white'>Yuko</th>
-        <th class='judoka-white'>Shido</th>
-        <th class='judoka-blue'>Ippon</th>
-        <th class='judoka-blue'>Waza-ari</th>
-        <th class='judoka-blue'>Yuko</th>
-        <th class='judoka-blue'>Shido</th>
-        <th class='judoka-blue'>Nome</th>
-        <th class='text-center'>Tempo</th>
+      <tr>
+        <th class='judoka-white' scope='col'>Nome</th>
+        <th class='judoka-white' scope='col'>Ippon</th>
+        <th class='judoka-white' scope='col'>Waza-ari</th>
+        <th class='judoka-white' scope='col'>Yuko</th>
+        <th class='judoka-white' scope='col'>Shido</th>
+        <th class='judoka-blue' scope='col'>Ippon</th>
+        <th class='judoka-blue' scope='col'>Waza-ari</th>
+        <th class='judoka-blue' scope='col'>Yuko</th>
+        <th class='judoka-blue' scope='col'>Shido</th>
+        <th class='judoka-blue' scope='col'>Nome</th>
+        <th class='bg-subtle text-center' scope='col'>Tempo</th>
       </tr>
     </thead>
     <tbody>
       {#each matches as match (match.id)}
         <tr
-          class='hover:brightness-95'
           data-match-id={match.id}
           onclick={(event) => {
             event.stopImmediatePropagation();
@@ -56,10 +55,11 @@
           <td
             class={[
               'judoka-white',
-              { 'font-extrabold': match.winner === 'white' },
+              { 'font-bold': match.winner === 'white' },
             ]}
-          >{match.white?.name ?? '-'}</td
           >
+            {match.white?.name ?? '-'}
+          </td>
           <td class='judoka-white'>{match.white?.ippon || ''}</td>
           <td class='judoka-white'>{match.white?.wazari || ''}</td>
           <td class='judoka-white'>{match.white?.yuko || ''}</td>
@@ -71,16 +71,14 @@
           <td
             class={[
               'judoka-blue',
-              { 'font-extrabold': match.winner === 'blue' },
+              { 'font-bold': match.winner === 'blue' },
             ]}
-          >{match.blue?.name ?? ''}</td
           >
-          <td class='
-            bg-surface-200 text-black
-            dark:bg-surface-700 dark:text-white
-          '
-          >{formatWithDuration(match.finalTime, match.goldenScore)}</td
-          >
+            {match.blue?.name ?? ''}
+          </td>
+          <td class='bg-subtle font-medium'>
+            {formatWithDuration(match.finalTime, match.goldenScore)}
+          </td>
         </tr>
       {/each}
     </tbody>
@@ -91,14 +89,21 @@
   @reference "tailwindcss";
 
   th,
-  tr {
+  td {
     @apply text-center;
+    border-bottom: 1px solid var(--border-hairline);
   }
+
   th {
     @apply font-medium!;
   }
 
-  .judoka-blue {
-    @apply border-b border-gray-300;
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  td.judoka-blue,
+  th.judoka-blue {
+    border-bottom-color: color-mix(in oklab, #ffffff 20%, transparent);
   }
 </style>

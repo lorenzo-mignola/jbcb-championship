@@ -14,9 +14,14 @@
   });
 </script>
 
-<div>
-  <h2 class='h4'>Tipo di categoria</h2>
-  <div class='mt-3 flex w-full rounded-lg preset-filled'>
+<div class='space-y-2'>
+  <h2 class='section-heading'>Tipo di categoria</h2>
+  <div
+    class='
+      grid grid-cols-3 gap-1.5 rounded-(--radius-container) border
+      border-surface-200-800 bg-subtle p-1.5
+    '
+  >
     <CategoryTypeButton disabled={!hasEnoughJudoka('pool', athletesCount)} value='pool' />
     <CategoryTypeButton
       disabled={!hasEnoughJudoka('double_pool', athletesCount)}

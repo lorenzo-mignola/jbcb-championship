@@ -1,9 +1,12 @@
 <script lang='ts'>
-  import { Avatar, Dialog, Portal } from '@skeletonlabs/skeleton-svelte';
+  import { Avatar, Dialog } from '@skeletonlabs/skeleton-svelte';
+  import Previous from '~icons/ooui/previous-ltr';
   import { invalidateAll } from '$app/navigation';
+  import { resolve } from '$app/paths';
 
   import type { AccountRole, AccountStatus, EnrichedAccessAccount } from '#types/account.type';
 
+  import AppDialog from '#components/app-dialog.svelte';
   import {
     approveAccountCommand,
     cancelPreauthorizationCommand,
@@ -246,11 +249,20 @@
   }
 </script>
 
-<div class='space-y-8'>
+<div class='mx-auto max-w-3xl space-y-8'>
+  <nav aria-label='Navigazione'>
+    <a class='back-link' href={resolve('/')}>
+      <Previous aria-hidden='true' class='size-3.5' />
+      <span>Home</span>
+    </a>
+  </nav>
+
   <header class='flex flex-wrap items-center justify-between gap-2'>
-    <h1 class='h2'>Gestione utenti</h1>
+    <h1 class='page-title'>Gestione utenti</h1>
     {#if pendingAccounts.length > 0}
-      <span class='badge preset-filled-warning-500'>
+      <span class='
+        badge rounded-full preset-filled-warning-500 font-semibold tabular-nums
+      '>
         {pendingAccounts.length}
         {pendingAccounts.length === 1
           ? 'richiesta in attesa'
@@ -259,21 +271,22 @@
     {/if}
   </header>
 
-  <section aria-labelledby='pending-heading' class='space-y-4'>
-    <h2 id='pending-heading' class='h3'>Richieste in attesa</h2>
+  <section aria-labelledby='pending-heading' class='space-y-3'>
+    <h2 id='pending-heading' class='section-heading'>Richieste in attesa</h2>
     {#if pendingAccounts.length === 0}
-      <p class='card bg-surface-100-900 p-4 text-surface-600-400 italic'>
+      <p class='surface-card p-4 text-sm muted-text'>
         Nessuna richiesta in attesa di approvazione.
       </p>
     {:else}
-      <ul class='space-y-3'>
+      <ul class='space-y-2.5'>
         {#each pendingAccounts as account (account.email)}
-          <li class='
-            flex flex-wrap items-center justify-between gap-4 card
-            bg-surface-100-900 p-4 shadow-sm
-          '>
-            <div class='flex items-center gap-3'>
-              <Avatar class='size-10'>
+          <li
+            class='
+              flex flex-wrap items-center justify-between gap-4 surface-card p-4
+            '
+          >
+            <div class='flex min-w-0 items-center gap-3'>
+              <Avatar class='size-10 shrink-0'>
                 {#if account.image}
                   <Avatar.Image alt={account.name ?? account.email} src={account.image} />
                 {/if}
@@ -281,10 +294,10 @@
                   {(account.name ?? account.email).substring(0, 1).toUpperCase()}
                 </Avatar.Fallback>
               </Avatar>
-              <div>
-                <p class='font-semibold'>{account.name ?? account.email}</p>
-                <p class='text-sm text-surface-600-400'>{account.email}</p>
-                <p class='text-xs text-surface-500'>
+              <div class='min-w-0'>
+                <p class='truncate font-semibold'>{account.name ?? account.email}</p>
+                <p class='truncate text-sm muted-text'>{account.email}</p>
+                <p class='text-xs muted-text'>
                   Richiesta il
                   <time datetime={account.createdAt}>{formatDate(account.createdAt)}</time>
                 </p>
@@ -292,7 +305,7 @@
             </div>
             <div class='flex flex-wrap gap-2'>
               <button
-                class='btn preset-filled-success-500'
+                class='btn btn-sm preset-filled-success-500'
                 disabled={busy}
                 type='button'
                 onclick={() => handleApprove(account.email)}
@@ -300,7 +313,7 @@
                 Approva
               </button>
               <button
-                class='btn preset-outlined-error-500'
+                class='btn btn-sm preset-outlined-error-500'
                 disabled={busy}
                 type='button'
                 onclick={() => requestConfirm('reject', account)}
@@ -314,15 +327,15 @@
     {/if}
   </section>
 
-  <section aria-labelledby='preauth-heading' class='space-y-4'>
-    <h2 id='preauth-heading' class='h3'>Pre-autorizza email</h2>
-    <div class='space-y-3 card bg-surface-100-900 p-4 shadow-sm'>
+  <section aria-labelledby='preauth-heading' class='space-y-3'>
+    <h2 id='preauth-heading' class='section-heading'>Pre-autorizza email</h2>
+    <div class='space-y-3 surface-card p-5'>
       <form class='flex flex-wrap gap-2' onsubmit={handlePreauthorize}>
-        <label class='label flex-1'>
+        <label class='min-w-0 flex-1'>
           <span class='sr-only'>Email da pre-autorizzare</span>
           <input
             autocomplete='email'
-            class='input'
+            class='input w-full'
             disabled={busy}
             placeholder='nome@esempio.com'
             required
@@ -331,25 +344,29 @@
           />
         </label>
         <button
-          class='btn preset-filled-primary-500'
+          class='btn preset-filled-brand'
           disabled={busy || !preauthEmail.trim()}
           type='submit'
         >
           Pre-autorizza come Operator
         </button>
       </form>
-      <p class='text-xs text-surface-600-400'>
+      <p class='text-xs muted-text'>
         Gli utenti pre-autorizzati accedono inizialmente come <strong>Operator</strong>. La
         promozione ad <strong>Administrator</strong> è possibile solo dopo il primo accesso.
       </p>
 
       {#if preauthorizedAccounts.length > 0}
-        <ul class='divide-y divide-surface-200-800 pt-2'>
+        <ul class='
+          divide-y divide-surface-200-800 border-t border-surface-200-800 pt-2
+        '>
           {#each preauthorizedAccounts as account (account.email)}
-            <li class='flex flex-wrap items-center justify-between gap-2 py-2'>
-              <div>
-                <p class='font-medium'>{account.email}</p>
-                <p class='text-xs text-surface-500'>
+            <li class='
+              flex flex-wrap items-center justify-between gap-2 py-2.5
+            '>
+              <div class='min-w-0'>
+                <p class='truncate font-medium'>{account.email}</p>
+                <p class='text-xs muted-text'>
                   Pre-autorizzato il
                   <time datetime={account.createdAt}>{formatDate(account.createdAt)}</time>
                   {#if account.reviewedByLabel}
@@ -358,7 +375,7 @@
                 </p>
               </div>
               <button
-                class='btn preset-outlined btn-sm'
+                class='btn btn-sm preset-outlined-surface-300-700'
                 disabled={busy}
                 type='button'
                 onclick={() => handleCancelPreauth(account.email)}
@@ -372,21 +389,22 @@
     </div>
   </section>
 
-  <section aria-labelledby='managed-heading' class='space-y-4'>
-    <h2 id='managed-heading' class='h3'>Account gestiti</h2>
+  <section aria-labelledby='managed-heading' class='space-y-3'>
+    <h2 id='managed-heading' class='section-heading'>Account gestiti</h2>
     {#if managedAccounts.length === 0}
-      <p class='card bg-surface-100-900 p-4 text-surface-600-400 italic'>
+      <p class='surface-card p-4 text-sm muted-text'>
         Nessun account registrato.
       </p>
     {:else}
-      <ul class='space-y-3'>
+      <ul class='space-y-2.5'>
         {#each managedAccounts as account (account.email)}
-          <li class='
-            flex flex-wrap items-center justify-between gap-4 card
-            bg-surface-100-900 p-4 shadow-sm
-          '>
-            <div class='flex items-center gap-3'>
-              <Avatar class='size-10'>
+          <li
+            class='
+              flex flex-wrap items-center justify-between gap-4 surface-card p-4
+            '
+          >
+            <div class='flex min-w-0 items-center gap-3'>
+              <Avatar class='size-10 shrink-0'>
                 {#if account.image}
                   <Avatar.Image alt={account.name ?? account.email} src={account.image} />
                 {/if}
@@ -394,40 +412,42 @@
                   {(account.name ?? account.email).substring(0, 1).toUpperCase()}
                 </Avatar.Fallback>
               </Avatar>
-              <div class='space-y-1'>
-                <div class='flex flex-wrap items-center gap-2'>
-                  <span class='font-semibold'>{account.name ?? account.email}</span>
+              <div class='min-w-0 space-y-1'>
+                <div class='flex flex-wrap items-center gap-1.5'>
+                  <span class='truncate font-semibold'>{account.name ?? account.email}</span>
                   {#if account.userId === data.currentUserId}
-                    <span class='badge preset-tonal-primary'>Tu</span>
+                    <span class='pill-primary'>Tu</span>
                   {/if}
                   <span
-                    class={[
-                      'badge',
-                      account.status === 'approved' && `
-                        preset-filled-success-500
-                      `,
-                      account.status === 'revoked' && 'preset-filled-error-500',
-                      account.status === 'rejected' && 'preset-tonal-surface',
-                    ]}
+                    class={{
+                      'badge rounded-full preset-filled-error-500 text-xs font-semibold':
+                        account.status === 'revoked',
+                      'badge rounded-full preset-filled-success-500 text-xs font-semibold':
+                        account.status === 'approved',
+                      'pill-neutral': account.status === 'rejected',
+                    }}
                   >
                     {STATUS_LABELS[account.status]}
                   </span>
                   {#if account.status === 'approved'}
                     <span
                       class={[
-                        'badge',
                         account.role === 'admin'
-                          ? 'preset-filled-secondary-500'
-                          : 'preset-outlined',
+                          ? `
+                            inline-flex items-center rounded-full bg-surface-800
+                            px-2.5 py-0.5 text-xs font-semibold text-white
+                            dark:bg-surface-200 dark:text-surface-950
+                          `
+                          : 'pill-neutral',
                       ]}
                     >
                       {ROLE_LABELS[account.role]}
                     </span>
                   {/if}
                 </div>
-                <p class='text-sm text-surface-600-400'>{account.email}</p>
+                <p class='truncate text-sm muted-text'>{account.email}</p>
                 {#if account.reviewedAt}
-                  <p class='text-xs text-surface-500'>
+                  <p class='text-xs muted-text'>
                     Aggiornato il
                     <time datetime={account.reviewedAt}>{formatDate(account.reviewedAt)}</time>
                     {#if account.reviewedByLabel}
@@ -442,7 +462,7 @@
               {#if account.status === 'approved'}
                 {#if account.role === 'operator'}
                   <button
-                    class='btn preset-outlined-secondary-500 btn-sm'
+                    class='btn btn-sm preset-outlined-surface-300-700'
                     disabled={busy}
                     type='button'
                     onclick={() => requestConfirm('promote', account)}
@@ -451,7 +471,7 @@
                   </button>
                 {:else}
                   <button
-                    class='btn preset-outlined btn-sm'
+                    class='btn btn-sm preset-outlined-surface-300-700'
                     disabled={busy || Boolean(getLockReason(account))}
                     title={getLockReason(account)}
                     type='button'
@@ -461,7 +481,7 @@
                   </button>
                 {/if}
                 <button
-                  class='btn preset-outlined-error-500 btn-sm'
+                  class='btn btn-sm preset-outlined-error-500'
                   disabled={busy || Boolean(getLockReason(account))}
                   title={getLockReason(account)}
                   type='button'
@@ -471,7 +491,7 @@
                 </button>
               {:else if account.status === 'revoked'}
                 <button
-                  class='btn preset-filled-primary-500 btn-sm'
+                  class='btn btn-sm preset-filled-brand'
                   disabled={busy}
                   type='button'
                   onclick={() => handleReenable(account.email)}
@@ -480,7 +500,7 @@
                 </button>
               {:else if account.status === 'rejected'}
                 <button
-                  class='btn preset-filled-success-500 btn-sm'
+                  class='btn btn-sm preset-filled-success-500'
                   disabled={busy}
                   type='button'
                   onclick={() => handleApprove(account.email)}
@@ -496,40 +516,34 @@
   </section>
 </div>
 
-<Dialog
+<AppDialog
+  contentClass='max-w-md'
   open={confirmAction !== null}
+  title={confirmAction?.title ?? ''}
   onOpenChange={(details) => {
     if (!details.open) {
       confirmAction = null;
     }
   }}
 >
-  <Portal>
-    <Dialog.Backdrop class='fixed inset-0 z-50 bg-surface-50-950/70' />
-    <Dialog.Positioner class='
-      fixed inset-0 z-50 flex items-center justify-center p-4
-    '>
-      <Dialog.Content class='
-        w-full max-w-md space-y-4 card bg-surface-100-900 p-6 shadow-xl
-      '>
-        <header>
-          <Dialog.Title class='text-lg font-bold'>{confirmAction?.title}</Dialog.Title>
-        </header>
-        <Dialog.Description>
-          {confirmAction?.description}
-        </Dialog.Description>
-        <footer class='flex justify-end gap-2'>
-          <Dialog.CloseTrigger class='btn preset-tonal'>Annulla</Dialog.CloseTrigger>
-          <button
-            class='btn preset-filled-primary-500'
-            disabled={busy}
-            type='button'
-            onclick={executeConfirmedAction}
-          >
-            {confirmAction?.confirmLabel}
-          </button>
-        </footer>
-      </Dialog.Content>
-    </Dialog.Positioner>
-  </Portal>
-</Dialog>
+  <Dialog.Description class='text-[0.9375rem]'>
+    {confirmAction?.description}
+  </Dialog.Description>
+
+  {#snippet footer()}
+    <Dialog.CloseTrigger class='btn preset-outlined-surface-300-700'>Annulla</Dialog.CloseTrigger>
+    <button
+      class={[
+        'btn',
+        confirmAction?.kind === 'reject' || confirmAction?.kind === 'revoke'
+          ? 'preset-filled-error-500'
+          : 'preset-filled-brand',
+      ]}
+      disabled={busy}
+      type='button'
+      onclick={executeConfirmedAction}
+    >
+      {confirmAction?.confirmLabel}
+    </button>
+  {/snippet}
+</AppDialog>

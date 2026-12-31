@@ -1,4 +1,4 @@
-<span class='flex items-center justify-center'>
+<span aria-label='Caricamento' class='flex items-center justify-center' role='status'>
   <span class='local-loader'></span>
 </span>
 
@@ -7,8 +7,12 @@
   @reference '@skeletonlabs/skeleton';
 
   .local-loader {
-    @apply h-7 w-7 border-4 border-surface-400 border-b-secondary-800;
-    @apply dark:border-white dark:border-b-secondary-400;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-width: 3px;
+    border-style: solid;
+    border-color: var(--border-control);
+    border-bottom-color: var(--fg-primary);
     border-radius: 50%;
     display: inline-block;
     box-sizing: border-box;

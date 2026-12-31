@@ -2,12 +2,16 @@ import adapter from '@sveltejs/adapter-vercel';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { withPwa } from '@vite-pwa/sveltekit';
+import Icons from 'unplugin-icons/vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [
     tailwindcss(),
+    Icons({
+      compiler: 'svelte',
+    }),
     withPwa(
       {
         adapter: adapter({
@@ -27,7 +31,7 @@ export default defineConfig({
           globStrict: false,
         },
         manifest: {
-          background_color: '#7f2f3b',
+          background_color: '#75353b',
           display: 'standalone',
           icons: [
             {
@@ -51,7 +55,7 @@ export default defineConfig({
           scope: '/',
           short_name: 'JBCB Championship',
           start_url: '/',
-          theme_color: '#7f2f3b',
+          theme_color: '#75353b',
         },
         registerType: 'autoUpdate',
         scope: '/',

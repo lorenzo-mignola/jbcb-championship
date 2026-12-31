@@ -1,10 +1,20 @@
 <script lang='ts'>
+  import Previous from '~icons/ooui/previous-ltr';
+  import { resolve } from '$app/paths';
+
   import AthleteList from '#components/athlete-list/athlete-list.svelte';
 
   const { data } = $props();
 </script>
 
-<main class='max-h-max overflow-hidden'>
+<div class='space-y-4'>
+  <nav aria-label='Navigazione'>
+    <a class='back-link' href={resolve('/')}>
+      <Previous aria-hidden='true' class='size-3.5' />
+      <span>Home</span>
+    </a>
+  </nav>
+
   <AthleteList
     allowWeightCheck
     athletes={data.athletes}
@@ -14,4 +24,4 @@
       Controllo peso
     {/snippet}
   </AthleteList>
-</main>
+</div>

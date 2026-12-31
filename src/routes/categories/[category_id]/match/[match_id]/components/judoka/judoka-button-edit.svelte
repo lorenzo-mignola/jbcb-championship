@@ -1,4 +1,6 @@
 <script lang='ts'>
+  import Subtract from '~icons/ooui/subtract';
+
   import type { JudokaType, MatchJudoka } from '#types/match.type';
 
   import { matchState } from '#state/match/match-state.svelte';
@@ -35,26 +37,26 @@
 </script>
 
 {#if athlete?.ippon}
-  <PointButton
-    action={removeIppon}
-    active>🚫 Ippon</PointButton
-  >
+  <PointButton action={removeIppon} active>
+    <Subtract aria-hidden='true' class='size-4' />
+    <span>Ippon</span>
+  </PointButton>
 {/if}
 {#if athlete?.wazari}
-  <PointButton
-    action={removeWazari}
-    active>🚫 Waza-ari</PointButton
-  >
+  <PointButton action={removeWazari} active>
+    <Subtract aria-hidden='true' class='size-4' />
+    <span>Waza-ari</span>
+  </PointButton>
 {/if}
 {#if athlete?.yuko}
-  <PointButton
-    action={removeYuko}
-    active>🚫 Yuko</PointButton
-  >
+  <PointButton action={removeYuko} active>
+    <Subtract aria-hidden='true' class='size-4' />
+    <span>Yuko</span>
+  </PointButton>
 {/if}
 {#if athlete?.shido}
-  <PointButton
-    action={removeShido}
-    active>🚫 Shido</PointButton
-  >
+  <PointButton action={removeShido} active>
+    <Subtract aria-hidden='true' class='size-4' />
+    <span>Shido</span>
+  </PointButton>
 {/if}

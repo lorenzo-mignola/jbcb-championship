@@ -6,15 +6,12 @@
   const { clearDecision }: Props = $props();
 </script>
 
-<div class='space-y-3'>
-  <p class='text-sm'>
+<div class='space-y-4'>
+  <p class='text-sm muted-text'>
     È stata registrata una decisione di squalifica o ritiro per questo incontro.
   </p>
   <button
-    class='
-      btn w-full gap-1 preset-outlined
-      hover:shadow-lg hover:brightness-100! hover:filter-none
-    '
+    class='btn w-full preset-outlined-surface-300-700'
     data-testid='clear-match-decision'
     type='button'
     onclick={clearDecision}

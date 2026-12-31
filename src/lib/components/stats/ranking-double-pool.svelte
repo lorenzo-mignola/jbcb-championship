@@ -13,8 +13,13 @@
   const { poolRankings }: Props = $props();
 </script>
 
-<div class='font-bold'>Pool A</div>
-<Ranking ranking={poolRankings.A} />
-
-<div class='font-bold'>Pool B</div>
-<Ranking ranking={poolRankings.B} />
+<div class='space-y-4'>
+  <div>
+    <h3 class='mb-2 section-heading'>Pool A</h3>
+    <Ranking ranking={poolRankings.A} />
+  </div>
+  <div>
+    <h3 class='mb-2 section-heading'>Pool B</h3>
+    <Ranking ranking={poolRankings.B} />
+  </div>
+</div>

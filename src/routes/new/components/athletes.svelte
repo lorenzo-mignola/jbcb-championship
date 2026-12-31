@@ -1,6 +1,7 @@
 <script lang='ts'>
+  import Trash from '~icons/ooui/trash';
+
   import AthleteList from '#components/athlete-list/athlete-list.svelte';
-  import Delete from '#icons/delete.svelte';
   import { athletesState } from '#state/category-edit/athletes-state.svelte';
 
   const iconAction = (id: string) => athletesState.removeAthlete(id);
@@ -12,7 +13,7 @@
   iconActionTitle='Elimina'
 >
   {#snippet icon()}
-    <Delete />
+    <Trash aria-hidden='true' />
   {/snippet}
   {#snippet title()}
     Judoka

@@ -1,6 +1,9 @@
 <script lang='ts'>
+  import Previous from '~icons/ooui/previous-ltr';
+  import { resolve } from '$app/paths';
   import { onDestroy } from 'svelte';
 
+  import MedalBadge from '#components/medal-badge.svelte';
   import {
     localStorageMatchState,
   } from '#state/match/local-storage-match-state.svelte';
@@ -10,6 +13,7 @@
   import Footer from './components/footer.svelte';
   import Judoka from './components/judoka/judoka.svelte';
   import MatchDecisionsDialog from './components/match-decisions-dialog.svelte';
+  import NextMatch from './components/next-match.svelte';
   import PlayPauseButton from './components/play-pause-button.svelte';
   import SaveButton from './components/save-button.svelte';
   import Timer from './components/timer.svelte';
@@ -46,6 +50,16 @@
       : ''),
   );
 
+  const medalTier = $derived(
+    displayPhaseLabel.toLowerCase().includes('bronzo')
+      ? 'bronze'
+      : 'gold',
+  );
+
+  const medalBadgeLabel = $derived(
+    displayPhaseLabel || 'Finale Oro',
+  );
+
   $effect(() => {
     localStorageMatchState.initialize({
       category,
@@ -62,64 +76,71 @@
   const athleteType = ['white', 'blue'] as const;
 </script>
 
-<div class='flex h-16 max-h-16 items-center justify-between gap-3 text-xl'>
-  {#if category?.name}
-    {category.name}
+<div class='space-y-3'>
+  <nav>
+    {#if category?.id}
+      <a
+        class='back-link shrink-0'
+        href={resolve('/categories/[category_id]', { category_id: category.id })}
+      >
+        <Previous aria-hidden='true' class='size-3.5' />
+        <span>Categoria</span>
+      </a>
+    {/if}
+  </nav>
+
+  <div class='flex flex-wrap items-center justify-between gap-2'>
+    <div class='flex min-w-0 items-center gap-3'>
+      {#if category?.name}
+        <h1 class='page-title'>
+          {category.name}
+        </h1>
+      {/if}
+    </div>
+
+    <div class='flex shrink-0 items-center gap-2'>
+      {#if isMedalMatch}
+        <MedalBadge
+          label={medalBadgeLabel}
+          medal={medalTier}
+          testId='match-phase'
+          title="Incontro valido per l'assegnazione delle medaglie"
+        />
+      {:else if displayPhaseLabel}
+        <span class='pill-neutral' data-testid='match-phase'>{displayPhaseLabel}</span>
+      {/if}
+    </div>
+  </div>
+
+  {#if matchData}
+    <div class='space-y-2.5'>
+      {#each athleteType as type (type)}
+        <Judoka {type} />
+      {/each}
+    </div>
   {/if}
 
-  <div class='flex items-center gap-2'>
-    {#if displayPhaseLabel}
-      <span
-        class='
-          text-base text-gray-700 italic
-          dark:text-gray-300
-        '
-        data-testid='match-phase'
-      >{displayPhaseLabel}</span>
-    {/if}
-    {#if isMedalMatch}
-      <span
-        class='
-          badge animate-pulse border-4 border-warning-600 text-2xl shadow-md
-          shadow-warning-600
-          md:text-3xl
-        '
-        title="Incontro valido per l'assegnazione delle medaglie">🏅</span
-      >
+  <Timer />
+
+  <PlayPauseButton />
+
+  {#if category?.id && matchData}
+    <SaveButton categoryId={category.id} />
+  {/if}
+
+  <div
+    class='
+      flex flex-col gap-3 border-t border-surface-200-800 pt-3
+      md:flex-row md:items-center md:justify-between
+    '
+  >
+    <MatchDecisionsDialog />
+    {#if category?.id}
+      <Footer categoryId={category.id} />
     {/if}
   </div>
+
+  <div class='flex justify-end'>
+    <NextMatch {nextMatch} />
+  </div>
 </div>
-
-{#if matchData}
-  {#each athleteType as type (type)}
-    <Judoka {type} />
-  {/each}
-{/if}
-
-<Timer />
-
-<PlayPauseButton />
-
-<MatchDecisionsDialog />
-
-{#if category?.id && matchData}
-  <SaveButton categoryId={category.id} />
-{/if}
-
-{#if category?.id}
-  <Footer categoryId={category.id} {nextMatch} />
-{/if}
-
-<style>
-  @keyframes pulse-animation {
-    0% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.1);
-    }
-    100% {
-      transform: scale(1);
-    }
-  }
-</style>
