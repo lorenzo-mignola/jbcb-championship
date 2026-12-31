@@ -9,5 +9,9 @@
     allowWeightCheck
     athletes={data.athletes}
     groupByCategory
-  />
+  >
+    {#snippet title()}
+      Controllo peso
+    {/snippet}
+  </AthleteList>
 </main>

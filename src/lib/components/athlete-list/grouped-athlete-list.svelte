@@ -15,7 +15,7 @@
     icon?: Snippet;
     iconAction?: ((id: string) => void) | null;
     iconActionTitle?: string;
-    showTitle?: boolean;
+    title?: Snippet;
   }
 
   const {
@@ -26,7 +26,7 @@
     icon,
     iconAction = null,
     iconActionTitle = '',
-    showTitle = true,
+    title,
   }: Props = $props();
 
   let query = $state('');
@@ -59,8 +59,8 @@
 </script>
 
 <Listbox class='max-h-[90vh] w-full' {collection} selectOnHighlight={false} value={[]}>
-  {#if showTitle}
-    <Listbox.Label class='h2'>Controllo peso</Listbox.Label>
+  {#if title}
+    <Listbox.Label class='h2'>{@render title()}</Listbox.Label>
   {/if}
   <Listbox.Input
     placeholder='Cerca...'

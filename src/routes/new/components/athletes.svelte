@@ -14,4 +14,7 @@
   {#snippet icon()}
     <Delete />
   {/snippet}
+  {#snippet title()}
+    Judoka
+  {/snippet}
 </AthleteList>

@@ -2,6 +2,8 @@
   import type { Snippet } from 'svelte';
 
   import MoveButton from '#components/move-button.svelte';
+  import Check from '#icons/check.svelte';
+  import X from '#icons/x.svelte';
 
   import type { AthleteListItem } from './athlete-list-item.type';
 
@@ -47,13 +49,26 @@
 </span>
 
 <span class='flex shrink-0 items-center'>
-  {#if canCheckWeight && resolvedCategoryId}
-    <WeightCheckActions
-      categoryId={resolvedCategoryId}
-      judokaId={athlete.id}
-      weightOk={athlete.weightOk}
-    />
-  {/if}
+
+  <div class='flex items-center gap-2'>
+    <span class='text-sm'>Peso:</span>
+    {#if canCheckWeight && resolvedCategoryId}
+      <WeightCheckActions
+        categoryId={resolvedCategoryId}
+        judokaId={athlete.id}
+        weightOk={athlete.weightOk}
+      />
+    {:else}
+      {#if athlete.weightOk === true}
+        <Check class='text-green-500' />
+      {:else if athlete.weightOk === false}
+        <X class='text-red-600' />
+      {:else}
+        <i>Non controllato</i>
+      {/if}
+    {/if}
+  </div>
+
   {#if edit}
     <MoveButton athleteId={athlete.id} />
   {/if}

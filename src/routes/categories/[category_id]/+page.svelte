@@ -3,18 +3,20 @@
 
   import AthleteList from '#components/athlete-list/athlete-list.svelte';
   import Back from '#icons/back.svelte';
-  import Edit from '#icons/edit.svelte';
-  import Next from '#icons/next.svelte';
-  import Print from '#icons/print.svelte';
   import { tournamentState } from '#state/settings/tournament-state';
   import { formatTimeString } from '#utils/timer-utils';
 
+  import CategoryActions from './components/category-actions.svelte';
   import Loading from './components/loading.svelte';
   import Stats from './components/stats.svelte';
 
   const { data } = $props();
+
   const view = $derived(data.view);
   const category = $derived(view?.category);
+  const isStarted = $derived(view?.started);
+
+  const allowWeightCheck = $derived(!isStarted);
 </script>
 
 <div>
@@ -26,51 +28,17 @@
       md:mb-10 md:flex-row md:gap-0
     '>
       <h2 class='h2 font-bold'>{category.name}</h2>
-
-      <div class='
-        flex items-center justify-end gap-1
-        md:justify-between md:gap-3
-      '>
-        {#if !view.started}
-          <a
-            class='btn btn-icon preset-tonal-surface'
-            href={`${resolve('/categories/[category_id]/edit', {
-              category_id: category.id,
-            })}?tournament=${category.tournament || tournamentState.tournament || ''}`}
-            title='Modifica'><Edit /></a
-          >
-        {/if}
-
-        <a
-          class='btn btn-icon preset-tonal-surface'
-          href={resolve('/categories/[category_id]/print', { category_id: category.id })}
-          rel='noopener noreferrer'
-          target='_blank'
-          title='Stampa'><Print /></a
-        >
-
-        {#if category.currentMatch}
-          <a
-            href={resolve('/categories/[category_id]/match/[match_id]', {
-              category_id: category.id,
-              match_id: category.currentMatch,
-            })}
-          >
-            <button class='
-              btn preset-filled-primary-500 shadow-md
-              md:btn-lg
-            ' type='button'
-            >Prossimo incontro <span class='ml-2'><Next /></span></button
-            >
-          </a>
-        {/if}
-      </div>
+      <CategoryActions {isStarted} {category} />
     </div>
     <AthleteList
-      allowWeightCheck={!view.started}
+      {allowWeightCheck}
       athletes={category.athletes}
       categoryId={category.id}
-    />
+    >
+      {#snippet title()}
+        Judoka
+      {/snippet}
+    </AthleteList>
     <div class='my-2 flex flex-wrap items-center gap-2'>
       <p>Durata incontri:</p>
       <span

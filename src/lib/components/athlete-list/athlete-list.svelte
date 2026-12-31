@@ -18,7 +18,7 @@
     icon?: Snippet;
     iconAction?: ((id: string) => void) | null;
     iconActionTitle?: string;
-    showTitle?: boolean;
+    title?: Snippet;
   }
 
   const {
@@ -29,7 +29,7 @@
     icon,
     iconAction = null,
     iconActionTitle = '',
-    showTitle = true,
+    title,
   }: Props = $props();
 
   const isEdit = $derived(page.url.pathname.includes('/edit'));
@@ -45,11 +45,11 @@
     {icon}
     {iconAction}
     {iconActionTitle}
-    {showTitle}
+    {title}
   />
 {:else}
-  {#if showTitle && athletes.length > 0}
-    <h2 class='h4'>Judoka</h2>
+  {#if title && athletes.length > 0}
+    <h2 class='h4'>{@render title()}</h2>
   {/if}
   <ul class='my-2 break-inside-avoid-page'>
     {#each athletes as athlete (athlete.id)}

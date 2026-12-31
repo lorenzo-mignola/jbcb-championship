@@ -21,7 +21,11 @@
 <div>
   <h1 class='mb-4 h1 font-bold'>{category.name}</h1>
 
-  <AthleteList athletes={category.athletes} />
+  <AthleteList athletes={category.athletes}>
+    {#snippet title()}
+      Judoka
+    {/snippet}
+  </AthleteList>
 
   <div class='my-2 mt-4 flex break-inside-avoid-page gap-2'>
     <p>Durata incontri:</p>

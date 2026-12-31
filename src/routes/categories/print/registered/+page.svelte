@@ -27,6 +27,6 @@
     <p>Judoka iscritti: {category.athletes.length}</p>
     <p>Durata incontro: {formatTimeString(category.duration)}</p>
     <p>Tipologia di categoria: {typeToLabel[category.type]}</p>
-    <AthleteList athletes={category.athletes} showTitle={false} />
+    <AthleteList athletes={category.athletes} />
   </div>
 {/each}

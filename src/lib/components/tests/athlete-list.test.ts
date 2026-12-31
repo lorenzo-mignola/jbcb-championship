@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { refreshAll } from '$app/navigation';
+import { createRawSnippet } from 'svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { markWeightCheckedCommand } from '#remote/judoka.remote';
@@ -39,12 +40,49 @@ describe('<AthleteList />', () => {
       ],
     });
 
-    expect(screen.getByRole('heading', { name: 'Judoka' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
     expect(screen.getByText('Mario Rossi')).toBeInTheDocument();
     expect(screen.getByText('JBCB')).toBeInTheDocument();
     expect(screen.getByText('Luigi Verdi')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Peso ok' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Peso non ok' })).not.toBeInTheDocument();
+  });
+
+  it('renders optional title snippet in flat mode only when athletes exist', () => {
+    const title = createRawSnippet(() => ({
+      render: () => '<span>Judoka</span>',
+    }));
+
+    const { unmount } = render(AthleteList, {
+      athletes: [
+        { id: 'a-1', name: 'Mario Rossi' },
+      ],
+      title,
+    });
+    expect(screen.getByRole('heading', { name: 'Judoka' })).toBeInTheDocument();
+    unmount();
+
+    render(AthleteList, {
+      athletes: [],
+      title,
+    });
+    expect(screen.queryByRole('heading', { name: 'Judoka' })).not.toBeInTheDocument();
+  });
+
+  it('renders optional title snippet in grouped mode', () => {
+    const title = createRawSnippet(() => ({
+      render: () => '<span>Controllo peso</span>',
+    }));
+
+    render(AthleteList, {
+      athletes: [
+        { category: 'U13 M -40', id: 'a-1', name: 'Mario Rossi' },
+      ],
+      groupByCategory: true,
+      title,
+    });
+
+    expect(screen.getByText('Controllo peso')).toBeInTheDocument();
   });
 
   it('shows 2-state weight actions in flat mode when enabled', async () => {
